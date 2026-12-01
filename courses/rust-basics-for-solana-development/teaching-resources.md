@@ -222,6 +222,13 @@
 - Automated evaluation
 - Integration options
 
+#### [**OnlineCompiler.io**](https://onlinecompiler.io/guides/auto-grade-rust-exercises)
+
+- Code execution API
+- Rust 1.93, with hidden test cases
+- Score and verdict per test
+- Free plan for class use
+
 ## Community Resources
 
 ### Forums and Chat
