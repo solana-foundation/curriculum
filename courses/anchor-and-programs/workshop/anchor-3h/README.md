@@ -120,8 +120,8 @@ This workshop includes a **Google Slides deck** with embedded speaker notes that
 **Facilitator Notes:**  
 - Build flow: `anchor build` → `.so` binary → `target/deploy` → IDL JSON.  
 - Emphasize syncing program ID: `declare_id!()` ↔ `Anchor.toml`.  
-- Deploy with `anchor deploy --provider.cluster localnet`.  
-- Run `anchor test` to execute both Rust and TypeScript tests.  
+- Deploy with `anchor program deploy --provider.cluster localnet`.  
+- Run `anchor test` to execute both Rust and TypeScript tests. On localnet it starts Surfpool by default; add `--skip-local-validator` to reuse a validator that is already running.  
 - Troubleshooting: ID drift, missing IDL, validator reset (`Ctrl+C` → restart).  
 
 ---
@@ -167,7 +167,7 @@ This workshop includes a **Google Slides deck** with embedded speaker notes that
 
 Pre-Session Checklist:
 
-- rustc, cargo, solana, and anchor versions verified.
+- rustc, cargo, solana, and anchor versions verified (Rust 1.89 or newer, Solana CLI (Agave) 4.1 or newer, Anchor CLI 1.2.2, Node 20.18 or newer).
 - Local validator running (solana-test-validator).
 - Dev wallet configured (~/.config/solana/dev.json).
 - solana airdrop 4 successful on localnet.
@@ -179,9 +179,11 @@ Command References:
 solana config get
 solana address -k target/deploy/<program>-keypair.json
 anchor build
-anchor deploy --provider.cluster localnet
-anchor test
+anchor program deploy --provider.cluster localnet
+anchor test --provider.cluster localnet --skip-local-validator
 ```
+
+> **Anchor v2 note for facilitators (December 2026).** This workshop targets Anchor 1.2.x, the current stable line. Anchor v2 is available as a release candidate (`2.0.0-rc.4`): a rewrite of `anchor-lang` on Pinocchio with zero-copy accounts by default, no `<'info>` lifetimes and `&mut Context<T>` handlers. If attendees ask, point them to the [v2 migration guide](https://v2.anchor-lang.com/docs/v2/get-started/migrating-from-v1/) and keep the workshop on 1.2.x until v2 ships as stable.
 
 ⸻
 
@@ -192,7 +194,7 @@ anchor test
 | **Issue** | **Likely Cause** | **Fix** |
 |--------------|--------------------|-------------|
 | **Program is not deployed** | Mismatch between `declare_id!()` and `Anchor.toml` | Copy the correct key from `target/deploy/<program>-keypair.json` and redeploy. |
-| **Account does not exist** | Local validator was restarted or wiped | Restart validator and re-run `anchor deploy`. |
+| **Account does not exist** | Local validator was restarted or wiped | Restart validator and re-run `anchor program deploy`. |
 | **Transaction simulation failed** | Wrong cluster or missing SOL balance | Run `solana airdrop 4` or check `solana config get`. |
 | **IDL not found** | IDL JSON not generated | Run `anchor build` to regenerate the IDL. |
 | **Command not found: anchor** | Anchor CLI not in PATH | Run `source ~/.cargo/env` or add Cargo bin to your `.zshrc`. |

@@ -65,7 +65,7 @@ This directory contains the finalized reference code for the Solana Foundation's
 ## 5-Minute Presenter Prep
 
 ### **Pre-Session Checklist**
-- [ ] **Environment Verified**: Solana CLI ≥1.18, Anchor ≥0.30, Rust stable, Node.js ≥16
+- [ ] **Environment Verified**: Solana CLI (Agave) ≥4.1, Anchor 1.2.2, Rust ≥1.89, Node.js ≥20.18
 - [ ] **Localnet Running**: `solana-test-validator --reset --quiet` active
 - [ ] **Program Deployed**: Counter program deployed to localnet with correct program ID
 - [ ] **Dependencies Installed**: All `yarn install` commands completed successfully
@@ -95,10 +95,11 @@ This directory contains the finalized reference code for the Solana Foundation's
 solana-test-validator --reset --quiet
 
 # Deploy program
-anchor deploy
+anchor program deploy --provider.cluster localnet
 
-# Run tests
-anchor test
+# Run tests (on localnet, anchor test starts Surfpool by default;
+# --skip-local-validator reuses the validator started above)
+anchor test --provider.cluster localnet --skip-local-validator --skip-deploy
 
 # Execute client
 cd client && yarn start
@@ -110,7 +111,7 @@ cd client && yarn start
 solana config set --url devnet
 
 # Deploy program
-anchor deploy
+anchor program deploy
 
 # Run tests (requires devnet SOL)
 anchor test
@@ -142,7 +143,7 @@ solana-test-validator --reset --quiet
 ```bash
 # Rebuild and redeploy
 anchor build
-anchor deploy
+anchor program deploy
 
 # Copy IDL to client
 cp target/idl/counter.json client/counter.json
@@ -164,17 +165,17 @@ cd ../client && yarn install
 ## Official Resources
 
 ### **Core Documentation**
-- **[Anchor Book](https://book.anchor-lang.com/)**: Official Anchor framework documentation
+- **[Anchor Book](https://www.anchor-lang.com/docs)**: Official Anchor framework documentation
 - **[Solana Docs](https://docs.solana.com/)**: Core Solana blockchain documentation
 - **[Solana Cookbook](https://solanacookbook.com/)**: Practical examples and patterns
 
 ### **Security & Best Practices**
 - **[Sealevel Attacks](https://github.com/coral-xyz/sealevel-attacks)**: Security vulnerability analysis
-- **[Anchor Security](https://book.anchor-lang.com/security/)**: Framework-specific security guidance
+- **[Anchor Security](https://www.anchor-lang.com/docs/references/security-exploits)**: Framework-specific security guidance
 
 ### **Community Resources**
 - **[Solana Discord](https://discord.gg/solana)**: Real-time community support
-- **[Anchor GitHub](https://github.com/coral-xyz/anchor)**: Source code and issue tracking
+- **[Anchor GitHub](https://github.com/otter-sec/anchor)**: Source code and issue tracking
 
 ---
 

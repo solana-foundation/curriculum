@@ -14,11 +14,11 @@
  * 
  * Links:
  * - Anchor TS Client: https://www.anchor-lang.com/docs/clients/typescript
- * - Solana Web3.js: https://solana-labs.github.io/solana-web3.js/
+ * - Solana Web3.js: https://solana-foundation.github.io/solana-web3.js/v1.x/
  */
 
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
 import { Counter } from "../target/types/counter";
 
 describe("counter", () => {
@@ -74,7 +74,7 @@ describe("counter", () => {
     //
     // Keypair: public key + private key pair
     // .generate(): cryptographically secure random generation
-    // 📖 https://solana-labs.github.io/solana-web3.js/classes/Keypair.html
+    // 📖 https://solana-foundation.github.io/solana-web3.js/v1.x/classes/Keypair.html
     const counterKeypair = anchor.web3.Keypair.generate();
 
     // ACCOUNT INITIALIZATION: Create the counter account
@@ -82,7 +82,7 @@ describe("counter", () => {
     //
     // Key concepts:
     // - .methods.initialize(): comes from IDL, maps to pub fn initialize
-    // - .accounts(): matches the Initialize<'info> struct in Rust
+    // - .accountsPartial(): matches the Initialize<'info> struct in Rust
     // - .signers(): who authorizes this transaction
     // - .rpc(): send transaction + wait for confirmation
     //
@@ -91,7 +91,7 @@ describe("counter", () => {
     // 📖 https://www.anchor-lang.com/docs/testing#calling-instructions
     await program.methods
       .initialize()
-      .accounts({
+      .accountsPartial({
         counter: counterKeypair.publicKey,
         payer: payer.publicKey,
         systemProgram: anchor.web3.SystemProgram.programId,

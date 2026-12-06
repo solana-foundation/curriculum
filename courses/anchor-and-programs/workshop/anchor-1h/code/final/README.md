@@ -23,8 +23,8 @@ This `final/` directory is purely for instructor preparation and reference.
 - [ ] [This file's Teaching Notes](#teaching-notes)
 
 ### 2. Preflight Checklist (5 min before workshop)
-- [ ] `anchor --version` ≥ 0.31.0
-- [ ] `solana --version` ≥ 2.0.0
+- [ ] `anchor --version` = 1.2.2
+- [ ] `solana --version` ≥ 4.1 (Agave)
 - [ ] `solana config get` points to devnet
 - [ ] `solana balance` > 2 SOL (airdrop if needed)
 - [ ] `anchor keys list` matches lib.rs declare_id!
@@ -46,9 +46,11 @@ solana-test-validator -r
 solana config set --url http://127.0.0.1:8899
 cd code/counter
 anchor build
-anchor deploy --provider.cluster localnet
-anchor test --provider.cluster localnet --skip-deploy
+anchor program deploy --provider.cluster localnet
+anchor test --provider.cluster localnet --skip-local-validator --skip-deploy
 ```
+
+On localnet, `anchor test` starts Surfpool by default; `--skip-local-validator` reuses the validator from Terminal A.
 
 ### Devnet (Homework/Extended Session)
 
@@ -103,13 +105,13 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 2. Copy Program ID
 3. Update declare_id! in lib.rs
 4. Update Anchor.toml [programs.localnet] and [programs.devnet]
-5. `anchor build && anchor deploy`
+5. `anchor build && anchor program deploy`
 
 #### Validator Already Running
 
-**Symptom:** "Error: port 8899 already in use"
+**Symptom:** "Error: port 8899 on 127.0.0.1 is already in use - another validator is running there."
 
-**Fix:** `pkill -f solana-test-validator && solana-test-validator -r`
+**Fix:** `pkill -f solana-test-validator && solana-test-validator -r` (if the process holding the port is Surfpool, stop that one instead)
 
 #### IDL Not Found
 
@@ -142,7 +144,7 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 | 8 | workspace.counter | Program client from IDL |
 | 14 | Keypair.generate() | Test isolation |
 | 17-25 | .methods.initialize() | IDL → TypeScript binding |
-| 20 | .accounts() | Instruction context |
+| 20 | .accountsPartial() | Instruction context |
 | 24 | .signers() | Transaction authorization |
 | 25 | .rpc() | Send & confirm |
 | 33-35 | .fetch() | Read on-chain data |

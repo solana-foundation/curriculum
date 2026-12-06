@@ -16,8 +16,8 @@
  * without requiring a full test suite or UI framework.
  */
 
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
 import idl from "./counter.json";
 
 /**

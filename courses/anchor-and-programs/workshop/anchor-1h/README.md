@@ -56,10 +56,10 @@ Optional: include an exported PDF of the slides in `/slides/` for archival purpo
 
 ## Prerequisites
 
-- Rust toolchain  
-- Solana CLI  
-- Anchor CLI  
-- Node + npm/pnpm  
+- Rust toolchain (1.89 or newer)  
+- Solana CLI (Agave) 4.1 or newer  
+- Anchor CLI 1.2.2  
+- Node 20.18 or newer + npm/pnpm  
 
 Verify versions:
 
@@ -69,6 +69,10 @@ solana --version
 anchor --version
 node --version
 ````
+
+On localnet, `anchor test` starts Surfpool by default (the [Anchor quick installer](https://www.anchor-lang.com/docs/installation) installs it).
+
+> **Anchor v2 note for facilitators (December 2026).** This workshop targets Anchor 1.2.x, the current stable line. Anchor v2 is available as a release candidate (`2.0.0-rc.4`): a rewrite of `anchor-lang` on Pinocchio with zero-copy accounts by default, no `<'info>` lifetimes and `&mut Context<T>` handlers. If attendees ask, point them to the [v2 migration guide](https://v2.anchor-lang.com/docs/v2/get-started/migrating-from-v1/) and keep the workshop on 1.2.x until v2 ships as stable.
 
 ---
 
@@ -154,9 +158,11 @@ For fully offline dev:
 solana config set --url http://127.0.0.1:8899
 solana-test-validator -r
 anchor build
-anchor deploy --provider.cluster localnet
-anchor test --provider.cluster localnet --skip-deploy
+anchor program deploy --provider.cluster localnet
+anchor test --provider.cluster localnet --skip-local-validator --skip-deploy
 ```
+
+`--skip-local-validator` reuses the validator you started above; without it, `anchor test` on localnet starts its own Surfpool on port 8899 and stops with `port 8899 on 127.0.0.1 is already in use`.
 
 ### Troubleshooting: Program ID drift
 

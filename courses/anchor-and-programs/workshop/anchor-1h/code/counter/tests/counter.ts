@@ -1,5 +1,5 @@
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
 import { Counter } from "../target/types/counter";
 
 describe("counter", () => {
@@ -16,7 +16,7 @@ describe("counter", () => {
     // Initialize counter (starts at 0)
     await program.methods
       .initialize()
-      .accounts({
+      .accountsPartial({
         counter: counterKeypair.publicKey,
         payer: payer.publicKey,
         systemProgram: anchor.web3.SystemProgram.programId,

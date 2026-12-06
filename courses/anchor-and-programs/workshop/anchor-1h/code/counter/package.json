@@ -11,7 +11,7 @@
     "devnet:test:skip-deploy": "ANCHOR_PROVIDER_URL=https://api.devnet.solana.com ANCHOR_WALLET=$HOME/.config/solana/id.json anchor test --provider.cluster devnet --skip-deploy"
   },
   "dependencies": {
-    "@coral-xyz/anchor": "^0.31.1"
+    "@anchor-lang/core": "^1.2.2"
   },
   "devDependencies": {
     "chai": "^4.3.4",

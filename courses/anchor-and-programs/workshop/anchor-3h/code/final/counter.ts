@@ -13,8 +13,8 @@
  * - Error handling and test resilience
  */
 
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
 import { Counter } from "../target/types/counter";
 import { expect } from "chai";
 
@@ -62,12 +62,12 @@ describe("counter", () => {
     // The .methods property contains auto-generated methods from the IDL
     // Each method corresponds to an instruction in our Rust program
     // 
-    // .accounts() - Pass all required accounts for the instruction
+    // .accountsPartial() - Pass all required accounts for the instruction
     // .signers() - Specify which keypairs must sign the transaction
     // .rpc() - Send the transaction to the cluster and wait for confirmation
     await program.methods
       .initialize()
-      .accounts({
+      .accountsPartial({
         counter: counterKeypair.publicKey,  // New account to be created
         payer: payer.publicKey,             // Account that pays for creation
         systemProgram: anchor.web3.SystemProgram.programId, // Required for account creation
@@ -165,7 +165,7 @@ describe("counter", () => {
     try {
       await program.methods
         .initializePda()
-        .accounts({
+        .accountsPartial({
           state: statePda,                    // The derived PDA address
           payer: payer.publicKey,             // Payer and seed provider
           systemProgram: anchor.web3.SystemProgram.programId, // Required for account creation
@@ -195,7 +195,7 @@ describe("counter", () => {
     // on the correct account
     await program.methods
       .updatePda()
-      .accounts({
+      .accountsPartial({
         state: statePda,        // The PDA to be modified
         payer: payer.publicKey, // Required for PDA seed validation
       })
@@ -209,7 +209,7 @@ describe("counter", () => {
     // Second PDA update: 1 → 2
     await program.methods
       .updatePda()
-      .accounts({
+      .accountsPartial({
         state: statePda,
         payer: payer.publicKey,
       })
@@ -223,7 +223,7 @@ describe("counter", () => {
     // Third PDA update: 2 → 3
     await program.methods
       .updatePda()
-      .accounts({
+      .accountsPartial({
         state: statePda,
         payer: payer.publicKey,
       })
