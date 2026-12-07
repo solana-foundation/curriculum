@@ -21,7 +21,7 @@ Learning outcomes for this week include:
 **Topics Covered:**
 
 - Understanding the wallet plugin architecture (`@solana/kit-plugin-wallet`)  
-- Creating one wallet-enabled client with `createClient().use(walletSigner({ chain: 'solana:devnet' })).use(solanaRpc(...))`
+- Creating one wallet-enabled client with `createClient().use(walletSigner({ chain: 'solana:devnet' })).use(solanaRpc({ rpcUrl, transactionConfig: { version: 1 } }))`
 - Providing the client app-wide with `ClientProvider` and the typed `useClient<AppClient>()` hook
 - Storage patterns for wallet preferences  
 - Provider composition in React  
@@ -56,7 +56,7 @@ Implement an app providers component that:
 **Lab Exercise: Building Wallet Connection UI**  
 Create a WalletButton component that:
 
-- Uses `useWallets(client)` for Wallet Standard discovery and `useWalletStatus(client)` to access connection state and actions  
+- Uses `useWallets(client)` for Wallet Standard discovery and `useWalletStatus(client)` for the connection status, `useConnectedWallet(client)` for the connected account, and `useConnect(client)` / `useDisconnect(client)` (each returns `dispatch` plus pending and error state) for the actions  
 - Displays different UI based on connection status:  
   - When connected: Shows truncated public key with disconnect option  
   - When disconnected: Shows "Connect Wallet" button  
@@ -80,6 +80,7 @@ Create a WalletButton component that:
 - Wallet persistence with localStorage  
 - Handling wallet events  
 - Multi-wallet support patterns  
+- Transaction version support: the wallet reports which versions it can sign in `connected.supportedTransactionVersions` (from `useConnectedWallet(client)` or `client.wallet.getState()`; `@solana/kit-plugin-wallet` 0.20+), the intersection of the versions listed by its `solana:signTransaction` and `solana:signAndSendTransaction` features; check `has(1)` before asking for a v1 signature and fall back to a client with `transactionConfig: { version: 0 }` otherwise  
 - Security considerations  
 
 **Lab Exercise: Implementing Auto-Connect**  

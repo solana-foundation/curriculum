@@ -23,15 +23,16 @@ Learning outcomes for this week include:
 - Understanding Kit's functional composition
 - Transaction message creation and configuration
 - Adding instructions with transaction message builders
-- Transaction versioning (legacy vs v0)
+- Transaction versioning: legacy and v0 (1232 bytes; v0 adds address lookup tables) and v1 (live on mainnet since 2026-09-15: 4096 bytes, no lookup tables, up to 64 inline addresses), the default for new code; a Kit plugin client builds v1 when its RPC plugin sets `transactionConfig: { version: 1 }` (omitting `version` gives v0)
 - Lookup tables for v0 transactions
+- Wallet fallback: before building v1 for a wallet to sign, check that `connected.supportedTransactionVersions` has `1`; otherwise build v0 (hardware wallets such as Ledger do not sign v1 as of December 2026)
 
 **Lab Exercise: Transaction Builder with Kit APIs**
 
 Create a transaction builder component that:
 
 - Manages state for recipient, amount, and transaction status
-- Creates a Solana client using `createClient()` for devnet
+- Uses the app client from Week 2 (`useClient<AppClient>()`), whose RPC plugin sets `transactionConfig: { version: 1 }`
 - Implements transaction building function that:
   - Updates status through building phases
   - Fetches latest blockhash for transaction lifetime
@@ -40,13 +41,13 @@ Create a transaction builder component that:
     - Proper account keys (sender as signer/writable, recipient as writable)
     - Encoded data with transfer discriminator and amount in lamports
   - Uses Kit's transaction message APIs to:
-    - Create v0 transaction message
+    - Create a v1 transaction message (`createTransactionMessage({ version: 1 })`; set its resource limits before sending, as in Lesson 2)
     - Set fee payer signer
     - Set transaction lifetime with blockhash
     - Append transfer instruction
     - Support adding multiple instructions
   - Signs and sends transaction
-  - Waits for confirmation at 'confirmed' level
+  - Waits for confirmation at 'finalized' level
   - Handles errors appropriately
 - Provides UI with:
   - Input fields for recipient and amount
@@ -69,7 +70,7 @@ Create a transaction builder component that:
 - Building complex multi-instruction transactions
 - Compute unit optimization
 - Priority fees implementation
-- Transaction size limits
+- Transaction size limits (1232 bytes for legacy and v0; 4096 bytes for v1, with up to 64 addresses and 64 instructions; sending or simulating a transaction over 1232 bytes needs `encoding: 'base64'`)
 - Instruction ordering importance
 
 **Lab Exercise: Complex Multi-Instruction Transactions**
@@ -83,28 +84,56 @@ Build a complex transaction builder that:
 
 **Transaction Building Logic:**
 
-- Creates client using `createClient()` and fetches latest blockhash
-- Estimates compute units based on operation count
-- Constructs compute budget instructions:
+- Uses the app client from Week 2 (`useClient<AppClient>()`) and fetches latest blockhash
+- Estimates compute units by simulation (`estimateResourceLimitsFactory`), using per-operation figures only as display hints
+- Constructs compute budget instructions (the legacy/v0 form):
   - Sets compute unit limit (max 1.4M)
   - Sets priority fee in microlamports
+  - On v1 these ComputeBudget instructions are ignored: the limits and the priority fee go in the message config instead (see the v1 form below)
 - Maps operations to appropriate instructions
 - Uses Kit transaction message APIs to build transaction:
-  - Creates v0 transaction message
+  - Creates a v1 transaction message (`createTransactionMessage({ version: 1 })`), or a v0 message for the legacy/v0 form
   - Sets fee payer and lifetime
-  - Adds compute budget instructions first
+  - Adds compute budget instructions first (legacy/v0 form only; on v1 the limits and the fee go in the message config)
   - Appends operation instructions in order
 - Simulates transaction before sending:
   - Checks for simulation errors
   - Logs compute units consumed
 - Signs and sends final transaction
 
+The v1 form of the budget (as of December 2026, `@solana/kit` 8.x):
+
+```ts
+const estimateAndSetLimits = estimateAndSetResourceLimitsFactory(
+  estimateResourceLimitsFactory({ rpc })
+);
+
+// 1. v1 message: the priority fee is a total in lamports; limits start provisory
+let message = pipe(
+  createTransactionMessage({ version: 1 }),
+  m => setTransactionMessageFeePayerSigner(signer, m),
+  m => setTransactionMessageLifetimeUsingBlockhash(blockhash, m),
+  m => appendTransactionMessageInstruction(instruction, m),
+  m => setTransactionMessagePriorityFeeLamports(lamports(5_000n), m),
+  m => fillTransactionMessageProvisoryResourceLimits(m),
+);
+
+// 2. One simulation measures the compute unit limit and the loaded-accounts data size
+message = await estimateAndSetLimits(message);
+
+// 3. Refresh the blockhash: the simulation took time
+const { value: freshBlockhash } = await rpc.getLatestBlockhash().send();
+message = setTransactionMessageLifetimeUsingBlockhash(freshBlockhash, message);
+```
+
+To set the two limits by hand instead, use `setTransactionMessageComputeUnitLimit` and `setTransactionMessageLoadedAccountsDataSizeLimit`; the unset v1 limits default to zero.
+
 **UI Components:**
 
 - Display operations with visual indicators
 - Show compute unit estimates per operation
 - Calculate total estimated compute units
-- Display priority fee calculation
+- Display the priority fee: a total in lamports on v1; on the v0 fallback, micro-lamports per compute unit times the compute unit limit, divided by 1,000,000 and rounded up
 - Execute button to trigger transaction
 - Proper styling with cards and sections
 
@@ -124,7 +153,7 @@ Build a complex transaction builder that:
 - Implementing retry logic
 - Handling dropped transactions
 - WebSocket vs polling confirmation
-- Transaction expiration handling
+- Transaction expiration handling (a blockhash lives 150 blocks, about 30 seconds at 200 ms slots as of December 2026, and about 60 seconds at the earlier 400 ms slots; on the manual path refresh it after any simulation)
 
 **Lab Exercise: Transaction Confirmation and Retry System**
 
@@ -140,7 +169,7 @@ Build a complex transaction builder that:
     - Timeout checking
     - Transaction confirmation attempts
     - Error result handling
-    - Transaction details fetching
+    - Transaction details fetching (`getTransaction` with `maxSupportedTransactionVersion: 1`)
     - Delay between retries
     - Proper error logging
   - Returns confirmation status with slot and error info
@@ -233,14 +262,14 @@ Create a comprehensive transaction management interface that includes:
 ### Required Reading
 
 - [Solana Dev Skill — solana-foundation/solana-dev-skill](https://github.com/solana-foundation/solana-dev-skill/tree/main/skills/solana-dev)
-- [@solana/kit Transaction Documentation](https://solana.com/docs/clients/official/javascript)
-- [Transaction Confirmation Best Practices](https://solana.com/docs/core/transactions/confirmation)
-- [Compute Budget Documentation](https://docs.solana.com/developing/programming-model/runtime#compute-budget)
+- [@solana/kit Transaction Documentation](https://solana.com/developers/docs/clients/official/javascript)
+- [Transaction Confirmation Best Practices](https://solana.com/developers/cookbook/transactions/confirmation)
+- [Compute Budget Documentation](https://solana.com/developers/docs/core/fees/compute-budget)
 
 ### Supplementary Materials
 
 - [Priority Fees Explained](https://www.helius.dev/docs/sending-transactions/optimizing-transactions)
-- [Versioned Transactions Guide](https://solana.com/docs/core/transactions/versions)
+- [Versioned Transactions Guide](https://solana.com/developers/cookbook/transactions/versions)
 
 ### Practice Exercises
 
@@ -255,8 +284,8 @@ Create a comprehensive transaction management interface that includes:
 
 **Solution:**
 
-- Create and use address lookup tables for v0 transactions
-- Reduce account references by using lookup tables
+- Use a v1 transaction (4096-byte limit; address lookup tables are not available on v1); on the v0 fallback for wallets without v1 support, create and use address lookup tables
+- On the v0 fallback, reduce account references by using lookup tables
 - Split large transactions into multiple smaller ones
 - Consider instruction data optimization
 
@@ -270,6 +299,14 @@ Create a comprehensive transaction management interface that includes:
 - Consider using separate transactions
 - Set appropriate compute unit limits
 
+### Issue: v1 transaction fails with `MaxLoadedAccountsDataSizeExceeded`
+
+**Solution:**
+
+- Unset v1 limits default to zero, so set both the compute unit limit and the loaded-accounts data size limit
+- On a plugin client, leave `estimateResourceLimits` at its default (`true`); on the manual path, estimate with `estimateAndSetResourceLimitsFactory`
+- The estimate has no margin, so add headroom and round the data size up to the next 32 KiB page
+
 ### Issue: Transaction dropped
 
 **Solution:**
@@ -278,12 +315,12 @@ Create a comprehensive transaction management interface that includes:
 - Rebuild transaction with new blockhash
 - Implement exponential backoff for retries
 - Monitor transaction expiration
-- Use durable nonces for critical transactions
+- Use durable nonces for critical transactions (they still work, but are being deprecated as of December 2026, so do not treat them as the long-term answer)
 
 ## Week 5 Quiz Questions
 
 1. How do Kit's transaction message APIs improve transaction building?
-2. When should you use v0 vs legacy transactions?
+2. When should you use v1, v0 and legacy transactions?
 3. What factors determine optimal priority fees?
 4. How do different confirmation strategies compare?
 5. What are the benefits of transaction simulation?

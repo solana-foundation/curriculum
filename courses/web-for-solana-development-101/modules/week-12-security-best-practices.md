@@ -36,7 +36,7 @@ Learning outcomes for this week include:
 
 **Core Methods:**
 - **isValidPublicKey**:
-  - Try creating PublicKey instance
+  - Check the string with isAddress(value) from @solana/kit (use address(value) when a branded Address is needed)
   - Return boolean based on success
   - Handle invalid addresses gracefully
 
@@ -212,7 +212,7 @@ Learning outcomes for this week include:
   - Trigger alerts if needed
 
 - **monitorWalletActivity**:
-  - Fetch recent transactions
+  - Fetch recent transactions (read them with maxSupportedTransactionVersion: 1, or v1 transactions fail)
   - Check multiple suspicious patterns:
     - Rapid transaction frequency
     - Large transfer amounts
@@ -346,13 +346,13 @@ Build a complete security system for your note-taking dApp:
 ### Security Tools
 - [OWASP ZAP](https://www.zaproxy.org/) - Security testing
 - [Burp Suite](https://portswigger.net/burp) - Web vulnerability scanner
-- [Mythril](https://github.com/ConsenSys/mythril) - Smart contract analysis
-- [SonarQube](https://www.sonarqube.org/) - Code security analysis
+- [Trident](https://github.com/Ackee-Blockchain/trident) - Fuzz testing for Solana programs
+- [SonarQube](https://www.sonarsource.com/products/sonarqube/) - Code security analysis
 
 ### Security Standards
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/)
 - [Web3 Security Best Practices](https://consensys.github.io/smart-contract-best-practices/)
-- [Solana Security Guidelines](https://docs.solana.com/developing/on-chain-programs/developing-rust#security-considerations)
+- [Solana Security Guidelines](https://solana.com/developers/docs/tools/security)
 
 ### Learning Resources
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security)
@@ -364,7 +364,7 @@ Build a complete security system for your note-taking dApp:
 ### Issue: CSP blocking legitimate resources
 **Solution:** Whitelist specific domains:
 ```typescript
-"connect-src 'self' https://api.solana.com https://*.ipfs.io"
+"connect-src 'self' https://api.mainnet-beta.solana.com https://*.ipfs.io"
 ```
 
 ### Issue: Rate limiting affecting legitimate users

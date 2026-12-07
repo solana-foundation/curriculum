@@ -129,7 +129,7 @@ Learning outcomes for this week include:
 
 - **getSharedNotes**:
   - Query notes shared with current wallet
-  - Use memcmp filter at sharedWith offset
+  - Use memcmp filter at sharedWith offset (a getProgramAccounts query). As of December 2026 this method still works, but Agave 4.5 deprecates the validator's account-scan RPC methods and plans to remove them in Agave 5.0; production apps should plan to read this data from an indexer or an RPC provider's indexed API.
   - Map results with permissions
   - Return formatted shared notes
 

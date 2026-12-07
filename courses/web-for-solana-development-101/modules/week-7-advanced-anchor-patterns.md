@@ -265,7 +265,7 @@ Create a comprehensive social media dashboard with advanced Anchor patterns:
 ### Required Reading
 - [Anchor PDA Guide](https://www.anchor-lang.com/docs/pdas)
 - [React Query Optimistic Updates](https://tanstack.com/query/latest/docs/react/guides/optimistic-updates)
-- [Solana Account Subscription](https://docs.solana.com/developing/clients/jsonrpc-api#accountsubscribe)
+- [Solana Account Subscription](https://solana.com/developers/docs/rpc/websocket/accountsubscribe)
 
 ### Supplementary Materials
 

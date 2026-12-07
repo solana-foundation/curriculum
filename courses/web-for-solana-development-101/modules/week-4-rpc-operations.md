@@ -10,7 +10,7 @@ Learning outcomes for this week include:
 
 1. Master the RPC plugin (`@solana/kit-plugin-rpc`) for data queries
 2. Implement efficient token account operations
-3. Set up WebSocket subscriptions with Kit watchers for real-time updates
+3. Set up WebSocket subscriptions with Kit `rpcSubscriptions` for real-time updates
 4. Optimize RPC usage for performance
 5. Handle RPC errors and implement fallback strategies
 
@@ -20,9 +20,11 @@ Learning outcomes for this week include:
 
 **Topics Covered:**
 
-- RPC plugin client architecture (`createClient().use(solanaDevnetRpc())`)
+- RPC plugin client architecture (`createClient().use(rpc('https://api.devnet.solana.com'))`)
 - Essential RPC methods for dApp development
+- Reading transactions: pass `maxSupportedTransactionVersion: 1` (the JSON integer) to `getTransaction`, `getBlock` and `blockSubscribe`; with `0` or nothing, `getTransaction` fails with error `-32015` on a v1 transaction and one v1 transaction fails the whole `getBlock` response, while `getSignaturesForAddress` is unaffected
 - Understanding commitment levels
+  - As of December 2026, `confirmed` and `finalized` describe the same state (Alpenglow, October 2026), so new code reads at `finalized`; `processed` is unchanged
 - Batch operations and performance
 - Error handling patterns
 
@@ -33,7 +35,7 @@ Build an RPC Explorer component that:
 - Creates a Solana client using `createClient()` configured for devnet
 - Manages state for address input, data results, and loading status
 - Implements address exploration functionality that:
-  - Fetches account info with `jsonParsed` encoding and `confirmed` commitment
+  - Fetches account info with `jsonParsed` encoding and `finalized` commitment
   - Retrieves account balance separately
   - Gets recent transaction signatures (limit to 5)
   - Determines if address is a program (executable)
@@ -84,8 +86,9 @@ Create a token portfolio system with these components:
      - Standard SPL Token Program accounts
      - Token-2022 Program accounts
    - Apply filters for efficiency:
-     - Data size filter (165 bytes for standard token accounts)
+     - Data size filter (165 bytes) for standard SPL Token accounts only; Token-2022 accounts with extensions are larger, so skip this filter for that program
      - Memcmp filter at offset 32 for owner matching
+   - As of December 2026 these filtered account queries (`getProgramAccounts`) still work, but Agave 4.5 deprecates the validator's account-scan RPC methods and plans to remove them in Agave 5.0; production apps should plan to read this data from an indexer or an RPC provider's indexed API
    - Parse and combine results from both programs
    - Transform account data to extract:
      - Public key
@@ -124,7 +127,7 @@ Create a token portfolio system with these components:
 
 - Real-time data with WebSocket RPC
 - Account change notifications
-- Slot updates and block production
+- Slot updates and block production (slots are 200 ms as of December 2026, so slot notifications arrive about five times a second)
 - Managing subscription lifecycle
 - Reconnection strategies
 
@@ -138,7 +141,7 @@ Implement real-time monitoring components:
    - Manage state for balance, last update time, and subscription reference
    - Implement initial balance fetch on mount
    - Set up WebSocket subscription that:
-     - Subscribes to account notifications with confirmed commitment
+     - Subscribes to account notifications with finalized commitment
      - Handles incoming balance updates
      - Updates UI with new balance and timestamp
      - Implements error handling with automatic reconnection (5-second delay)
@@ -230,14 +233,14 @@ Create a mini blockchain explorer that demonstrates advanced RPC usage:
 ### Required Reading
 
 - [Solana Dev Skill — solana-foundation/solana-dev-skill](https://github.com/solana-foundation/solana-dev-skill/tree/main/skills/solana-dev)
-- [@solana/kit RPC Documentation](https://solana.com/docs/clients/official/javascript)
-- [Solana RPC API Reference](https://docs.solana.com/api/http)
-- [WebSocket API Guide](https://docs.solana.com/api/websocket)
+- [@solana/kit RPC Documentation](https://solana.com/developers/docs/clients/official/javascript)
+- [Solana RPC API Reference](https://solana.com/developers/docs/rpc/http)
+- [WebSocket API Guide](https://solana.com/developers/docs/rpc/websocket)
 
 ### Supplementary Materials
 
 - [RPC Best Practices](https://rpcfast.com/blog/solana-rpc-node-full-guide)
-- [Token Account Structure](https://spl.solana.com/token#account-data)
+- [Token Account Structure](https://solana.com/developers/docs/tokens#token-account)
 
 ### Practice Exercises
 

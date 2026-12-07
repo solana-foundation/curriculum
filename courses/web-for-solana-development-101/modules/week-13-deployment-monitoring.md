@@ -142,7 +142,7 @@ Learning outcomes for this week include:
 - Fail on critical issues
 
 **Build Job:**
-- Install Solana CLI
+- Install Solana CLI, plus cargo-build-sbf (not bundled with the CLI since Agave 4.5: cargo install cargo-build-sbf --force --locked)
 - Build Next.js application
 - Build Anchor program
 - Upload artifacts for deployment
@@ -246,7 +246,7 @@ Learning outcomes for this week include:
   - Tag by component and action
 
 **Performance Monitoring:**
-- Track Core Web Vitals (LCP, FID, CLS)
+- Track Core Web Vitals (LCP, INP, CLS)
 - Monitor page load times
 - Measure DOM content loaded
 - Observe layout shifts
@@ -256,6 +256,7 @@ Learning outcomes for this week include:
 - Count failures
 - Alert on high latency (>2s)
 - Categorize by success/failure
+- Read transactions with maxSupportedTransactionVersion: 1; without it getTransaction fails on a v1 transaction and getBlock fails for the whole block
 
 **2. Analytics Dashboard Component:**
 
@@ -362,8 +363,8 @@ Complete the following deployment and monitoring setup:
 ### Deployment Platforms
 - [Vercel](https://vercel.com/) - Next.js hosting
 - [Netlify](https://www.netlify.com/) - Static site hosting
-- [Cloudflare Pages](https://pages.cloudflare.com/) - Edge deployment
-- [Railway](https://railway.app/) - Full-stack deployment
+- [Cloudflare Pages](https://www.cloudflare.com/products/pages/) - Edge deployment
+- [Railway](https://railway.com/) - Full-stack deployment
 
 ### Monitoring Tools
 - [Sentry](https://sentry.io/) - Error tracking
