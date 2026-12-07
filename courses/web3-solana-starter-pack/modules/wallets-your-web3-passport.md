@@ -28,6 +28,8 @@ Think of it this way:
 
 Unlike a bank app, there’s no “forgot password.” With a wallet, *you* hold the keys. That’s freedom — and it’s also responsibility.
 
+Some people ask whether future quantum computers could break the keys wallets use. In December 2026 the people who build Solana [announced](https://solana.com/news/solana-is-going-post-quantum) that they are aiming to add quantum-resistant protection for wallets during 2027, and they say wallet owners do not need to do anything today.
+
 ---
 
 ## ✉️ Wallet Addresses: Your Web3 Mailing Address
@@ -48,9 +50,9 @@ If your wallet is your **passport**, then your wallet address is like your **hom
 
 Just like you’d choose between a backpack, a roller bag, or a suitcase for a trip, there are different wallets for Solana:  
 
-- **[Phantom](https://phantom.app/):** lightweight, beginner-friendly, and smooth.  
-- **[Solflare](https://solflare.com/):** reliable, works everywhere, great with Ledger hardware wallets.  
-- **[Backpack](https://backpack.app/):** the adventurous option, built for people who want to explore xNFTs and advanced features.  
+- **[Phantom](https://phantom.com/):** lightweight, beginner-friendly, and smooth.  
+- **[Solflare](https://www.solflare.com/):** reliable, works everywhere, great with Ledger hardware wallets.  
+- **[Backpack](https://backpack.exchange/):** the adventurous option, built for people who want to explore xNFTs and advanced features.  
 
 👉 In this journey, we’ll mostly use **Phantom**,  but the same logic applies across them all.  
 
@@ -68,7 +70,7 @@ That’s what setting up your wallet feels like.
 
 ### On Desktop (browser extension):  
 
-1. Download Phantom from [phantom.app/download](https://phantom.app/download).  
+1. Download Phantom from [phantom.com/download](https://phantom.com/download).  
 2. Click **Create New Wallet**.  
 3. **Write down your seed phrase** on paper. This is your master key.  
 4. Set a password for quick access.  
@@ -172,10 +174,10 @@ If you can explain it, you truly own the knowledge.
 
 ## 📚 Further Learning (2025, verified)  
 
-- [Phantom Wallet — Official Setup Guide](https://help.phantom.app/hc/en-us/articles/4406388629780-Getting-Started)  
-- [Solflare — Beginner’s Guide](https://solflare.com/guide)  
-- [Backpack Wallet Overview](https://backpack.app/)  
-- [Solana Foundation: Intro to Wallets](https://solana.com/learn/wallets)  
+- [Phantom Wallet — Official Setup Guide](https://help.phantom.com/sections/get-started-4406292675731)  
+- [Solflare — Beginner’s Guide](https://help.solflare.com/en/articles/5797200-how-to-get-started-with-solflare)  
+- [Backpack Wallet Overview](https://backpack.exchange/)  
+- [Solana Foundation: Intro to Wallets](https://solana.com/learn/what-is-a-wallet)  
 - [Video: How to Use Phantom Wallet (2024 Tutorial, YouTube)](https://www.youtube.com/watch?v=_nKrHyLeSP8) 
 
 ## 🔗 Navigation  

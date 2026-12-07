@@ -16,32 +16,33 @@ This isn’t a rigid “7 days and you’re done” sprint. Think of it as a **l
 **Step 1 – Environment**  
 Install the core tools:  
 
-- [Install Solana CLI](https://solana.com/docs/intro/installation)  
+- [Install Solana CLI](https://solana.com/developers/docs/intro/installation/dependencies)  
 - [Install Anchor](https://www.anchor-lang.com/docs/installation)  
-- [Download Phantom Wallet](https://phantom.app/download)  
-Bookmark: [Quick Start Guide](https://solana.com/docs/intro/quick-start), [Solana Cookbook](https://solana.com/developers/cookbook).  
+- [Download Phantom Wallet](https://phantom.com/download)  
+Bookmark: [Quick Start Guide](https://solana.com/developers/docs/quickstart), [Solana Cookbook](https://solana.com/developers/cookbook).  
+
+**Heads-up:** the install page gives you a stable Anchor 1.x release, which is what this curriculum’s Anchor course uses (Anchor 1.2); “Anchor v2” is a preview release as of December 2026.
 
 **Step 2 – On-chain moves**  
 
 - [Request SOL airdrop on Devnet](https://solana.com/developers/cookbook/development/test-sol)  
-- [SPL token cookbook recipes (create, mint, transfer)](https://solana.com/developers/cookbook/tokens)  
+- [SPL token basics (create, mint, transfer)](https://solana.com/developers/docs/tokens/basics)  
 - [Inspect in Explorer](https://explorer.solana.com?cluster=devnet)  
 
 **Step 3 – Your first contract**  
 
-- [The Anchor book — build your first Anchor program](https://book.anchor-lang.com/)  
-- [Deploy to devnet](https://solana.com/developers/cookbook/programs/deploy)  
+- [Anchor docs — build your first Anchor program](https://www.anchor-lang.com/docs/quickstart/local)  
+- [Deploy to devnet](https://solana.com/developers/docs/programs/deploying)  
 - [Connect your dev environment, then run your first client script](https://solana.com/developers/cookbook/development/connect-environment)  
 
 **Step 4 – NFTs as keys**  
 
-- [Metaplex Token Metadata — docs for minting NFTs](https://developers.metaplex.com/token-metadata)  
-- [Gate a page with NFT ownership](https://developers.metaplex.com/guides/nft-gating)  
+- [Metaplex Token Metadata — docs for minting NFTs](https://www.metaplex.com/docs/smart-contracts/token-metadata)  
 
 **Step 5 – Front end**  
 
 - [Kit plugin clients with @solana/kit](https://github.com/solana-foundation/solana-dev-skill/tree/main/skills/solana-dev) to connect wallets  
-- [Read token balances with @solana/kit](https://solanacookbook.com/references/accounts.html#how-to-get-token-balance)  
+- [How to get a token account’s balance (Solana Cookbook)](https://solana.com/developers/cookbook/tokens/get-token-balance)  
 - Call your program from a minimal React app  
 
 **Step 6 – Ship a demo**  
@@ -59,9 +60,9 @@ Bookmark: [Quick Start Guide](https://solana.com/docs/intro/quick-start), [Solan
 - [Solana Developers Hub](https://solana.com/developers)  
 - [Solana Cookbook](https://solana.com/developers/cookbook)  
 - [Anchor docs](https://www.anchor-lang.com)  
-- [Solana Playground](https://beta.solpg.io)  
-- [Metaplex Dev Hub](https://developers.metaplex.com)  
-- [Jupiter dev docs](https://dev.jup.ag/docs)  
+- [Solana Playground](https://playground.solana.com)  
+- [Metaplex Dev Hub](https://www.metaplex.com/docs)  
+- [Jupiter dev docs](https://developers.jup.ag/docs/get-started)  
 
 ## First projects to try after the loop
 
@@ -88,15 +89,15 @@ If you can say it clearly, you can do it.
 ## 📚 Further learning
 
 - [Solana Developers](https://solana.com/developers)  
-- [Quick Start](https://solana.com/docs/intro/quick-start)  
+- [Quick Start](https://solana.com/developers/docs/quickstart)  
 - [Solana Cookbook](https://solana.com/developers/cookbook)  
 - [Anchor docs](https://www.anchor-lang.com)  
-- [Solana Playground](https://beta.solpg.io)  
-- [Metaplex Dev Hub](https://developers.metaplex.com)  
-- [Jupiter dev docs](https://dev.jup.ag/docs)  
+- [Solana Playground](https://playground.solana.com)  
+- [Metaplex Dev Hub](https://www.metaplex.com/docs)  
+- [Jupiter dev docs](https://developers.jup.ag/docs/get-started)  
 - [Solana Tech Discord](https://discord.com/invite/solana)  
 - [Solana Stack Exchange](https://solana.stackexchange.com)  
 
 ### ⬅️ Previous  
 
-[🔄 Try a Swap & Send Payment](./swap-and-payment.md)  
+[🔄 Try a Swap & Send Payment](./swap-and-send-payment.md)  

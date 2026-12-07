@@ -19,8 +19,8 @@ In simplest terms, it’s like a shared Google Sheet, but *everyone* writes to i
 1. **Nodes keep copies of the ledger,** like friends all having the same shared document.
 2. **Consensus mechanisms** help the network agree on what gets added:
     - Traditional Proof of Work (PoW) is like solving difficult puzzles (Ethereum now uses [PoS](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/)).
-    - Solana uses **Proof of Stake + Proof of History**, letting nodes verify order quickly and cheaply. ([solana consensus explainer](https://neodyme.io/en/blog/solana_consensus/))
-3. **Once a block is approved**, it’s added forever, so your actions become part of an unchangeable history.
+    - Solana uses **Proof of Stake**. Since October 2026, validators agree on blocks with a protocol called **Alpenglow**, which finalizes a transaction in a fraction of a second. (Solana launched with a built-in clock called Proof of History and used it until then.) ([Alpenglow explainer](https://solana.com/upgrades/alpenglow))
+3. **Once a block is approved**, it’s added forever, so your actions become part of an unchangeable history. Solana produces a new block about every 200 milliseconds (a fifth of a second) as of December 2026.
 
 ---
 
@@ -32,7 +32,7 @@ Let this quick animation by Whiteboard Crypto help it click:
 
 Cyfrin Updraft also does a good job of explaining things below:
 
-[How Does a Blockchain Work? (Animated + Examples)](https://updraft.cyfrin.io/courses/blockchain-basics/basics/how-the-blockchain-works?utm_source=chatgpt.com)
+[How Does a Blockchain Work? (Animated + Examples)](https://updraft.cyfrin.io/courses/blockchain-basics/basics/how-the-blockchain-works)
 
 *(Yes, it works!)*
 
