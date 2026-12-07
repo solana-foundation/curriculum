@@ -28,7 +28,7 @@
 
 ## Reading Assignment
 
-- [SPL Token Documentation](https://spl.solana.com/token)
+- [SPL Token Documentation](https://www.solana-program.com/docs/token)
 - [Anchor CPI Guide](https://www.anchor-lang.com/docs/cross-program-invocations)
 - [CPI Security Patterns](https://github.com/slowmist/solana-smart-contract-security-best-practices)
 
@@ -45,7 +45,7 @@
 ### Basic Token Transfer CPI
 
 ```rust
-use anchor_spl::token::{self, Transfer, TokenAccount};
+use anchor_spl::token::{self, Token, TokenAccount, Transfer};
 
 #[derive(Accounts)]
 pub struct TransferTokens<'info> {
@@ -64,8 +64,7 @@ pub fn transfer_tokens(ctx: Context<TransferTokens>, amount: u64) -> Result<()> 
         authority: ctx.accounts.authority.to_account_info(),
     };
 
-    let cpi_program = ctx.accounts.token_program.to_account_info();
-    let cpi_ctx = CpiContext::new(cpi_program, cpi_accounts);
+    let cpi_ctx = CpiContext::new(ctx.accounts.token_program.key(), cpi_accounts);
 
     token::transfer(cpi_ctx, amount)
 }
@@ -75,11 +74,10 @@ pub fn transfer_tokens(ctx: Context<TransferTokens>, amount: u64) -> Result<()> 
 
 ```rust
 pub fn transfer_with_pda_authority(ctx: Context<TransferWithPDA>, amount: u64) -> Result<()> {
-    let seeds = &[
+    let signer_seeds: &[&[&[u8]]] = &[&[
         b"authority",
-        &[ctx.accounts.authority_pda.bump]
-    ];
-    let signer_seeds = &[&seeds[..]];
+        &[ctx.accounts.authority_pda.bump],
+    ]];
 
     let cpi_accounts = Transfer {
         from: ctx.accounts.from.to_account_info(),
@@ -87,14 +85,15 @@ pub fn transfer_with_pda_authority(ctx: Context<TransferWithPDA>, amount: u64) -
         authority: ctx.accounts.authority_pda.to_account_info(),
     };
 
-    let cpi_program = ctx.accounts.token_program.to_account_info();
-    let cpi_ctx = CpiContext::new_with_signer(cpi_program, cpi_accounts, signer_seeds);
+    let cpi_ctx = CpiContext::new_with_signer(ctx.accounts.token_program.key(), cpi_accounts, signer_seeds);
 
     token::transfer(cpi_ctx, amount)
 }
 ```
 
 ## SPL Token Operations
+
+Since epoch 971 (May 2026), the SPL Token program at its usual program id on mainnet runs p-token, an optimized implementation: its account layouts and existing instructions are unchanged, so the CPI calls on this page still work, and token CPIs use far fewer compute units.
 
 ### Minting Tokens
 
@@ -122,6 +121,8 @@ pub fn transfer_with_pda_authority(ctx: Context<TransferWithPDA>, amount: u64) -
 - Validate token account mints match expectations
 - Check account initialization status
 - Verify program IDs for all CPI targets
+- After a CPI that changes an account you read again, call `reload()` on it so you do not act on the stale pre-CPI copy
+- Use Anchor 1.2.2 or later: since account data direct mapping went live on mainnet (November 2026), earlier releases fail with `ExternalAccountDataModified` when a typed account is reassigned through a CPI
 
 ### Authority Patterns
 
@@ -157,8 +158,27 @@ pub fn transfer_with_pda_authority(ctx: Context<TransferWithPDA>, amount: u64) -
 - Composable DeFi primitives
 - Cross-protocol communication
 
+## Anchor v2 Preview: CPI
+
+Anchor v2 is a release candidate (2.0.0-rc.4 as of December 2026) and is not audited; this course targets Anchor 1.2.x.
+
+- CPI accounts are passed as borrow-tracked `CpiHandle`s, made with `cpi_handle()` (read-only) or `cpi_handle_mut()` (writable), so Rust can reject concurrent mutable access to the same typed account at compile time.
+- After a CPI, a `BorshAccount` is reacquired with `reacquire_borrow_mut()` (this replaces v1's `reload()`). A zero-copy `Account` needs `revalidate_after_cpi()` only if the callee could close, reassign or resize it, or calls back into your program.
+
+```rust
+let accounts = token::accounts::TransferChecked {
+    from: ctx.accounts.from.cpi_handle_mut(),
+    mint: ctx.accounts.mint.cpi_handle(),
+    to: ctx.accounts.to.cpi_handle_mut(),
+    authority: ctx.accounts.authority.cpi_handle(),
+};
+let cpi = CpiContext::new(ctx.accounts.token_program.address(), accounts);
+```
+
+See [Cross-program invocation](https://v2.anchor-lang.com/docs/v2/fundamentals/cpi/) in the v2 docs.
+
 ## Resources
 
-- [SPL Token Examples](https://solana.com/docs/tokens)
-- [Anchor CPI Examples](https://github.com/solana-foundation/anchor/tree/master/examples/tutorial)
+- [SPL Token Examples](https://solana.com/developers/docs/tokens)
+- [Anchor CPI Examples](https://github.com/otter-sec/anchor/tree/master/examples/tutorial)
 - [Token Program Guide](https://www.quicknode.com/guides/solana-development/anchor/token-2022)

@@ -77,6 +77,8 @@
 ### Time-Lock Fundamentals
 
 - Different timing mechanisms: Unix timestamps vs slot-based timing
+- Slots are not a stable wall-clock unit: slots target 200 ms since October 2026 (400 ms until August 2026), and an epoch is still 432,000 slots, about 24 hours, so a delay counted in slots lasts half as long as it used to
+- Express wall-clock delays with `Clock::unix_timestamp`: since Alpenglow the leader sets it within protocol bounds, and it remains a coarse clock
 - Security considerations for time manipulation attacks
 - Unlock condition evaluation and validation
 - Emergency override mechanisms and security implications

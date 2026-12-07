@@ -28,7 +28,6 @@
 
 ## Reading Assignment
 
-- [Solana Event-Driven dApp Logic](https://instantnodes.io/articles/solana-event-driven-dapp-logic)
 - [Revisiting Solana’s Architecture for Accessibility and Decentralization](https://medium.com/@kyodo-tech/revisiting-solanas-architecture-for-accessibility-and-decentralization-36f1df3e7efb)
 
 ## Homework
@@ -125,7 +124,7 @@ pub fn call_other_program(ctx: Context<CallOther>) -> Result<()> {
     };
 
     let cpi_ctx = CpiContext::new(
-        ctx.accounts.other_program.to_account_info(),
+        ctx.accounts.other_program.key(),
         cpi_accounts,
     );
 

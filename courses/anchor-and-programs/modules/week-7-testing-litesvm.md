@@ -46,15 +46,18 @@
 
 ### Installation and Configuration
 
-<!-- UPDATE: version alignment – updated dependency versions to Anchor 1.2.0, LiteSVM 0.16, and Solana Agave 3.0 baseline; TypeScript-side tests use @solana/kit-plugin-litesvm -->
+<!-- UPDATE: version alignment – dependency versions aligned to Anchor 1.2.2 and LiteSVM 0.18 (Agave 4.3-based) as of December 2026; TypeScript-side tests use @solana/kit-plugin-litesvm -->
 
 ```toml
 # Cargo.toml
 [dev-dependencies]
-litesvm = "0.16"
+# litesvm 0.18 needs Rust 1.97.1 or newer
+litesvm = "0.18"
 anchor-lang = "1.2"
-solana-sdk = "3.0"
-tokio = { version = "1.0", features = ["macros"] }
+solana-account = "4"
+solana-keypair = "3"
+solana-signer = "3"
+solana-transaction = "4"
 ```
 
 For TypeScript-side tests, use `@solana/kit-plugin-litesvm` with a kit plugin client:
@@ -75,19 +78,16 @@ const client = await createClient()
 ```rust
 use anchor_lang::prelude::*;
 use litesvm::LiteSVM;
-use solana_sdk::{
-    signature::Keypair,
-    signer::Signer,
-    transaction::Transaction,
-};
+use solana_keypair::Keypair;
+use solana_signer::Signer;
+use solana_transaction::Transaction;
 
-#[tokio::test]
-async fn test_program_initialization() {
+#[test]
+fn test_program_initialization() {
     let mut svm = LiteSVM::new();
 
-    // Deploy your program
-    let program_keypair = Keypair::new();
-    svm.add_program_from_file(program_keypair.pubkey(), "target/deploy/your_program.so");
+    // Deploy your program at the id it declares with declare_id!
+    svm.add_program_from_file(your_program::id(), "target/deploy/your_program.so").unwrap();
 
     // Your test logic here
     let payer = Keypair::new();
@@ -105,11 +105,10 @@ async fn test_program_initialization() {
 ```rust
 use anchor_lang::AccountDeserialize;
 
-#[tokio::test]
-async fn test_account_state() {
+#[test]
+fn test_account_state() {
     let mut svm = LiteSVM::new();
-    let program_keypair = Keypair::new();
-    svm.add_program_from_file(program_keypair.pubkey(), "target/deploy/your_program.so");
+    svm.add_program_from_file(your_program::id(), "target/deploy/your_program.so").unwrap();
 
     // Initialize test account
     let user_account = Keypair::new();
@@ -129,52 +128,45 @@ async fn test_account_state() {
 ### Error Testing
 
 ```rust
-#[tokio::test]
-async fn test_expected_failures() {
+#[test]
+fn test_expected_failures() {
     let mut svm = LiteSVM::new();
-    let program_keypair = Keypair::new();
-    svm.add_program_from_file(program_keypair.pubkey(), "target/deploy/your_program.so");
+    svm.add_program_from_file(your_program::id(), "target/deploy/your_program.so").unwrap();
 
     // Test unauthorized access
     let unauthorized_user = Keypair::new();
     let result = execute_restricted_instruction(&mut svm, &unauthorized_user);
 
     assert!(result.is_err());
-    assert!(result.unwrap_err().to_string().contains("Unauthorized"));
+    // Anchor writes the error name to the program logs
+    let failed = result.unwrap_err();
+    assert!(failed.meta.logs.iter().any(|log| log.contains("Unauthorized")));
 }
 ```
 
 ### Time Manipulation
 
 ```rust
-#[tokio::test]
-async fn test_time_sensitive_operations() {
+#[test]
+fn test_time_sensitive_operations() {
     let mut svm = LiteSVM::new();
-    let program_keypair = Keypair::new();
-    svm.add_program_from_file(program_keypair.pubkey(), "target/deploy/your_program.so");
+    svm.add_program_from_file(your_program::id(), "target/deploy/your_program.so").unwrap();
 
     // Set specific timestamp for testing
     let test_timestamp = 1000000000i64;
-    svm.set_clock(Clock {
-        slot: 100,
-        epoch_start_timestamp: test_timestamp,
-        epoch: 1,
-        leader_schedule_epoch: 1,
-        unix_timestamp: test_timestamp,
-    });
+    let mut clock = svm.get_sysvar::<Clock>();
+    clock.slot = 100;
+    clock.unix_timestamp = test_timestamp;
+    svm.set_sysvar::<Clock>(&clock);
 
     // Test time-dependent functionality
     let result = execute_time_locked_instruction(&mut svm);
     assert!(result.is_ok());
 
     // Advance time and test expiration
-    svm.set_clock(Clock {
-        slot: 200,
-        epoch_start_timestamp: test_timestamp,
-        epoch: 1,
-        leader_schedule_epoch: 1,
-        unix_timestamp: test_timestamp + 86400, // +1 day
-    });
+    clock.slot = 200;
+    clock.unix_timestamp = test_timestamp + 86400; // +1 day
+    svm.set_sysvar::<Clock>(&clock);
 
     let expired_result = execute_time_locked_instruction(&mut svm);
     assert!(expired_result.is_err());
@@ -219,8 +211,8 @@ fn generate_test_user() -> (Keypair, u64, Vec<u8>) {
     (keypair, initial_balance, metadata)
 }
 
-#[tokio::test]
-async fn test_with_random_data() {
+#[test]
+fn test_with_random_data() {
     let mut svm = LiteSVM::new();
     // ... setup ...
 
@@ -247,8 +239,7 @@ struct TestEnvironment {
 impl TestEnvironment {
     fn new() -> Self {
         let mut svm = LiteSVM::new();
-        let program_keypair = Keypair::new();
-        svm.add_program_from_file(program_keypair.pubkey(), "target/deploy/your_program.so");
+        svm.add_program_from_file(your_program::id(), "target/deploy/your_program.so").unwrap();
 
         let admin = Keypair::new();
         svm.airdrop(&admin.pubkey(), 10_000_000_000).unwrap();
@@ -261,13 +252,13 @@ impl TestEnvironment {
 
         Self {
             svm,
-            program_id: program_keypair.pubkey(),
+            program_id: your_program::id(),
             users,
             admin,
         }
     }
 
-    fn execute_instruction(&mut self, instruction: Instruction, signers: &[&Keypair]) -> Result<(), Box<dyn std::error::Error>> {
+    fn execute_instruction(&mut self, instruction: Instruction, signers: &[&Keypair]) -> litesvm::types::TransactionResult {
         let transaction = Transaction::new_signed_with_payer(
             &[instruction],
             Some(&self.admin.pubkey()),
@@ -275,8 +266,7 @@ impl TestEnvironment {
             self.svm.latest_blockhash(),
         );
 
-        self.svm.send_transaction(transaction)?;
-        Ok(())
+        self.svm.send_transaction(transaction)
     }
 }
 ```
@@ -294,10 +284,12 @@ fn assert_token_balance_equals(svm: &LiteSVM, token_account: &Pubkey, expected_a
     assert_eq!(token_account_data.amount, expected_amount);
 }
 
-fn assert_program_error(result: Result<(), Box<dyn std::error::Error>>, expected_error: &str) {
-    assert!(result.is_err());
-    let error_msg = result.unwrap_err().to_string();
-    assert!(error_msg.contains(expected_error), "Expected error '{}', got '{}'", expected_error, error_msg);
+fn assert_program_error(result: litesvm::types::TransactionResult, expected_error: &str) {
+    let failed = result.unwrap_err();
+    assert!(
+        failed.meta.logs.iter().any(|log| log.contains(expected_error)),
+        "Expected error '{}', got {:?}", expected_error, failed.err
+    );
 }
 ```
 
@@ -337,7 +329,7 @@ impl TestFixtures {
         Self {
             admin: Keypair::new(),
             users: (0..5).map(|_| Keypair::new()).collect(),
-            program_id: Pubkey::new_unique(),
+            program_id: your_program::id(),
         }
     }
 
@@ -360,19 +352,17 @@ impl TestFixtures {
 ```rust
 // tests/utils/helpers.rs
 use litesvm::LiteSVM;
-use solana_sdk::{
-    instruction::Instruction,
-    signature::Keypair,
-    signer::Signer,
-    transaction::Transaction,
-};
+use anchor_lang::solana_program::instruction::Instruction;
+use solana_keypair::Keypair;
+use solana_signer::Signer;
+use solana_transaction::Transaction;
 
 pub fn execute_instruction(
     svm: &mut LiteSVM,
     instruction: Instruction,
     payer: &Keypair,
     signers: &[&Keypair],
-) -> Result<(), Box<dyn std::error::Error>> {
+) -> litesvm::types::TransactionResult {
     let mut all_signers = vec![payer];
     all_signers.extend(signers);
 
@@ -383,13 +373,13 @@ pub fn execute_instruction(
         svm.latest_blockhash(),
     );
 
-    svm.send_transaction(transaction)?;
-    Ok(())
+    svm.send_transaction(transaction)
 }
 
 pub fn create_test_account(svm: &mut LiteSVM, owner: &Pubkey, space: usize) -> Keypair {
     let account = Keypair::new();
-    svm.create_account(&account.pubkey(), owner, space as u64, 0);
+    let lamports = svm.minimum_balance_for_rent_exemption(space);
+    svm.set_account(account.pubkey(), solana_account::Account::new(lamports, space, owner)).unwrap();
     account
 }
 ```
@@ -397,6 +387,8 @@ pub fn create_test_account(svm: &mut LiteSVM, owner: &Pubkey, space: usize) -> K
 ## Running Tests
 
 ### Local Test Execution
+
+In Anchor 1.x, `anchor test` builds the workspace programs and runs the test script from `Anchor.toml`. For the LiteSVM template that script is `cargo test`, and `anchor init` writes `skip_local_validator = true`, so no local network is started. For templates that test against a network, `anchor test` starts Surfpool as the local network by default and deploys the programs to it.
 
 ```bash
 # Build the program first
@@ -420,14 +412,14 @@ cargo test integration::
 ```rust
 use std::time::Instant;
 
-#[tokio::test]
-async fn test_instruction_performance() {
+#[test]
+fn test_instruction_performance() {
     let mut svm = LiteSVM::new();
     let fixtures = TestFixtures::new();
     let mut test_svm = fixtures.setup_svm();
 
     // Deploy program
-    test_svm.add_program_from_file(fixtures.program_id, "target/deploy/your_program.so");
+    test_svm.add_program_from_file(fixtures.program_id, "target/deploy/your_program.so").unwrap();
 
     let start = Instant::now();
 
@@ -451,8 +443,8 @@ async fn test_instruction_performance() {
 
 ```rust
 // 1. Write failing test first
-#[tokio::test]
-async fn test_user_registration() {
+#[test]
+fn test_user_registration() {
     let mut svm = LiteSVM::new();
     let fixtures = TestFixtures::new();
     let mut test_svm = fixtures.setup_svm();
@@ -474,13 +466,13 @@ async fn test_user_registration() {
 ### Integration Test Examples
 
 ```rust
-#[tokio::test]
-async fn test_complete_user_workflow() {
+#[test]
+fn test_complete_user_workflow() {
     let mut svm = LiteSVM::new();
     let fixtures = TestFixtures::new();
     let mut test_svm = fixtures.setup_svm();
 
-    test_svm.add_program_from_file(fixtures.program_id, "target/deploy/your_program.so");
+    test_svm.add_program_from_file(fixtures.program_id, "target/deploy/your_program.so").unwrap();
 
     let user = &fixtures.users[0];
 
@@ -509,6 +501,28 @@ async fn test_complete_user_workflow() {
     assert_eq!(receiver_account.balance, 500);
 }
 ```
+
+## Anchor v2 Preview: Testing
+
+Anchor v2 is a release candidate (2.0.0-rc.4 as of December 2026) and is not audited; this course targets Anchor 1.2.x.
+
+- The `anchor-v2-testing` crate wraps LiteSVM. As of rc.4 it is a git dependency, added as a dev-dependency: `anchor-v2-testing = { git = "https://github.com/otter-sec/anchor", tag = "v2.0.0-rc.4" }`.
+- Tests import LiteSVM through it (`anchor_v2_testing::litesvm::LiteSVM`) and create the VM with `anchor_v2_testing::svm()`:
+
+```rust
+use anchor_v2_testing::litesvm::LiteSVM;
+
+fn setup() -> LiteSVM {
+    let mut svm = anchor_v2_testing::svm();
+    let bytes = include_bytes!("../../../target/deploy/counter.so");
+    svm.add_program(counter::id(), bytes).unwrap();
+    svm
+}
+```
+
+- The v2 CLI adds `anchor test --profile` (flamegraphs), `anchor debugger` and `anchor coverage`, which reuse the traces recorded by the same tests.
+
+See [Profiling and debugger](https://v2.anchor-lang.com/docs/v2/testing/profiling-and-debugger/) in the v2 docs.
 
 ## Resources
 

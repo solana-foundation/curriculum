@@ -28,7 +28,7 @@
 
 ## Reading Assignment
 
-- [Solana PDA Documentation](https://solana.com/docs/core/pda)
+- [Solana PDA Documentation](https://solana.com/developers/docs/core/pda)
 
 ## Homework
 
@@ -91,8 +91,22 @@ pub struct CreateUser<'info> {
 pub config: Account<'info, ConfigAccount>,
 ```
 
+## Anchor v2 Preview: PDA Bumps
+
+Anchor v2 is a release candidate (2.0.0-rc.4 as of December 2026) and is not audited; this course targets Anchor 1.2.x.
+
+- As in Anchor 1.x, the bump of a PDA account is a typed field of the generated bumps struct: `ctx.bumps.name`.
+- When every seed is a byte literal, as in the example below, the canonical bump is found while the macro expands and is baked into the generated code. Seeds that depend on accounts or instruction arguments still use the runtime path.
+- Seeds read an account's address with `.address()` where Anchor 1.x uses `.key()`, for example `payer.address().as_ref()`.
+
+```rust
+#[account(seeds = [b"config"], bump)]
+pub config: Account<Config>,
+```
+
+See [PDAs and resolution](https://v2.anchor-lang.com/docs/v2/fundamentals/pdas-and-resolution/) in the v2 docs.
+
 ## Resources
 
-- [PDA Examples](https://github.com/solana-developers/program-examples/tree/main/basics/program-derived-addresses)
+- [PDA Examples](https://github.com/solana-foundation/program-examples/tree/main/basics/program-derived-addresses)
 - [Anchor PDA Patterns](https://www.anchor-lang.com/docs/pdas)
-- [Solana Cookbook - PDAs](https://solanacookbook.com/core-concepts/pdas.html)

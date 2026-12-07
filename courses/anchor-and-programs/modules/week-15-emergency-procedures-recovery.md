@@ -86,6 +86,9 @@
 - Multi-party approval for key changes
 - Secure key generation and distribution
 - Backward compatibility and transition periods
+- Rotation is the migration path when a signature scheme changes, so keep authorities rotatable
+- As of December 2026, Solana accounts and transactions are signed with Ed25519 and consensus votes with BLS12-381; neither is post-quantum, and no post-quantum scheme is live in the protocol
+- As announced on December 3, 2026, Solana core developers are targeting March 31, 2027 for post-quantum asset security (pre-registered recovery keys in a native program) and the end of 2027 for post-quantum consensus; both are targets, not shipped features, and asset owners need no action today (see [Solana Is Going Post-Quantum](https://solana.com/news/solana-is-going-post-quantum))
 
 ### Disaster Recovery Planning
 
@@ -107,6 +110,7 @@
 - Evidence collection and chain of custody
 - Audit trail reconstruction and validation
 - Incident response and post-mortem analysis
+- Forensic tools that fetch history must pass `maxSupportedTransactionVersion: 1` when they read transactions and blocks (see the transaction v1 note in Week 12)
 
 ## Advanced Features
 

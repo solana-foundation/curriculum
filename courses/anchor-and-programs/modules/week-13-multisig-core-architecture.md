@@ -29,7 +29,7 @@
 ## Reading Assignment
 
 - [SPL Governance Documentation](https://github.com/solana-labs/solana-program-library/tree/master/governance)
-- [Gnosis Safe Architecture](https://docs.gnosis-safe.io/) - Reference implementation study
+- [Safe (formerly Gnosis Safe) Architecture](https://docs.safe.global/) - Reference implementation study (an EVM multisig)
 
 ## Homework
 
@@ -98,6 +98,7 @@
 - Proposal categorization and routing
 - Voting mechanisms (simple majority, weighted, quorum-based)
 - Execution engines for different operation types
+- As of December 2026, size limits decide what one executing transaction can hold: 1232 bytes for legacy and v0 transactions, and 4096 bytes with up to 64 inline addresses for v1 (SIMD-0385), which has no address lookup tables
 - Deadline management and expiration handling
 
 ## Assessment Criteria
@@ -111,7 +112,7 @@ Students will be evaluated on:
 
 ## Resources
 
-- [Multi-Signature Patterns](https://github.com/solana-developers/program-examples)
+- [Solana Program Examples](https://github.com/solana-foundation/program-examples)
 - [Governance Framework](https://github.com/solana-labs/solana-program-library/tree/master/governance)
 - [Security Best Practices](https://github.com/slowmist/solana-smart-contract-security-best-practices)
-- [Anchor Examples Repository](https://github.com/coral-xyz/anchor/tree/master/examples)
+- [Anchor Examples Repository](https://github.com/otter-sec/anchor/tree/master/examples)

@@ -29,7 +29,7 @@
 ## Reading Assignment
 
 - [Hierarchical Account Structures](https://www.rareskills.io/post/solana-multiple-transactions)
-- [PDA Performance Optimization](https://solana.com/developers/guides/advanced/how-to-optimize-compute)
+- [PDA Performance Optimization](https://github.com/solana-developers/cu_optimizations#4-pdas)
 
 ## Homework
 
@@ -103,7 +103,7 @@ pub comment: Account<'info, CommentAccount>,
 ### Account Size Management
 
 - Plan for account growth in hierarchical structures
-- Use `realloc` for dynamic resizing
+- Use the `realloc` constraint for dynamic resizing (with account data direct mapping live on mainnet since November 2026, use Anchor 0.32 or later or set `realloc::zero = true`; in hand-written code call `resize`, not `realloc`)
 - Consider account splitting for large datasets
 - Implement pagination for large collections
 
