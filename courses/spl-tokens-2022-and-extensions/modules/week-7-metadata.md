@@ -20,11 +20,11 @@
 
 1. **Basic Metadata Setup**: Add name, symbol, and URI to token
 2. **Dynamic Metadata**: Implement updateable game asset metadata
-3. **Metadata Migration**: Convert existing tokens to use metadata extension
+3. **Metadata Migration**: Move an existing token's metadata to the metadata extension by creating a new Token-2022 mint with MetadataPointer and TokenMetadata (an existing mint cannot gain a MetadataPointer after InitializeMint)
 
 ## Reading Assignment
 
-- [Metadata Extension Guide](https://solana.com/developers/courses/token-extensions/token-extensions-metadata)
+- [Metadata Extension Guide](https://solana.com/developers/docs/tokens/extensions/metadata)
 - Metaplex Token Metadata Standard comparison
 - On-chain storage optimization techniques
 

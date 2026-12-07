@@ -14,7 +14,7 @@
 - PDA derivation with Token-2022
 - Instruction building for extended operations
 - Error handling in cross-program calls
-- Compute unit optimization for CPIs
+- Compute unit optimization for CPIs (SPL Token CPIs cost far fewer compute units since p-token, and p-token's `batch` instruction lets several token instructions share one CPI)
 
 ## Hands-on Exercises
 
@@ -25,7 +25,7 @@
 ## Reading Assignment
 
 - CPI documentation for Token-2022
-- Anchor CPI examples with extensions
+- Anchor CPI examples with extensions (this course targets Anchor 1.2.x; Anchor v2 is a release candidate, 2.0.0-rc.4 as of December 2026, and is not audited)
 - Program composability best practices
 - Security considerations for CPIs
 

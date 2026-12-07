@@ -10,8 +10,11 @@
 ## Topics Covered
 
 - History and limitations of the original SPL Token program
+- The SPL Token program today (as of December 2026): since epoch 971 (May 2026) the program at `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA` runs p-token, a compute-optimized reimplementation with the same instructions and account layouts (a transfer costs about 76 compute units instead of about 4,645)
+- p-token adds `batch`, `withdraw_excess_lamports` and `unwrap_lamports`; it no longer logs instruction names, so do not parse logs for "Instruction: Transfer"
 - Token-2022 as a superset of SPL Token functionality
-- Overview of all 16 available extensions
+- Overview of the available extensions (mint-level and token-account-level)
+- `PermissionedBurn`, added to Token-2022 in program v11.0.0 (2026): burning requires approval from an authority; see the [Token-2022 extension guide](https://www.solana-program.com/docs/token-2022/extensions)
 - Backward compatibility and instruction layout preservation
 - Program addresses: Token vs Token-2022
 - Ecosystem adoption and wallet support
@@ -24,7 +27,7 @@
 
 ## Reading Assignment
 
-- [SPL Token-2022 Documentation](https://spl.solana.com/token-2022) - Overview section
+- [SPL Token-2022 Documentation](https://www.solana-program.com/docs/token-2022) - Overview section
 - [What are Token Extensions?](https://www.helius.dev/blog/what-is-token-2022)
 - [Neodyme Security Article](https://neodyme.io/en/blog/token-2022/) - Introduction only
 
