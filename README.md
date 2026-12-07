@@ -11,6 +11,8 @@ The main content is organized within the `courses` directory. Each subdirectory 
 - [`courses/anchor-and-programs`](courses/anchor-and-programs/course-plan.md): Anchor and Programs
 - [`courses/spl-tokens-2022-and-extensions`](courses/spl-tokens-2022-and-extensions/course-plan.md): SPL Tokens, 2022 and Extensions
 - [`courses/web-for-solana-development-101`](courses/web-for-solana-development-101/course-plan.md): Web for Solana Development 101
+- [`courses/web3-solana-starter-pack`](courses/web3-solana-starter-pack/modules/web3-solana-starter-pack.md): Web3 & Solana Starter Pack
+- [`courses/defi-on-jupiter`](courses/defi-on-jupiter/course-plan.md): DeFi on Jupiter (draft)
 
 The monorepo also includes standard Turborepo packages:
 
@@ -35,10 +37,10 @@ This Turborepo has some additional tools already set up:
 
 1. Clone the repository:
    ```sh
-   git clone TODO add repo url
-   cd solana-curriculum-repository
+   git clone https://github.com/solana-foundation/curriculum.git
+   cd curriculum
    ```
-2. Install dependencies using Bun:
+2. Install dependencies using npm:
    ```sh
-   bun install
+   npm install
    ```

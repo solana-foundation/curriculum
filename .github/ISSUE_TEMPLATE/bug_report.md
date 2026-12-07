@@ -39,7 +39,7 @@ If applicable, add screenshots to help explain your problem.
 - **OS:** [e.g., macOS, Windows, Linux]
 - **Rust version (if applicable):** `rustc --version`
 - **Node.js version (if applicable):** `node --version`
-- **Bun version (if applicable):** `bun --version`
+- **npm version (if applicable):** `npm --version`
 - **Browser (if applicable):** [e.g., Chrome, Firefox, Safari, version]
 - **Other relevant tools/versions:**
 

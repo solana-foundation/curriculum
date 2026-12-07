@@ -10,7 +10,7 @@ This guide defines how the Solana Foundation curriculum is kept accurate, discov
 
 **Owners:** Curriculum Maintainers (@guibibeau @resourcefulmind)
 
-**Stack source of truth:** the public [`solana-foundation/solana-dev-skill`](https://github.com/solana-foundation/solana-dev-skill) repo (skill `solana-dev`) — kit plugin clients (`@solana/kit` + `@solana/kit-plugin-*`), Anchor/Pinocchio programs, Codama codegen, Surfpool/LiteSVM testing. Internally maintained in `solana-foundation/ai-skills` (private; reference only — never link it from learner-facing content). Align course tooling versions and client patterns with these skills each quarter before tagging a release.
+**Stack source of truth:** the public [`solana-foundation/solana-dev-skill`](https://github.com/solana-foundation/solana-dev-skill) repo (skill `solana-dev`) — kit plugin clients (`@solana/kit` + `@solana/kit-plugin-*`), Anchor/Pinocchio programs, Codama codegen, Surfpool/LiteSVM testing; Anchor 1.2.x is the taught default (Anchor v2 is tracked as a release candidate); kit plugin clients build transaction v1 when `transactionConfig` sets `version: 1` (the default for new code). Internally maintained in `solana-foundation/ai-skills` (private; reference only — never link it from learner-facing content). Align course tooling versions and client patterns with these skills each quarter before tagging a release.
 
 **Checklist**
 - [ ] **Tooling sanity:** `rustc --version`, `solana --version`, `anchor --version`
@@ -54,7 +54,7 @@ This guide defines how the Solana Foundation curriculum is kept accurate, discov
 ## 4) Versioning & Tooling
 
 - **Tag each quarterly release:** `vYYYY-QX`
-- **Record toolchain versions** in each course README (e.g., `Anchor CLI vX.Y.Z`, `Solana CLI v1.19.x`)
+- **Record toolchain versions** in each course README (e.g., `Anchor CLI vX.Y.Z`, `Solana CLI v4.x`)
 - **Pin examples** where needed; if APIs change, bump the tag and note migration
 - **Deprecation:** archive obsolete courses to `archive/` with a deprecation note
 
@@ -78,5 +78,5 @@ This guide defines how the Solana Foundation curriculum is kept accurate, discov
 
 ---
 
-**Next scheduled review:** _2026-01-15_  
-**Last reviewed:** _2025-09-24_  
+**Next scheduled review:** _2027-03-15_  
+**Last reviewed:** _2026-12-07_  
