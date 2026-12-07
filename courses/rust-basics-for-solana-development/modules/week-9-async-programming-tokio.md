@@ -24,7 +24,7 @@
 ## Reading Assignment
 
 - **[Tokio Tutorial](https://tokio.rs/tokio/tutorial/async)** (official)
-- **[Async Book — Chapters 1 - 4](https://book.async.rs/)**
+- **[Async Book — Chapters 1 - 4](https://rust-lang.github.io/async-book/)**
 
 ## Homework
 

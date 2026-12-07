@@ -35,9 +35,9 @@
   - Export/import to JSON
 - Complete these iterator exercises:
   - **[Rustlings](https://github.com/rust-lang/rustlings)**
-  - [`vec1–vec2`](https://github.com/rust-lang/rustlings/tree/main/exercises/05_vecs)
-  - [`hashmap1–hashmap3`](https://github.com/rust-lang/rustlings/tree/main/exercises/11_hashmaps)
-  - [`iterators1–iterators5` (10 exercises)](https://github.com/rust-lang/rustlings/tree/main/exercises/18_iterators)
+  - [`vecs1–vecs2`](https://github.com/rust-lang/rustlings/tree/main/exercises/05_vecs)
+  - [`hashmaps1–hashmaps3`](https://github.com/rust-lang/rustlings/tree/main/exercises/11_hashmaps)
+  - [`iterators1–iterators5` (5 exercises)](https://github.com/rust-lang/rustlings/tree/main/exercises/18_iterators)
 
 - **[Exercism Rust Track](https://exercism.org/tracks/rust)**
   - [“Accumulate” — iterator basics](https://exercism.org/tracks/rust/exercises/accumulate)
