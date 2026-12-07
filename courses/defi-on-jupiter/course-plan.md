@@ -122,4 +122,4 @@ This course is designed for intermediate web developers and hackathon builders e
 - [Jupiter Docs](https://docs.jup.ag) - Comprehensive API reference
 - [Solana RPC API Documentation](https://docs.solana.com/api/http) - For transaction and account queries
 - [Jupiter Terminal](https://github.com/jup-ag/terminal) - Open-source swap interface toolkit
-- [Unified Wallet Kit](https://github.com/jup-ag/wallet-kit) - Wallet integration toolkit
+- [Unified Wallet Kit](https://developers.jup.ag/docs/tool-kits/wallet-kit) - Wallet integration toolkit

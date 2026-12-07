@@ -175,7 +175,7 @@ It's perfect for those with JavaScript/React experience who want to build produc
 
 ### Recommended Readings
 
-- [Solana Cookbook](https://solanacookbook.com/) - Official recipes and patterns
+- [Solana Cookbook](https://solana.com/developers/cookbook/) - Official recipes and patterns
 - [Solana Dev Skill — solana-foundation/solana-dev-skill](https://github.com/solana-foundation/solana-dev-skill/tree/main/skills/solana-dev) - Plugin client patterns and conventions
 - [@solana/kit Documentation](https://solana.com/docs/clients/official/javascript) - Kit SDK reference
 - [Anchor Book](https://book.anchor-lang.com/) - Complete Anchor guide
@@ -191,7 +191,7 @@ It's perfect for those with JavaScript/React experience who want to build produc
 
 ### Core Documentation
 
-- [Solana Cookbook](https://solanacookbook.com/) - Official recipes and patterns
+- [Solana Cookbook](https://solana.com/developers/cookbook/) - Official recipes and patterns
 - [Solana Dev Skill — solana-foundation/solana-dev-skill](https://github.com/solana-foundation/solana-dev-skill/tree/main/skills/solana-dev) - @solana/kit + @solana/kit-plugin-*
 - [@solana/kit Documentation](https://solana.com/docs/clients/official/javascript) - Modern SDK reference
 - [Anchor 1.x TypeScript docs (`@anchor-lang/core`)](https://www.anchor-lang.com/docs/clients/typescript) - Official client documentation

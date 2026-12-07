@@ -7,7 +7,7 @@
 - **[Bitcoin: A Peer-to-Peer Electronic Cash System](https://bitcoin.org/bitcoin.pdf)** — The seminal paper by Satoshi Nakamoto; essential reading for Week 1 on distributed consensus without trusted parties.  
 - **[Time, Clocks, and the Ordering of Events in a Distributed System](https://dl.acm.org/doi/10.1145/359545.359563)** — Leslie Lamport’s 1978 classic on logical clocks; directly relevant to Solana’s Proof of History.  
 - **[The Byzantine Generals Problem](https://dl.acm.org/doi/10.1145/357172.357176)** — Lamport, Shostak & Pease (1982). Core fault-tolerance theory underlying blockchain consensus.  
-- **[Practical Byzantine Fault Tolerance](http://pmg.csail.mit.edu/papers/osdi99.pdf)** — Castro & Liskov (1999). Makes BFT practical; groundwork for protocols like Tower BFT.  
+- **[Practical Byzantine Fault Tolerance](https://pdos.csail.mit.edu/6.824/papers/castro-practicalbft.pdf)** — Castro & Liskov (1999). Makes BFT practical; groundwork for protocols like Tower BFT.  
 - **[In Search of an Understandable Consensus Algorithm (Raft)](https://raft.github.io/)** — Ongaro & Ousterhout (2014). Intuitive alternative to Paxos; great for consensus fundamentals.
 
 ---
@@ -31,7 +31,7 @@
 ## University Course Materials
 - **[Stanford CS 251: Cryptocurrencies & Blockchain Tech](https://cs251.stanford.edu/)** — Full lectures & assignments.  
 - **[MIT 6.5840: Distributed Systems](https://pdos.csail.mit.edu/6.5840/)** — (ex-6.824) Labs in Go; distributed-systems core.  
-- **[Berkeley CS 294: Blockchain, Cryptoeconomics, & the Future](https://berkeley-blockchain.github.io/)** — Interdisciplinary syllabus + guest lectures.  
+- **[Berkeley CS 294: Blockchain, Cryptoeconomics, & the Future](https://github.com/berkeley-blockchain/cs294-144-s19)** — Interdisciplinary syllabus + guest lectures.  
 - **[Princeton COS 418: Distributed Systems](https://www.cs.princeton.edu/courses/archive/fall18/cos418/)** — Lecture notes & projects; strong theory base.
 
 ---1

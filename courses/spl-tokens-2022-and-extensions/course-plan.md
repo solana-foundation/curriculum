@@ -104,7 +104,7 @@ This course is ideal for individuals with some experience in Rust and a basic gr
 
 - [SPL Token-2022 Documentation](https://spl.solana.com/token-2022)
 - [Token Extensions Guide](https://solana.com/developers/guides/token-extensions/getting-started)
-- [Solana Cookbook - Token Section](https://solanacookbook.com/references/token.html)
+- [Solana Cookbook - Token Section](https://solana.com/developers/cookbook/tokens)
 - [Metaplex Token Metadata Standard](https://docs.metaplex.com/)
 
 ### Additional Resources

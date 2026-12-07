@@ -771,4 +771,4 @@ class APIGateway {
 ## Resources
 
 - [Pyth Network Integration](https://docs.pyth.network/)
-- [Switchboard Oracle Docs](https://docs.switchboard.xyz/)
+- [Switchboard Solana SDK](https://github.com/switchboard-xyz/solana-sdk)

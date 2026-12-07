@@ -355,7 +355,7 @@ Choose and implement at least two advanced features:
 ### Future Technologies
 - [Solana Mobile Stack](https://solanamobile.com/)
 - [Neon EVM](https://neon-labs.org/)
-- [Solana Pay](https://solanapay.com/)
+- [Solana Pay](https://solana.com/developers/courses/solana-pay)
 
 ## Common Issues and Solutions
 

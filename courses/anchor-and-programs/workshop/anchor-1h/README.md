@@ -232,7 +232,7 @@ Before teaching this workshop, review the **reference implementation** in `/code
 
 - [Anchor Book](https://www.anchor-lang.com/) - Framework documentation
 - [Solana Docs](https://solana.com/docs) - Core concepts
-- [Solana Cookbook](https://solanacookbook.com/) - Recipes and examples
+- [Solana Cookbook](https://solana.com/developers/cookbook/) - Recipes and examples
 
 ### What Comes Next
 

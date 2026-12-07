@@ -13,7 +13,7 @@
 - **[@solana/kit Documentation](https://solana.com/docs/clients/official/javascript)**
   The modern Solana SDK (v8.x) with Kit-native types, transaction message APIs, plugin client architecture, and functional composition patterns.
 
-- **[Solana Cookbook](https://solanacookbook.com/)**  
+- **[Solana Cookbook](https://solana.com/developers/cookbook/)**  
   Copy-paste solutions for common Solana development patterns. Perfect for quick reference during class exercises. Prefer the modern `@solana/kit` recipes.
 
 - **[Anchor Book](https://book.anchor-lang.com/)**  

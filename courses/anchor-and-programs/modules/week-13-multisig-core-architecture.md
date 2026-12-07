@@ -114,4 +114,4 @@ Students will be evaluated on:
 - [Multi-Signature Patterns](https://github.com/solana-developers/program-examples)
 - [Governance Framework](https://github.com/solana-labs/solana-program-library/tree/master/governance)
 - [Security Best Practices](https://github.com/slowmist/solana-smart-contract-security-best-practices)
-- [Anchor Examples Repository](https://github.com/coral-xyz/anchor/tree/master/examples)
+- [Anchor Examples Repository](https://github.com/otter-sec/anchor/tree/master/examples)
