@@ -2,7 +2,7 @@
 
 ## Overview
 This course explores blockchain through the lens of **distributed-systems theory**, using **Solana** as a modern case study. We bridge classical concepts (Lamport clocks, FLP impossibility, Paxos/BFT) with contemporary blockchain architectures, emphasizing the foundations that enable decentralized consensus at scale.  
-Rather than hands-on smart-contract coding, the focus is on **theory and system-design trade-offs**. Students will analyze consensus algorithms, reason formally about safety / liveness, and evaluate how Solana’s Proof-of-History, Tower BFT, and parallel execution address long-standing challenges. The capstone is a full ledger-design and analysis project.
+Rather than hands-on smart-contract coding, the focus is on **theory and system-design trade-offs**. Students will analyze consensus algorithms, reason formally about safety / liveness, and evaluate how Solana’s consensus design (Proof-of-History and Tower BFT at launch, Alpenglow since October 2026) and parallel execution address long-standing challenges. The capstone is a full ledger-design and analysis project.
 
 ---
 
@@ -11,7 +11,7 @@ Rather than hands-on smart-contract coding, the focus is on **theory and system-
 2. Understand hashes, digital signatures, Merkle trees, ZK-proofs.  
 3. Analyze Byzantine Fault Tolerance from PBFT → modern blockchains.  
 4. Apply CAP-theorem & consistency-model reasoning to ledgers.  
-5. Compare PoW, PoS, and **Solana’s Proof of History**.  
+5. Compare PoW, PoS, and **Solana’s consensus design (Proof of History and Tower BFT, then Alpenglow)**.  
 6. Evaluate Solana’s eight architectural innovations.  
 7. Prove safety / liveness of consensus with formal methods.  
 8. Theorize parallel transaction processing & horizontal scaling.  
@@ -55,6 +55,7 @@ Rather than hands-on smart-contract coding, the focus is on **theory and system-
 ### Week 4 – Cryptographic Foundations I
 - Hashes, commitments, digital signatures  
 - RSA vs ECDSA vs **Ed25519**  
+- Signatures and quantum computers: Shor’s algorithm, NIST’s post-quantum standards, signature sizes (revisited in Week 15)  
 - Hash chains  
 
 ### Week 5 – Cryptographic Foundations II
@@ -79,10 +80,10 @@ Rather than hands-on smart-contract coding, the focus is on **theory and system-
 - PoS variants, DPoS, hybrid models, the trilemma  
 
 ### Week 11 – Solana Proof of History
-- VDF-based decentralized clock, O(n) messaging  
+- VDF-based decentralized clock, O(n) messaging (the original design, live from 2020 until October 2026, when Alpenglow replaced it)  
 
 ### Week 12 – Solana Architecture Deep-Dive
-- Tower BFT, Turbine, Gulf Stream, Sealevel  
+- Tower BFT (the original voting protocol, replaced by Alpenglow’s Votor in October 2026), Turbine, Gulf Stream, Sealevel  
 
 ### Week 13 – Performance & Optimization
 - Bottlenecks, hardware limits, scaling strategies  
@@ -92,6 +93,7 @@ Rather than hands-on smart-contract coding, the focus is on **theory and system-
 
 ### Week 15 – Future Directions & Open Problems
 - Interop, privacy, quantum threats, governance  
+- Post-quantum cryptography: what is exposed on Solana, NIST timelines, Solana’s announced 2027 targets  
 
 </details>
 
@@ -124,9 +126,11 @@ Upper-division undergraduates / graduate students and professionals focused on *
 ## Recommended Readings
 - **[Bitcoin: A Peer-to-Peer Electronic Cash System](https://bitcoin.org/bitcoin.pdf)** — Satoshi Nakamoto  
 - **[Time, Clocks, and the Ordering of Events…](https://lamport.azurewebsites.net/pubs/time-clocks.pdf)** — Leslie Lamport  
-- **[Practical Byzantine Fault Tolerance](http://pmg.csail.mit.edu/papers/osdi99.pdf)** — Castro & Liskov  
+- **[Practical Byzantine Fault Tolerance](https://pdos.csail.mit.edu/6.824/papers/castro-practicalbft.pdf)** — Castro & Liskov  
 - **[Raft: In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf)** — Ongaro & Ousterhout  
 - **[Solana: A New Architecture for a High-Performance Blockchain](https://solana.com/solana-whitepaper.pdf)** — Yakovenko  
+- **[Alpenglow](https://solana.com/upgrades/alpenglow)** — Solana Foundation page on the consensus protocol live since October 2026  
+- **[Solana Alpenglow Consensus: Increased Bandwidth, Reduced Latency (v1.1)](https://www.anza.xyz/alpenglow-1-1)** — Kniep, Sliwinski & Wattenhofer  
 - **[The Byzantine Generals Problem](https://lamport.azurewebsites.net/pubs/byz.pdf)** — Lamport, Shostak & Pease  
 - **[Bitcoin’s Academic Pedigree](https://queue.acm.org/detail.cfm?id=3136559)** — Narayanan & Clark  
 - **[SoK: Consensus in the Age of Blockchains](https://arxiv.org/pdf/1711.03936.pdf)** — Bano et al.  
@@ -137,7 +141,7 @@ Upper-division undergraduates / graduate students and professionals focused on *
 
 ### Distributed-Systems Visualizations
 - **[Raft Visualization](https://raft.github.io/)** — interactive animated Raft demo  
-- **[PBFT Simulator](https://github.com/luckydonald/pbft-simulation)** — message-flow visualizer  
+- **[The Lineage of Consensus Algorithms](https://yoichiozaki.github.io/en/blog/consensus-algorithms)** — explainer with Paxos, Raft and PBFT simulators  
 - **[Blockchain Demo](https://andersbrownworth.com/blockchain/)** — live Merkle-chain demo  
 
 ### Consensus Simulators
@@ -147,7 +151,7 @@ Upper-division undergraduates / graduate students and professionals focused on *
 
 ### Formal-Verification Frameworks
 - **[TLA+ Tools](https://lamport.azurewebsites.net/tla/tools.html)** — PlusCal, TLC, Apalache  
-- **[Coq Proof Assistant](https://coq.inria.fr/)** — interactive theorem proving  
+- **[Rocq Prover (formerly Coq)](https://rocq-prover.org/)** — interactive theorem proving  
 - **[Isabelle/HOL](https://isabelle.in.tum.de/)** — higher-order logic proofs  
 
 ### Academic Repositories
@@ -156,13 +160,13 @@ Upper-division undergraduates / graduate students and professionals focused on *
 - **[IACR ePrint Archive](https://eprint.iacr.org/)** — cryptography papers  
 
 ### Solana Technical Docs
-- **[Architecture Docs](https://docs.solanalabs.com/)** — cluster design, PoH, Sealevel  
-- **[SPL Program Library](https://github.com/solana-labs/solana-program-library)** — token, governance, name-service programs  
+- **[Architecture Docs](https://docs.anza.xyz/)** — cluster design, PoH, Sealevel  
+- **[Solana Program organization](https://github.com/solana-program)** — token, token-2022, associated-token-account and other program repositories (formerly the SPL Program Library)  
 - **[Solana Developer Portal](https://solana.com/developers)** — tutorials & resources  
 
 ### Industry Whitepapers
 - **[Ethereum Yellow Paper](https://ethereum.github.io/yellowpaper/paper.pdf)** — formal spec  
-- **[Cosmos Whitepaper](https://cosmos.network/resources/whitepaper)** — inter-blockchain communication  
+- **[Cosmos Whitepaper](https://github.com/cosmos/cosmos/blob/master/WHITEPAPER.md)** — inter-blockchain communication  
 - **[Diem (Libra) Technical Papers](https://developers.diem.com/papers/)** — Move language & consensus  
 
 ### Conference Proceedings

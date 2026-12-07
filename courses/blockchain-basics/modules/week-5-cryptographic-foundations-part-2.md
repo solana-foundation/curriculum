@@ -30,7 +30,7 @@
 
 - Code: Implement a Merkle tree for a file system
 - Project: Create a simple lottery using randomness
-- Research: How does Solana use VDFs? (1 page summary)
+- Research: How did Solana use VDFs in Proof of History? (1 page summary)
 
 ## Lab: "Privacy and Verification"
 
