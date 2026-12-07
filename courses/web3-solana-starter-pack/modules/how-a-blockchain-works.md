@@ -30,10 +30,6 @@ Let this quick animation by Whiteboard Crypto help it click:
 
 [*Video: “How Does a Blockchain Work? (Animated + Examples)”*](https://www.youtube.com/watch?v=kHybf1aC-jE)
 
-Cyfrin Updraft also does a good job of explaining things below:
-
-[How Does a Blockchain Work? (Animated + Examples)](https://updraft.cyfrin.io/courses/blockchain-basics/basics/how-the-blockchain-works)
-
 *(Yes, it works!)*
 
 ---

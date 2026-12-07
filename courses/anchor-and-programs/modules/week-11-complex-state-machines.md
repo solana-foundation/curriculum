@@ -28,7 +28,7 @@
 
 ## Reading Assignment
 
-- [Revisiting Solana’s Architecture for Accessibility and Decentralization](https://medium.com/@kyodo-tech/revisiting-solanas-architecture-for-accessibility-and-decentralization-36f1df3e7efb)
+- [Emit Events (Anchor documentation)](https://www.anchor-lang.com/docs/features/events)
 
 ## Homework
 
