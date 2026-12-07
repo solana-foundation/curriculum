@@ -42,5 +42,5 @@
 
 ## Resources
 
-- [Solana Cookbook - Account Model](https://solanacookbook.com/core-concepts/accounts.html)
+- [Solana Cookbook - Account Model](https://solana.com/developers/cookbook/accounts)
 - [Space Calculation Tools](https://github.com/GitBolt/anchor-space-calculator)

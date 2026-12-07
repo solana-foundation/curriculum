@@ -166,15 +166,15 @@ cd ../client && yarn install
 ### **Core Documentation**
 - **[Anchor Book](https://book.anchor-lang.com/)**: Official Anchor framework documentation
 - **[Solana Docs](https://docs.solana.com/)**: Core Solana blockchain documentation
-- **[Solana Cookbook](https://solanacookbook.com/)**: Practical examples and patterns
+- **[Solana Cookbook](https://solana.com/developers/cookbook/)**: Practical examples and patterns
 
 ### **Security & Best Practices**
 - **[Sealevel Attacks](https://github.com/coral-xyz/sealevel-attacks)**: Security vulnerability analysis
-- **[Anchor Security](https://book.anchor-lang.com/security/)**: Framework-specific security guidance
+- **[Anchor Security](https://book.anchor-lang.com/docs/references/security-exploits)**: Framework-specific security guidance
 
 ### **Community Resources**
 - **[Solana Discord](https://discord.gg/solana)**: Real-time community support
-- **[Anchor GitHub](https://github.com/coral-xyz/anchor)**: Source code and issue tracking
+- **[Anchor GitHub](https://github.com/otter-sec/anchor)**: Source code and issue tracking
 
 ---
 

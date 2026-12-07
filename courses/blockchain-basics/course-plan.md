@@ -124,7 +124,7 @@ Upper-division undergraduates / graduate students and professionals focused on *
 ## Recommended Readings
 - **[Bitcoin: A Peer-to-Peer Electronic Cash System](https://bitcoin.org/bitcoin.pdf)** — Satoshi Nakamoto  
 - **[Time, Clocks, and the Ordering of Events…](https://lamport.azurewebsites.net/pubs/time-clocks.pdf)** — Leslie Lamport  
-- **[Practical Byzantine Fault Tolerance](http://pmg.csail.mit.edu/papers/osdi99.pdf)** — Castro & Liskov  
+- **[Practical Byzantine Fault Tolerance](https://pdos.csail.mit.edu/6.824/papers/castro-practicalbft.pdf)** — Castro & Liskov  
 - **[Raft: In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf)** — Ongaro & Ousterhout  
 - **[Solana: A New Architecture for a High-Performance Blockchain](https://solana.com/solana-whitepaper.pdf)** — Yakovenko  
 - **[The Byzantine Generals Problem](https://lamport.azurewebsites.net/pubs/byz.pdf)** — Lamport, Shostak & Pease  
@@ -137,7 +137,6 @@ Upper-division undergraduates / graduate students and professionals focused on *
 
 ### Distributed-Systems Visualizations
 - **[Raft Visualization](https://raft.github.io/)** — interactive animated Raft demo  
-- **[PBFT Simulator](https://github.com/luckydonald/pbft-simulation)** — message-flow visualizer  
 - **[Blockchain Demo](https://andersbrownworth.com/blockchain/)** — live Merkle-chain demo  
 
 ### Consensus Simulators

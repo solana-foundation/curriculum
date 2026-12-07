@@ -203,7 +203,7 @@ anchor test
 
 - [The Anchor Book](https://www.anchor-lang.com/docs)
 - [Solana Docs](https://solana.com/docs)
-- [Solana Cookbook](https://solanacookbook.com)
+- [Solana Cookbook](https://solana.com/developers/cookbook)
 - [Solana Security Guidelines](https://www.helius.dev/blog/a-hitchhikers-guide-to-solana-program-security)
 - [Solana Playground](https://beta.solpg.io)
 - [Solana Discord](https://discord.gg/solana)

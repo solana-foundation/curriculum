@@ -320,7 +320,7 @@ Complete the following tasks to establish your note-taking dApp foundation:
 
 ### Solana dApp Examples
 
-- [Solana Cookbook Examples](https://solanacookbook.com/)
+- [Solana Cookbook Examples](https://solana.com/developers/cookbook/)
 - [Realms](https://github.com/solana-labs/governance-ui)
 - [Metaplex Candy Machine UI](https://github.com/metaplex-foundation/candy-machine-ui)
 

@@ -95,4 +95,4 @@ pub config: Account<'info, ConfigAccount>,
 
 - [PDA Examples](https://github.com/solana-developers/program-examples/tree/main/basics/program-derived-addresses)
 - [Anchor PDA Patterns](https://www.anchor-lang.com/docs/pdas)
-- [Solana Cookbook - PDAs](https://solanacookbook.com/core-concepts/pdas.html)
+- [Solana Cookbook - PDAs](https://solana.com/developers/cookbook/programs/create-pda)

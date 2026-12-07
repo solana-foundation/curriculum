@@ -72,7 +72,7 @@ If you can explain it simply, you’ve mastered it.
 
 ## 📚 Further learning  
 
-- [Phantom Wallet: How to Swap Tokens](https://help.phantom.com/hc/en-us/articles/6048249796243-How-to-swap-and-bridge-tokens-in-Phantom#:~:text=Select%20the%20Swap%20button%20on,Enter%20the%20amount%20to%20swap.)  
+- [Phantom: Swap tokens](https://help.phantom.com/articles/5985106844435)  
 - [Jupiter Swap (Official)](https://jup.ag)  
 - [Raydium (Solana DEX)](https://raydium.io)  
 - [Solscan: Track Your Transaction](https://solscan.io)  

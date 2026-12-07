@@ -176,7 +176,7 @@ Rust API reference. Essential for understanding framework internals and advanced
 
 JavaScript/TypeScript library reference. Critical for frontend integration lessons.
 
-### [**Solana Cookbook**](https://solanacookbook.com/)
+### [**Solana Cookbook**](https://solana.com/developers/cookbook/)
 
 Quick reference for common patterns. Excellent cheat sheet for students during projects.
 

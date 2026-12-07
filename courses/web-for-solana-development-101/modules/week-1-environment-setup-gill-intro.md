@@ -129,7 +129,7 @@ Create a simple web application that:
 
 ### Supplementary Materials
 
-- [Solana Cookbook - Getting Started](https://solanacookbook.com/getting-started/installation.html)
+- [Solana Docs - Installation](https://solana.com/docs/intro/installation)
 
 - **[TypeScript for Solana Development](https://solana.com/docs/clients/official/javascript)**  
   The official TypeScript/JavaScript SDK documentation for Solana, covering @solana/kit, wallet integration, and full-stack client usage.

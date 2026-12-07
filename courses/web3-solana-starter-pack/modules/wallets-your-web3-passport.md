@@ -172,7 +172,7 @@ If you can explain it, you truly own the knowledge.
 
 ## 📚 Further Learning (2025, verified)  
 
-- [Phantom Wallet — Official Setup Guide](https://help.phantom.app/hc/en-us/articles/4406388629780-Getting-Started)  
+- [Phantom — Get started](https://help.phantom.com/articles/36482144712083)  
 - [Solflare — Beginner’s Guide](https://solflare.com/guide)  
 - [Backpack Wallet Overview](https://backpack.app/)  
 - [Solana Foundation: Intro to Wallets](https://solana.com/learn/wallets)  

@@ -287,11 +287,11 @@ Build a fully functional note management system with the following features:
 
 ### State Management
 - [React Query Mutations](https://tanstack.com/query/latest/docs/react/guides/mutations)
-- [Optimistic Updates Guide](https://tkdodo.eu/blog/optimistic-updates)
+- [Optimistic Updates Guide](https://tkdodo.eu/blog/mastering-mutations-in-react-query)
 
 ### IPFS Integration
 - [IPFS HTTP Client](https://github.com/ipfs/js-ipfs/tree/master/packages/ipfs-http-client)
-- [Pinata SDK](https://docs.pinata.cloud/sdks/node-js-sdk)
+- [Pinata SDK](https://docs.pinata.cloud/sdk)
 
 ### Rich Text Editing
 - [Tiptap Extensions](https://tiptap.dev/extensions)

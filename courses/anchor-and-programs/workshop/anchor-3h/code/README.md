@@ -301,7 +301,7 @@ yarn ts-node callProgram.ts
 
 - **[Anchor Book](https://book.anchor-lang.com/)**: Comprehensive Anchor documentation
 - **[Solana Docs - PDAs](https://solana.com/docs/core/pda)**: Official PDA documentation
-- **[Solana Cookbook](https://solanacookbook.com/core-concepts/pdas.html)**: Practical PDA examples
+- **[Solana Cookbook](https://solana.com/developers/cookbook/programs/create-pda)**: Practical PDA examples
 - **[1h Workshop](../anchor-1h/)**: Foundation concepts
 
 ## Next Steps

@@ -115,7 +115,7 @@ This course is ideal for developers with Rust experience and basic Solana knowle
 
 ### Recommended Readings
 
-- [The Anchor Book (official documentation)](https://github.com/coral-xyz/anchor/tree/master/docs/book)
+- [The Anchor Book (official documentation)](https://book.anchor-lang.com/docs)
 - [Solana Program Security Best Practices](https://github.com/slowmist/solana-smart-contract-security-best-practices)
 - [Anchor framework documentation](https://www.anchor-lang.com/)
 - [Solana developer documentation](https://solana.com/docs)

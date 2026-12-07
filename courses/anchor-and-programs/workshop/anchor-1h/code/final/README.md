@@ -171,7 +171,7 @@ const program = new Program(idl, provider);
 
 - [Anchor Book](https://www.anchor-lang.com/)
 - [Solana Docs](https://solana.com/docs)
-- [Solana Cookbook](https://solanacookbook.com/)
+- [Solana Cookbook](https://solana.com/developers/cookbook/)
 
 ### Security
 

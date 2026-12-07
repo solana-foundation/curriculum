@@ -35,13 +35,13 @@ Bookmark: [Quick Start Guide](https://solana.com/docs/intro/quick-start), [Solan
 
 **Step 4 – NFTs as keys**  
 
-- [Metaplex Token Metadata — docs for minting NFTs](https://developers.metaplex.com/token-metadata)  
-- [Gate a page with NFT ownership](https://developers.metaplex.com/guides/nft-gating)  
+- [Metaplex Token Metadata — docs for minting NFTs](https://www.metaplex.com/docs/smart-contracts/token-metadata)  
+- [Check NFT ownership for gating](https://solana.com/developers/cookbook/tokens/get-nft-owner)  
 
 **Step 5 – Front end**  
 
 - [Kit plugin clients with @solana/kit](https://github.com/solana-foundation/solana-dev-skill/tree/main/skills/solana-dev) to connect wallets  
-- [Read token balances with @solana/kit](https://solanacookbook.com/references/accounts.html#how-to-get-token-balance)  
+- [Read token balances with @solana/kit](https://solana.com/developers/cookbook/tokens/get-token-balance)  
 - Call your program from a minimal React app  
 
 **Step 6 – Ship a demo**  

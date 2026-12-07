@@ -71,7 +71,7 @@
 
 **Jupiverse Kit**
 
-- https://www.jupiversekit.xyz
+- https://developers.jup.ag/docs/tool-kits
 - React component library for Jupiter integrations. Simplifies building swap and wallet interfaces. Ideal for teaching React-based DeFi apps.
 
 **Swap Terminal**
