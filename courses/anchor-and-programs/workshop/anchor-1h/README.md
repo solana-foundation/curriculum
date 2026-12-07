@@ -59,7 +59,7 @@ Optional: include an exported PDF of the slides in `/slides/` for archival purpo
 - Rust toolchain (1.89 or newer)  
 - Solana CLI (Agave) 4.1 or newer  
 - Anchor CLI 1.2.2  
-- Node 20.18 or newer + npm/pnpm  
+- Node 20.18 or newer + Yarn  
 
 Verify versions:
 
@@ -71,6 +71,8 @@ node --version
 ````
 
 On localnet, `anchor test` starts Surfpool by default (the [Anchor quick installer](https://www.anchor-lang.com/docs/installation) installs it).
+
+Since Agave 4.5, `cargo-build-sbf` is installed separately (`cargo install cargo-build-sbf --force --locked`). If `anchor build` reports that `cargo build-sbf` is missing, run that command.
 
 > **Anchor v2 note for facilitators (December 2026).** This workshop targets Anchor 1.2.x, the current stable line. Anchor v2 is available as a release candidate (`2.0.0-rc.4`): a rewrite of `anchor-lang` on Pinocchio with zero-copy accounts by default, no `<'info>` lifetimes and `&mut Context<T>` handlers. If attendees ask, point them to the [v2 migration guide](https://v2.anchor-lang.com/docs/v2/get-started/migrating-from-v1/) and keep the workshop on 1.2.x until v2 ships as stable.
 
@@ -88,10 +90,12 @@ solana address    # verify it prints the same pubkey used for deploy/tests
 solana airdrop 2  # may need to retry if rate-limited
 ```
 
+The `yarn devnet:*` scripts live in `code/counter/package.json`; a project created with `anchor init` does not have them. In a fresh project run `solana config set --url devnet`, `anchor build`, `anchor program deploy --provider.cluster devnet` and `anchor test --provider.cluster devnet --skip-deploy` instead.
+
 ### 1) Scaffold the project
 
 ```bash
-anchor init counter
+anchor init counter --template single --test-template mocha
 cd counter
 ```
 
@@ -126,7 +130,9 @@ yarn devnet:deploy
 Expected:
 
 * Build finishes without errors.
-* Deploy prints a **Program Id** and a transaction signature.
+* Deploy prints `Program ID: …` for `counter`.
+
+As of December 2026 devnet accepts only sBPFv3 programs for new deployments and upgrades. Anchor 1.2.2 with a current `cargo-build-sbf` builds sBPFv3, so the workshop program deploys as built.
 
 ### 5) Verify with Anchor test
 
@@ -172,8 +178,10 @@ If you see “Unsupported program id” or the client can’t find your program:
 2) Ensure the same ID appears in:
    - `programs/counter/src/lib.rs` inside `declare_id!(...)`
    - `Anchor.toml` in both `[programs.localnet]` and `[programs.devnet]`
-   - `programs/counter/keys/counter-keypair.json` (source of truth)
+   - `target/deploy/counter-keypair.json` (Anchor reads the program keypair here; `anchor build` creates it)
 3) Rebuild and redeploy.
+
+Shortcut: `anchor keys sync` rewrites `declare_id!` and the `[programs.<cluster>]` entry in `Anchor.toml` from `target/deploy/counter-keypair.json` for the configured cluster (add `--provider.cluster localnet` to sync the localnet entry). Rebuild afterwards.
 
 Expected:
 
@@ -236,9 +244,9 @@ Before teaching this workshop, review the **reference implementation** in `/code
 
 ### Official Resources
 
-- [Anchor Book](https://www.anchor-lang.com/) - Framework documentation
-- [Solana Docs](https://solana.com/docs) - Core concepts
-- [Solana Cookbook](https://solanacookbook.com/) - Recipes and examples
+- [Anchor Documentation](https://www.anchor-lang.com/docs) - Framework documentation
+- [Solana Docs](https://solana.com/developers/docs) - Core concepts
+- [Solana Cookbook](https://solana.com/developers/cookbook) - Recipes and examples
 
 ### What Comes Next
 

@@ -9,7 +9,7 @@
 **Students work in `/code/counter/`** - this directory is for presenter study only.
 
 The `counter/` directory contains the complete, runnable project that students will:
-- Initialize themselves (`anchor init counter`)
+- Initialize themselves (`anchor init counter --template single --test-template mocha`)
 - Configure their own environment  
 - Type along during the workshop
 
@@ -18,8 +18,8 @@ This `final/` directory is purely for instructor preparation and reference.
 ## 5-Minute Presenter Prep
 
 ### 1. Read These Docs (10 min before workshop)
-- [ ] [Anchor Book - Getting Started](https://www.anchor-lang.com/docs/installation)
-- [ ] [Solana Account Model](https://solana.com/docs/core/accounts)
+- [ ] [Anchor Docs - Installation](https://www.anchor-lang.com/docs/installation)
+- [ ] [Solana Account Model](https://solana.com/developers/docs/core/accounts)
 - [ ] [This file's Teaching Notes](#teaching-notes)
 
 ### 2. Preflight Checklist (5 min before workshop)
@@ -61,6 +61,8 @@ solana airdrop 2
 yarn devnet:build && yarn devnet:deploy
 yarn devnet:test:skip-deploy
 ```
+
+As of December 2026 devnet accepts only sBPFv3 programs for new deployments and upgrades. Anchor 1.2.2 with a current `cargo-build-sbf` builds sBPFv3, so the workshop program deploys as built.
 
 ## Teaching Notes
 
@@ -107,6 +109,8 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 4. Update Anchor.toml [programs.localnet] and [programs.devnet]
 5. `anchor build && anchor program deploy`
 
+Shortcut: `anchor keys sync` rewrites `declare_id!` and the `[programs.<cluster>]` entry in `Anchor.toml` from `target/deploy/counter-keypair.json` (add `--provider.cluster localnet` to sync the localnet entry). Rebuild afterwards.
+
 #### Validator Already Running
 
 **Symptom:** "Error: port 8899 on 127.0.0.1 is already in use - another validator is running there."
@@ -121,6 +125,8 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 
 ## Code Walkthrough (Line-by-Line)
 
+The line numbers in the two tables below refer to the short student files in `code/counter/`, not to the commented files in this directory.
+
 ### lib.rs Key Concepts
 
 | Lines | Concept | Why It Matters |
@@ -133,7 +139,7 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 | 22-25 | #[account] | Data structure + serialization |
 | 29 | init | Account creation constraint |
 | 29 | space | Rent calculation (8 discriminator + 8 u64) |
-| 31 | Signer | Cryptographic authorization |
+| 32 | Signer | Cryptographic authorization |
 | 38 | mut | Write permission |
 
 ### counter.ts Key Concepts
@@ -144,7 +150,7 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 | 8 | workspace.counter | Program client from IDL |
 | 14 | Keypair.generate() | Test isolation |
 | 17-25 | .methods.initialize() | IDL → TypeScript binding |
-| 20 | .accountsPartial() | Instruction context |
+| 19 | .accountsPartial() | Instruction context |
 | 24 | .signers() | Transaction authorization |
 | 25 | .rpc() | Send & confirm |
 | 33-35 | .fetch() | Read on-chain data |
@@ -171,9 +177,9 @@ const program = new Program(idl, provider);
 
 ### Official Docs
 
-- [Anchor Book](https://www.anchor-lang.com/)
-- [Solana Docs](https://solana.com/docs)
-- [Solana Cookbook](https://solanacookbook.com/)
+- [Anchor Documentation](https://www.anchor-lang.com/docs)
+- [Solana Docs](https://solana.com/developers/docs)
+- [Solana Cookbook](https://solana.com/developers/cookbook)
 
 ### Security
 
@@ -182,5 +188,5 @@ const program = new Program(idl, provider);
 
 ### Community
 
-- [Anchor Discord](https://discord.gg/anchor)
+- [Anchor Discord](https://discord.com/invite/NHHGSXAnXk)
 - [Solana StackExchange](https://solana.stackexchange.com/)

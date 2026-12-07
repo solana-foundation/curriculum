@@ -85,7 +85,7 @@ This directory contains the finalized reference code for the Solana Foundation's
 - **A**: The IDL (Interface Definition Language) is generated during build and provides type-safe client methods.
 
 - **Q**: "What happens if a PDA already exists?"
-- **A**: The program handles this gracefully with proper error handling and account reuse patterns.
+- **A**: `init` fails if the account already exists (the transaction returns an "already in use" error). The client scripts catch that error and carry on with updates; production code can fetch the account first.
 
 ## Localnet vs Devnet
 
@@ -102,7 +102,7 @@ anchor program deploy --provider.cluster localnet
 anchor test --provider.cluster localnet --skip-local-validator --skip-deploy
 
 # Execute client
-cd client && yarn start
+cd ../client && ANCHOR_PROVIDER_URL=http://localhost:8899 ANCHOR_WALLET=~/.config/solana/id.json yarn start
 ```
 
 ### **Devnet (Production-Like Environment)**
@@ -117,14 +117,16 @@ anchor program deploy
 anchor test
 
 # Execute client (requires devnet configuration)
-cd client && ANCHOR_PROVIDER_URL=https://api.devnet.solana.com yarn start
+cd ../client && ANCHOR_PROVIDER_URL=https://api.devnet.solana.com ANCHOR_WALLET=~/.config/solana/id.json yarn start
 ```
+
+As of December 2026 devnet accepts only sBPFv3 programs for new deployments and upgrades. Anchor 1.2.2 with a current `cargo-build-sbf` builds sBPFv3, so the workshop program deploys as built.
 
 ## Troubleshooting
 
 ### **Program ID Mismatch**
-**Symptoms**: `DeclaredProgramIdMismatch` error during deployment
-**Solution**: Ensure `declare_id!` in `lib.rs` matches the program ID in `Anchor.toml`
+**Symptoms**: `DeclaredProgramIdMismatch` (error 4100) when calling the program; `anchor build` also prints `Program ID mismatch detected`
+**Solution**: Run `anchor keys sync` (it rewrites `declare_id!` and the `[programs.<cluster>]` entry in `Anchor.toml` from `target/deploy/counter-keypair.json`), or ensure `declare_id!` in `lib.rs` matches the program ID in `Anchor.toml`; then rebuild and redeploy
 
 ### **Localnet Validator Issues**
 **Symptoms**: Connection refused, RPC errors
@@ -146,12 +148,12 @@ anchor build
 anchor program deploy
 
 # Copy IDL to client
-cp target/idl/counter.json client/counter.json
+cp target/idl/counter.json ../client/counter.json
 ```
 
 ### **Account Already Exists**
 **Symptoms**: `Account already in use` errors
-**Solution**: This is expected behavior - the program handles existing accounts gracefully
+**Solution**: This is expected when `initialize_pda` runs again: `init` refuses to re-create an existing account, and the client scripts catch the error and continue. Reset the validator (`solana-test-validator --reset`) for a clean run
 
 ### **Dependency Issues**
 **Symptoms**: `ts-mocha not found`, build failures
@@ -165,16 +167,16 @@ cd ../client && yarn install
 ## Official Resources
 
 ### **Core Documentation**
-- **[Anchor Book](https://www.anchor-lang.com/docs)**: Official Anchor framework documentation
-- **[Solana Docs](https://docs.solana.com/)**: Core Solana blockchain documentation
-- **[Solana Cookbook](https://solanacookbook.com/)**: Practical examples and patterns
+- **[Anchor Documentation](https://www.anchor-lang.com/docs)**: Official Anchor framework documentation
+- **[Solana Docs](https://solana.com/developers/docs)**: Core Solana blockchain documentation
+- **[Solana Cookbook](https://solana.com/developers/cookbook)**: Practical examples and patterns
 
 ### **Security & Best Practices**
 - **[Sealevel Attacks](https://github.com/coral-xyz/sealevel-attacks)**: Security vulnerability analysis
 - **[Anchor Security](https://www.anchor-lang.com/docs/references/security-exploits)**: Framework-specific security guidance
 
 ### **Community Resources**
-- **[Solana Discord](https://discord.gg/solana)**: Real-time community support
+- **[Solana Discord](https://discord.com/invite/solana)**: Real-time community support
 - **[Anchor GitHub](https://github.com/otter-sec/anchor)**: Source code and issue tracking
 
 ---

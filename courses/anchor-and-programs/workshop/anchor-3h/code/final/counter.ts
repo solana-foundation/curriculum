@@ -160,8 +160,8 @@ describe("counter", () => {
 
     // Try to initialize the PDA (starts at 0)
     // 
-    // We use try-catch because the PDA might already exist from previous test runs
-    // This makes our tests more resilient and allows for multiple test executions
+    // We use try-catch because the PDA might already exist from a previous run on the same validator
+    // The assertions below expect the count to start at 0, so reset the validator before running again
     try {
       await program.methods
         .initializePda()

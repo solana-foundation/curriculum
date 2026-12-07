@@ -28,6 +28,7 @@ Welcome to the live coding scaffold for the 3-Hour Solana Anchor & dApp Workshop
 - **Anchor Framework**: `anchor --version = 1.2.2`
 - **Rust**: `rustc ≥ 1.89`
 - **Node.js**: `node --version ≥ 20.18`
+- **cargo-build-sbf**: installed separately since Agave 4.5 (`cargo install cargo-build-sbf --force --locked`); run this if `anchor build` says `cargo build-sbf` is missing
 
 ### Verify Your Setup
 Before starting, run these commands to ensure everything is ready:
@@ -100,7 +101,7 @@ const [statePda, bump] = anchor.web3.PublicKey.findProgramAddressSync(
 // TODO: Initialize PDA from client
 await program.methods
   .initializePda()
-  .accounts({
+  .accountsPartial({
     state: statePda,
     payer: payer.publicKey,
     systemProgram: anchor.web3.SystemProgram.programId,
@@ -130,7 +131,7 @@ anchor program deploy --provider.cluster localnet
 **Expected Output:**
 ```
 Deploying program: counter
-Program ID: [YOUR_PROGRAM_ID] (will be different for each deployment)
+Program ID: [YOUR_PROGRAM_ID] (set by `target/deploy/counter-keypair.json`, which `anchor build` creates)
 Skipping IDL deployment on localnet
 ```
 
@@ -143,8 +144,8 @@ On localnet, `anchor test` starts Surfpool by default. `--skip-local-validator` 
 
 **Expected Output:**
 ```
-- initialize → increment → fetch
-- PDA: derive → initialize → update → fetch
+✔ initialize → increment → fetch
+✔ PDA: derive → initialize → update → fetch
 ```
 
 ## Client Demo
@@ -231,6 +232,8 @@ declare_id!("YOUR_ACTUAL_PROGRAM_ID");
 counter = "YOUR_ACTUAL_PROGRAM_ID"
 ```
 
+Or run `anchor keys sync`: it rewrites `declare_id!` and the `[programs.<cluster>]` entry in `Anchor.toml` from `target/deploy/counter-keypair.json` (add `--provider.cluster localnet` to sync the localnet entry). Rebuild, then copy `target/idl/counter.json` to `../client/counter.json`, because the client takes the program ID from the IDL.
+
 ### **Localnet Validator Won't Start**
 ```bash
 # Kill any existing validator
@@ -302,9 +305,8 @@ yarn ts-node callProgram.ts
 
 ## Resources
 
-- **[Anchor Book](https://www.anchor-lang.com/docs)**: Comprehensive Anchor documentation
-- **[Solana Docs - PDAs](https://solana.com/docs/core/pda)**: Official PDA documentation
-- **[Solana Cookbook](https://solanacookbook.com/core-concepts/pdas.html)**: Practical PDA examples
+- **[Anchor Documentation](https://www.anchor-lang.com/docs)**: Comprehensive Anchor documentation
+- **[Solana Docs - PDAs](https://solana.com/developers/docs/core/pda)**: Official PDA documentation
 - **[1h Workshop](../anchor-1h/)**: Foundation concepts
 
 ## Next Steps
