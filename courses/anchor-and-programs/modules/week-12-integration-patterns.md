@@ -335,7 +335,11 @@ class ParallelProcessor {
 
 ## Real-Time Event Monitoring
 
+As of December 2026, a monitor or indexer must also be able to read transaction v1 (SIMD-0385, live on mainnet since September 15, 2026). Readers opt in: pass `maxSupportedTransactionVersion: 1` to `getTransaction`, `getBlock` and `blockSubscribe`. Without it, `getTransaction` fails with error `-32015` on a v1 transaction, one v1 transaction makes a whole `getBlock` response fail, and `blockSubscribe` emits `block: null`. A v1 transaction sets its compute limit and priority fee in the message, not in ComputeBudget instructions, so a parser should not look for those instructions. The batching examples earlier in this week build legacy and v0 transactions, where ComputeBudget instructions and lookup tables still apply.
+
 ### WebSocket Event Listener
+
+As of December 2026, `confirmed` and `finalized` describe the same state, so new code should read at `finalized`; the Solana Foundation says `confirmed` will be deprecated and removed in a later release. The listener below subscribes at `confirmed`, which still works.
 
 ```javascript
 class SolanaEventMonitor {
@@ -417,18 +421,9 @@ class SolanaEventMonitor {
   parseAnchorEvent(logLine) {
     // Extract base64 encoded event data
     const dataStr = logLine.replace("Program data: ", "");
-    const eventData = Buffer.from(dataStr, "base64");
 
-    // Parse event discriminator and data
-    const discriminator = eventData.slice(0, 8);
-    const eventName = this.getEventName(discriminator);
-
-    if (eventName) {
-      const data = this.program.coder.events.decode(eventName, eventData);
-      return { name: eventName, data };
-    }
-
-    return null;
+    // decode() matches the event discriminator itself and returns { name, data }, or null
+    return this.program.coder.events.decode(dataStr);
   }
 
   onEvent(eventType, handler) {
@@ -770,5 +765,5 @@ class APIGateway {
 
 ## Resources
 
-- [Pyth Network Integration](https://docs.pyth.network/)
-- [Switchboard Oracle Docs](https://docs.switchboard.xyz/)
+- [Pyth Network Integration](https://docs.pyth.network/pro/use-prices-on-blockchain/solana)
+- [Switchboard Solana SDK](https://github.com/switchboard-xyz/solana-sdk)

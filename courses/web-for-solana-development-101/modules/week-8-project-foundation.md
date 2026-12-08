@@ -70,7 +70,7 @@ Learning outcomes for this week include:
 3. **Project Setup Steps:**
    - Initialize Next.js with TypeScript and Tailwind
    - Configure app directory structure
-   - Install Solana dependencies (@solana/kit, @solana/kit-plugin-rpc, @solana/kit-plugin-signer, @anchor-lang/core)
+   - Install Solana dependencies (@solana/kit, @solana/kit-plugin-rpc, @solana/kit-plugin-signer, @solana/kit-plugin-wallet, @solana/react, @anchor-lang/core)
    - Add UI libraries (tiptap, react-query, react-hook-form)
    - Set up state management (zustand)
    - Configure validation (zod)
@@ -306,7 +306,7 @@ Complete the following tasks to establish your note-taking dApp foundation:
 
 ### UI/UX Inspiration
 
-- [Notion](https://notion.so) - Note organization
+- [Notion](https://www.notion.com/) - Note organization
 - [Bear](https://bear.app) - Minimal design
 - [Obsidian](https://obsidian.md) - Linking features
 - [Linear](https://linear.app) - Modern UI patterns
@@ -316,11 +316,11 @@ Complete the following tasks to establish your note-taking dApp foundation:
 - [Tiptap Documentation](https://tiptap.dev/)
 - [Zustand State Management](https://zustand-demo.pmnd.rs/)
 - [React Hook Form](https://react-hook-form.com/)
-- [Tailwind CSS Components](https://tailwindui.com/)
+- [Tailwind CSS Documentation](https://tailwindcss.com/)
 
 ### Solana dApp Examples
 
-- [Solana Cookbook Examples](https://solanacookbook.com/)
+- [Solana Cookbook Examples](https://solana.com/developers/cookbook)
 - [Realms](https://github.com/solana-labs/governance-ui)
 - [Metaplex Candy Machine UI](https://github.com/metaplex-foundation/candy-machine-ui)
 

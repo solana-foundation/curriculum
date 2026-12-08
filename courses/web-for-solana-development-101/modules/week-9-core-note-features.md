@@ -287,11 +287,11 @@ Build a fully functional note management system with the following features:
 
 ### State Management
 - [React Query Mutations](https://tanstack.com/query/latest/docs/react/guides/mutations)
-- [Optimistic Updates Guide](https://tkdodo.eu/blog/optimistic-updates)
+- [Concurrent Optimistic Updates in React Query](https://tkdodo.eu/blog/concurrent-optimistic-updates-in-react-query)
 
 ### IPFS Integration
-- [IPFS HTTP Client](https://github.com/ipfs/js-ipfs/tree/master/packages/ipfs-http-client)
-- [Pinata SDK](https://docs.pinata.cloud/sdks/node-js-sdk)
+- [Kubo RPC Client (JavaScript)](https://github.com/ipfs/js-kubo-rpc-client)
+- [Pinata SDK](https://docs.pinata.cloud/sdk/getting-started)
 
 ### Rich Text Editing
 - [Tiptap Extensions](https://tiptap.dev/extensions)
@@ -311,7 +311,7 @@ Build a fully functional note management system with the following features:
 ### Issue: Large note lists performance
 **Solution:** 
 - Implement virtual scrolling with react-window
-- Use FixedSizeList for consistent item heights
+- Use the List component with a fixed rowHeight for consistent item heights (FixedSizeList is the react-window 1.x name)
 - Render only visible items
 - Calculate optimal item size
 - Handle dynamic content loading

@@ -13,7 +13,7 @@ Once you see “lockers on a public hallway,” the rest of Solana makes more se
   - and optional **data bytes** (the state you care about).
 
 **Learn the formal definition:**  
-[Accounts (core docs)](https://solana.com/docs/core/accounts)
+[Accounts (core docs)](https://solana.com/developers/docs/core/accounts)
 
 ## Who is allowed to change an account?
 - Only the **owner program** can modify an account’s data.
@@ -24,22 +24,22 @@ Once you see “lockers on a public hallway,” the rest of Solana makes more se
   - “Is there enough space and rent to store the changes?”
 
 **Read more:**  
-[Programs on Solana](https://solana.com/docs/core/programs)
+[Programs on Solana](https://solana.com/developers/docs/core/programs)
 
 ## Do accounts cost money? The rent‑exempt idea
 Solana avoids monthly rent by having most accounts be **rent‑exempt**.  
 You deposit a small amount of SOL (lamports) so the account can live on chain permanently. If you later **close** the account, you get those lamports back.
 
 **Details:**  
-[Fees & Rent‑exemption](https://solana.com/docs/core/fees#rent-exemption)
+[Rent (storage deposit)](https://solana.com/developers/docs/core/rent)
 
 ## Common account types you’ll meet
 - **System accounts** – minimal accounts created by the System Program (often just to hold SOL).  
-  Docs: [Programs (Core Programs → System Program)](https://solana.com/docs/core/programs)
+  Docs: [Programs (Core Programs → System Program)](https://solana.com/developers/docs/core/programs)
 - **SPL Token accounts** – hold fungible tokens or NFTs under the SPL Token Program.  
-  Overview: [Tokens on Solana](https://solana.com/docs/tokens)
+  Overview: [Tokens on Solana](https://solana.com/developers/docs/tokens)
 - **Program Derived Accounts (PDAs)** – program‑owned accounts whose addresses are derived from seeds. No private key controls them; the program does.  
-  Guide: [Program Derived Address (PDA)](https://solana.com/docs/core/pda)
+  Guide: [Program Derived Address (PDA)](https://solana.com/developers/docs/core/pda)
 
 ## PDAs in practice (why they’re powerful)
 A PDA is like a locker whose key is built into the program itself. You can deterministically create “the same” address for a given user or collection without generating new private keys. This is how many apps keep per‑user state (profiles, vaults, positions).
@@ -51,7 +51,7 @@ A PDA is like a locker whose key is built into the program itself. You can deter
 4. If rules pass, it updates **account data** and the chain records the new state.
 
 **Reference:**  
-[Transactions & Instructions](https://solana.com/docs/core/transactions)
+[Transactions & Instructions](https://solana.com/developers/docs/core/transactions)
 
 ## Hands‑on: see accounts and state in the wild
 1. Open Solana Explorer on **devnet**:  
@@ -69,7 +69,6 @@ A PDA is like a locker whose key is built into the program itself. You can deter
 Anchor makes accounts feel like typed structs. You define an account type, specify who signs and which program owns it, and Anchor handles a lot of the boilerplate.
 
 - [Anchor Docs](https://www.anchor-lang.com)  
-- [Anchor “Book” (redirects to docs)](https://book.anchor-lang.com)
 
 ## Common pitfalls (and how to avoid them)
 - **“Instruction requires a signature”** – you forgot to include the signer or didn’t forward `signer` properly in the client.  
@@ -88,12 +87,12 @@ Say this out loud or type it:
 If you can explain that cleanly, you’ve got the core idea.
 
 ## 📚 Further learning
-- [Accounts (core docs)](https://solana.com/docs/core/accounts)  
-- [Fees & Rent‑exemption](https://solana.com/docs/core/fees#rent-exemption)  
-- [Programs on Solana](https://solana.com/docs/core/programs)  
-- [Tokens on Solana](https://solana.com/docs/tokens)  
-- [PDAs](https://solana.com/docs/core/pda)  
-- [Transactions](https://solana.com/docs/core/transactions)  
+- [Accounts (core docs)](https://solana.com/developers/docs/core/accounts)  
+- [Rent (storage deposit)](https://solana.com/developers/docs/core/rent)  
+- [Programs on Solana](https://solana.com/developers/docs/core/programs)  
+- [Tokens on Solana](https://solana.com/developers/docs/tokens)  
+- [PDAs](https://solana.com/developers/docs/core/pda)  
+- [Transactions](https://solana.com/developers/docs/core/transactions)  
 - [Explorer (devnet)](https://explorer.solana.com?cluster=devnet)  
 - [Cookbook](https://solana.com/developers/cookbook)  
 - [Anchor Docs](https://www.anchor-lang.com)

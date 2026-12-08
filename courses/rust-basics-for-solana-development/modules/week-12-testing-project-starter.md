@@ -29,7 +29,7 @@
 ## Homework
 
 - Complete testing exercises:
-  - [Rustlings](https://github.com/rust-lang/rustlings): `tests1-5.rs`, `quiz3.rs` (6 exercises)
+  - [Rustlings](https://github.com/rust-lang/rustlings): `tests1-3.rs`, `quiz3.rs` (4 exercises)
   - [Rust by Example](https://doc.rust-lang.org/rust-by-example/testing.html): All testing sections
 - Final project initial implementation:
   - Set up Axum server with 3 endpoints: `/health`, `/api/inspect/<id>`, `/api/status`

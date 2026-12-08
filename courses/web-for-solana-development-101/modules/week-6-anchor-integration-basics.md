@@ -71,16 +71,18 @@ Learning outcomes for this week include:
      value,
    });
    // The kit wallet client plans, signs, and sends — no legacy provider needed
-   const signature = await client.sendTransaction([instruction]);
+   const { context } = await client.sendTransaction([instruction]);
+   const signature = context.signature;
    const account = await fetchDataAccount(client.rpc, dataAccount);
    ```
 
    **Alternative — `@anchor-lang/core` (Anchor 1.x TypeScript client):**
    - Anchor 1.x renamed the TS package from `@coral-xyz/anchor` to `@anchor-lang/core`; install `@anchor-lang/core`
    - The 1.x client (exports `Program`, `Idl`, `BN` at the package root) is designed to work alongside Kit code — do not reach for the legacy `AnchorProvider` + web3.js `Connection` wiring from 0.3x-era `@coral-xyz/anchor` examples
-   - Boundary note: `@solana/web3-compat` converts instructions/addresses and offers a Kit-backed `Connection`, but provides no kit-wallet-to-`AnchorProvider` bridge — mixing legacy `AnchorProvider` with the kit wallet client is not supported
+   - Boundary note: `@solana/compat` converts between Kit and legacy web3.js v1 values, but there is no kit-wallet-to-`AnchorProvider` bridge — mixing legacy `AnchorProvider` with the kit wallet client is not supported
    - Construct the IDL-typed program instance from the IDL and program address, memoized with `useMemo`, build instructions from it, and send them through the same kit wallet client shown above (`client.sendTransaction([...])`)
    - Returns null when no wallet is connected
+   - Forward note: Anchor v2 is a release candidate (2.0.0-rc.4 as of December 2026) and is not audited; this course uses `@anchor-lang/core` 1.2.x. The v2 TypeScript client (`@anchor-lang/core@2.0.0-rc.x`, npm tag `next`) is built on Solana Kit, with `Address` in place of `PublicKey` and `bigint` in place of `BN` ([2.0.0-rc.2 release notes](https://www.anchor-lang.com/docs/updates/release-notes/2-0-0-rc-2))
 
 3. **IDLExplorer Component:**
    - Build visual IDL explorer that displays:
@@ -201,7 +203,7 @@ Learning outcomes for this week include:
   - Use TypeScript for argument/account validation
 - **getAllProfiles():**
   - Return array of typed profile accounts
-  - Use generated `fetchAll{Account}()` fetchers with a discriminator/memcmp filter
+  - Use `rpc.getProgramAccounts(programAddress, { encoding: 'base64', filters: [{ memcmp: ... }] }).send()` with a discriminator/memcmp filter, then decode each result with the generated `decode{Account}()`; `fetchAll{Account}()` batch-fetches known addresses and takes no filters (as of December 2026 `getProgramAccounts` still works, but Agave 4.5 deprecates the validator's account-scan RPC methods and plans to remove them in Agave 5.0; production apps should plan to read this data from an indexer or an RPC provider's indexed API)
 - **subscribeToEvents():**
 - Register a typed event/account listener via the kit RPC plugin subscriptions
 - **parseError():**

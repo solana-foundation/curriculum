@@ -19,12 +19,13 @@
   - Zero-knowledge rollups
   - Private computation
   - Confidential transactions
+    - Solana example: Token-2022 confidential transfers, available on mainnet and devnet again since mid-2026 (the ZK ElGamal proof program was re-enabled)
   - Privacy-preserving consensus
 - Quantum threats:
-  - Vulnerable cryptographic primitives
-  - Post-quantum signatures
-  - Quantum-resistant hash functions
-  - Migration strategies
+  - Vulnerable cryptographic primitives: elliptic-curve and RSA signatures would be broken by Shor's algorithm on a large fault-tolerant quantum computer; hashes are only weakened (Grover's algorithm)
+  - Post-quantum signatures: NIST's ML-DSA (FIPS 204) and SLH-DSA (FIPS 205); Falcon (FN-DSA) is still being standardized
+  - Quantum-resistant hash functions: the basis of hash-based signature schemes such as SLH-DSA and Winternitz one-time signatures
+  - Migration strategies: open problems such as hybrid schemes, key rotation, pre-registered recovery keys and hash-based vaults (see Quantum Resistance below)
 - Decentralized governance:
   - On-chain voting
   - Quadratic funding
@@ -40,9 +41,13 @@
 
 ## Reading Assignment
 
-- **Required**: [SoK: Communication Across Distributed Ledgers](https://arxiv.org/abs/1904.09320) by Zamyatin et al. (arXiv:1904.09320)
+- **Required**: [SoK: Communication Across Distributed Ledgers](https://eprint.iacr.org/2019/1128) by Zamyatin et al. (IACR ePrint 2019/1128)
 - **Required**: [Quantum Attacks on Bitcoin, and How to Protect Against Them](https://arxiv.org/abs/1710.10377) by Aggarwal et al. (arXiv:1710.10377)
 - **Supplementary**: [Governance in Blockchain Technologies & Social Contract Theories](https://link.springer.com/article/10.1007/s10676-020-09538-y) by Reijers et al. (Ethics and Information Technology, 2021)
+- **Supplementary**: [Solana Is Going Post-Quantum](https://solana.com/news/solana-is-going-post-quantum) by the Solana Foundation (2026-12-03): announced targets, not shipped features
+- **Supplementary**: [Transition to Post-Quantum Cryptography Standards (NIST IR 8547)](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf) by NIST (October 2026)
+- **Supplementary**: [Solana's Post-Quantum Path In the AI Era](https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era) by Anza (2026-12-03)
+- **Supplementary**: [Solana Winternitz Vault](https://github.com/blueshift-gg/solana-winternitz-vault) by Blueshift: an unaudited hash-based vault to read, not to use
 
 ## Final Project Presentations
 
@@ -118,13 +123,26 @@ Students present their distributed ledger system designs:
 1. **Migration Challenges**:
 
    - Backward compatibility
-   - Key size growth
+   - Key size growth: an Ed25519 signature is 64 bytes; Falcon-512 is 666, ML-DSA-44 is 2,420 and SLH-DSA-128s is 7,856, while Solana transactions are limited to 1232 bytes (legacy and v0) or 4096 bytes (v1)
    - Performance impact
 
 2. **New Primitives**:
    - Lattice-based crypto
    - Hash-based signatures
    - Quantum money
+
+3. **What Is Exposed on Solana**:
+
+   - A Solana address is an Ed25519 public key, so every ordinary account has an exposed public key; program derived addresses have no private key
+   - Consensus votes use BLS12-381 signatures (Alpenglow), another elliptic-curve scheme
+   - Hashes are only weakened; "harvest now, decrypt later" applies to encryption, not to signatures
+   - NIST IR 8547 (final, October 2026): quantum-vulnerable public-key algorithms, EdDSA included, are deprecated after 2030 and disallowed after 2035 in NIST standards
+
+4. **Where Solana Stands (December 2026)**:
+
+   - No post-quantum signature scheme is live in Solana's protocol; the Foundation's guidance to asset owners is that no action is needed today
+   - On 2026-12-03 the Solana Foundation announced targets, not shipped features: March 31, 2027 for post-quantum asset security on mainnet (users pre-register recovery keys under Falcon-512, ML-DSA-44 and SLH-DSA-128s in a new native program) and the end of 2027 for post-quantum consensus ("Quantumglow", hash-based signatures replacing BLS12-381); no SIMD exists yet for the recovery-key program
+   - An unaudited experiment to read, not a product to use: the Solana Winternitz Vault (hash-based one-time signatures, a new vault per spend)
 
 ### Governance Innovation
 
@@ -146,7 +164,7 @@ Students present their distributed ledger system designs:
 3. **MEV Minimization**: Fair transaction ordering
 4. **State Growth**: Sustainable storage solutions
 5. **Decentralization Metrics**: How to measure?
-6. **Consensus Finality**: Optimizing for different needs
+6. **Consensus Finality**: Optimizing for different needs (Solana example: Alpenglow, live since October 2026, targets finality in about 150 ms, down from about 12.8 s under Tower BFT)
 7. **Cross-Chain Security**: Shared vs independent
 8. **Privacy vs Performance**: Fundamental trade-off?
 9. **Governance Capture**: Preventing plutocracy
@@ -178,4 +196,3 @@ Students present their distributed ledger system designs:
 ## Additional Resources
 
 - [Zero Knowledge Podcast](https://zeroknowledge.fm/)
-- [a16z Crypto Startup School](https://a16z.com/crypto-startup-school/)

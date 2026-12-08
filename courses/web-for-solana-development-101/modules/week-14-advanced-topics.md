@@ -339,23 +339,30 @@ Choose and implement at least two advanced features:
 
 ### WebAssembly
 - [Rust and WebAssembly Book](https://rustwasm.github.io/docs/book/)
-- [wasm-bindgen](https://github.com/rustwasm/wasm-bindgen)
-- [WASM Performance Guide](https://developers.google.com/web/updates/2019/02/hotpath-with-wasm)
+- [wasm-bindgen](https://github.com/wasm-bindgen/wasm-bindgen)
+- [WASM Performance Guide](https://developer.chrome.com/blog/hotpath-with-wasm)
 
 ### State Compression
-- [Solana Compression Docs](https://docs.solana.com/developing/guides/compressed-nfts)
 - [Metaplex Bubblegum](https://github.com/metaplex-foundation/mpl-bubblegum)
-- [Account Compression Program](https://github.com/solana-labs/solana-program-library/tree/master/account-compression)
+- [Account Compression Program (archived SPL repository)](https://github.com/solana-labs/solana-program-library/tree/master/account-compression)
 
 ### Cross-Chain
-- [Wormhole Documentation](https://docs.wormhole.com/)
+- [Wormhole Documentation](https://wormhole.com/docs/)
 - [LayerZero](https://layerzero.network/)
 - [Axelar Network](https://axelar.network/)
 
 ### Future Technologies
 - [Solana Mobile Stack](https://solanamobile.com/)
 - [Neon EVM](https://neon-labs.org/)
-- [Solana Pay](https://solanapay.com/)
+- [Solana Pay](https://solana.com/developers/docs/tools/solana-pay)
+
+### Emerging Solana Features
+- [Transaction v1](https://solana.com/upgrades/larger-transaction-sizes) - As of December 2026, transaction v1 is live on mainnet: 4096 bytes instead of 1232, no address lookup tables, and the compute limits and priority fee in the message
+- [200 ms slots](https://solana.com/upgrades/reduced-slot-times) - As of December 2026, slots are 200 ms (they were 400 ms), so an epoch is about 24 hours and a blockhash lives about 30 seconds
+- [Alpenglow](https://solana.com/upgrades/alpenglow) - As of December 2026, the Votor voting protocol has replaced Tower BFT, with a finality target of about 150 ms; read at finalized
+- [Account-scan RPC deprecation](https://www.anza.xyz/blog/solana-mainnet-activation-update-agave-v4-5) - As of December 2026, Agave 4.5 deprecates the validator's account-scan RPC methods (such as getProgramAccounts) and plans to remove them in Agave 5.0; plan to read this data from an indexer
+- [Anchor v2](https://v2.anchor-lang.com/docs/v2/) - As of December 2026, a release candidate (2.0.0-rc.4) with a TypeScript client built on Solana Kit; not audited, and this course uses Anchor 1.2.x
+- [Post-quantum roadmap](https://solana.com/news/solana-is-going-post-quantum) - As of December 2026, no post-quantum signature scheme is live in Solana's protocol; on December 3, 2026 the Solana Foundation announced targets of March 31, 2027 for asset security through pre-registered recovery keys and the end of 2027 for consensus, and developers should plan to support backup-key registration
 
 ## Common Issues and Solutions
 

@@ -11,6 +11,7 @@
 
 - Advanced validation patterns (KYC, compliance, limits)
 - Compute unit optimization for hooks
+- Limits that bound a hook (as of December 2026): a hook runs inside Token-2022's transfer CPI, so the CPI depth limit of 4 (raising it to 8 is pending on mainnet) and the transaction's size and account limits bound what a hook can do; legacy and v0 transactions hold 1232 bytes, while transaction v1 holds 4096 bytes and up to 64 inline addresses, with no address lookup tables
 - Transfer hook program upgrade patterns
 - Integration with external programs via CPI
 - Order tracking and analytics implementations

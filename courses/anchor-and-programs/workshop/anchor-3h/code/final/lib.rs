@@ -52,8 +52,8 @@ pub mod counter {
         // Get mutable reference to the counter account
         let counter = &mut ctx.accounts.counter;
         
-        // Increment with overflow protection - panics if overflow occurs
-        // In production, consider using `checked_add` with proper error handling
+        // Increment with overflow protection: checked_add returns None on overflow
+        // and unwrap() then panics. In production, map None to a custom error instead.
         counter.count = counter.count.checked_add(1).unwrap();
         
         Ok(())

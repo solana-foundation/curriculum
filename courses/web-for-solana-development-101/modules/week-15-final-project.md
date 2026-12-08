@@ -10,7 +10,7 @@ This final week is dedicated to completing, polishing, and presenting a full-fea
 
 1. **Authentication & User Management**
 
-   - Wallet-based authentication using kit signer plugins
+   - Wallet-based authentication using the kit wallet plugin (walletSigner)
    - User profile creation and management
    - Session persistence
    - Multi-wallet support via Wallet Standard
@@ -134,7 +134,7 @@ solana-notes-app/
 - [ ] Lighthouse score > 90
 - [ ] Bundle size < 250KB initial
 - [ ] LCP < 2.5s
-- [ ] FID < 100ms
+- [ ] INP < 200ms
 - [ ] CLS < 0.1
 - [ ] Efficient RPC usage
 - [ ] Proper caching implemented
@@ -183,9 +183,9 @@ A full-featured note-taking application built on Solana using @solana/kit and ki
 
 ## Tech Stack
 
-- **Frontend**: Next.js 14, TypeScript, Tailwind CSS
+- **Frontend**: Next.js (App Router), TypeScript, Tailwind CSS
 - **Blockchain**: Solana, Anchor Framework
-- **Libraries**: @solana/kit, @solana/kit-plugin-rpc, @solana/kit-plugin-signer, @anchor-lang/core
+- **Libraries**: @solana/kit, @solana/kit-plugin-rpc, @solana/kit-plugin-signer, @solana/kit-plugin-wallet, @solana/react, @anchor-lang/core
 - **State**: Zustand, React Query
 - **Deployment**: Vercel
 
@@ -193,7 +193,7 @@ A full-featured note-taking application built on Solana using @solana/kit and ki
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.18+
 - pnpm
 - Solana CLI
 - Anchor CLI
@@ -258,7 +258,7 @@ The Solana Notes dApp is built with a modern architecture focusing on performanc
 
 ### Frontend Architecture
 
-- **Framework**: Next.js 14 with App Router
+- **Framework**: Next.js with App Router
 - **State Management**: Zustand for global state, React Query for server state
 - **Styling**: Tailwind CSS with custom design system
 - **Type Safety**: TypeScript with strict mode
@@ -267,7 +267,7 @@ The Solana Notes dApp is built with a modern architecture focusing on performanc
 
 - **Program**: Anchor framework for Solana programs
 - **Client**: @solana/kit + @solana/kit-plugin-rpc for RPC interactions
-- **Wallet**: kit signer plugins with Wallet Standard
+- **Wallet**: kit wallet plugin (@solana/kit-plugin-wallet) with Wallet Standard
 
 ### Data Flow
 

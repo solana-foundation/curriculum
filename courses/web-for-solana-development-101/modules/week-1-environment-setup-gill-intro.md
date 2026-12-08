@@ -20,7 +20,7 @@ Learning outcomes for this week include:
 
 **Topics Covered:**
 
-- Installing Node.js (v18+), pnpm, and Git
+- Installing Node.js (v20.18 or newer; 22 LTS recommended), pnpm, and Git
 - Setting up Solana CLI and creating a file system wallet
 - Installing `@solana/kit` and kit plugins (`@solana/kit-plugin-rpc`, `@solana/kit-plugin-signer`)
 - Understanding modern Solana project structure
@@ -36,14 +36,14 @@ Learning outcomes for this week include:
 - Solana CLI tools and their purpose
 - File system wallets vs hardware wallets
 - Plugin composition for Solana projects
-- Development cluster selection (localhost, devnet, testnet, mainnet)
+- Development cluster selection (localhost, devnet, testnet, mainnet; a local validator must accept v1 transactions: `solana-test-validator` from Solana CLI 4.2 or newer, or Surfpool 1.5+)
 
 ### Lesson 2: Introduction to @solana/kit and Plugin Clients
 
 **Topics Covered:**
 
 - Why `@solana/kit`? Wallet Standard-first design and modern patterns
-- Plugin clients vs legacy Web3.js comparison
+- Plugin clients vs Web3.js comparison (`@solana/web3.js` 3.x has been the npm `latest` since October 2026: a class-based API rebuilt on Kit and the migration target for old code; tutorials written for 1.x need `@solana/web3.js@1`; this course uses `@solana/kit`)
 - Core concepts: `createClient().use(...)`, `@solana/kit-plugin-rpc`, `@solana/kit-plugin-signer`, functional composition
 - TypeScript benefits for blockchain development
 - Understanding Kit's transaction message APIs
@@ -51,7 +51,7 @@ Learning outcomes for this week include:
 **Lab Exercise:**
 Create a basic plugin client program that:
 
-- Initializes a Solana client for devnet using `createClient().use(solanaDevnetRpc())`
+- Initializes a read-only Solana client for devnet using `createClient().use(rpc('https://api.devnet.solana.com'))` from `@solana/kit-plugin-rpc` (a client that sends transactions installs a signer first and then `solanaDevnetRpc({ transactionConfig: { version: 1 } })`)
 - Fetches blockchain data using RPC plugin methods
 - Displays cluster information
 - Explores the functional composition pattern
@@ -72,6 +72,7 @@ Create a basic plugin client program that:
 - Program Derived Addresses (PDAs) introduction
 - Transaction lifecycle and confirmation strategies
 - Compute units and priority fees
+- Network and transaction basics as of December 2026: slots are 200 ms, finality targets about 150 ms since Alpenglow (October 2026), and transactions come in three formats (legacy and v0 up to 1232 bytes, v1 up to 4096 bytes; Week 5 covers them)
 
 **Lab Exercise:**
 
@@ -95,7 +96,7 @@ Explore Solana fundamentals using kit plugins:
 
 Create a simple web application that:
 
-1. Connects to Solana devnet using `createClient().use(solanaDevnetRpc())` from `@solana/kit` and `@solana/kit-plugin-rpc`
+1. Connects to Solana devnet using `createClient().use(rpc('https://api.devnet.solana.com'))` from `@solana/kit` and `@solana/kit-plugin-rpc`
 2. Accepts any Solana address as input
 3. Displays account information including:
    - Balance in SOL
@@ -123,15 +124,15 @@ Create a simple web application that:
 ### Required Reading
 
 - [Solana Dev Skill — solana-foundation/solana-dev-skill](https://github.com/solana-foundation/solana-dev-skill/tree/main/skills/solana-dev)
-- [@solana/kit Documentation](https://solana.com/docs/clients/official/javascript)
-- [Solana Account Model](https://docs.solana.com/developing/programming-model/accounts)
-- [Understanding Transactions](https://docs.solana.com/developing/programming-model/transactions)
+- [@solana/kit Documentation](https://solana.com/developers/docs/clients/official/javascript)
+- [Solana Account Model](https://solana.com/developers/docs/core/accounts)
+- [Understanding Transactions](https://solana.com/developers/docs/core/transactions)
 
 ### Supplementary Materials
 
-- [Solana Cookbook - Getting Started](https://solanacookbook.com/getting-started/installation.html)
+- [Solana Docs - Local Installation](https://solana.com/developers/docs/intro/installation/dependencies)
 
-- **[TypeScript for Solana Development](https://solana.com/docs/clients/official/javascript)**  
+- **[TypeScript for Solana Development](https://solana.com/developers/docs/clients/official/javascript)**  
   The official TypeScript/JavaScript SDK documentation for Solana, covering @solana/kit, wallet integration, and full-stack client usage.
 
 ### Practice Exercises

@@ -57,6 +57,7 @@ The course focuses on practical application, guiding students through the nuance
 - **Metadata:** Utilizing `MetadataPointer` and on-chain metadata with `TokenMetadata` interface.
 - **Confidential Transfers (Overview):** Understanding the principles of private transactions with ZK proofs.
 - **Permanent Delegate:** Granting enduring permissions for specific actions.
+- **Permissioned Burn:** Requiring an authority's approval to burn tokens (added to Token-2022 in program v11.0.0, 2026); see the [Token-2022 extension guide](https://www.solana-program.com/docs/token-2022/extensions).
 - Other extensions as relevant (e.g., Default Account State, CPI Guard).
 
 ### 4. Interacting with Token-2022 via CPIs
@@ -102,10 +103,10 @@ This course is ideal for individuals with some experience in Rust and a basic gr
 
 ### Recommended Readings
 
-- [SPL Token-2022 Documentation](https://spl.solana.com/token-2022)
-- [Token Extensions Guide](https://solana.com/developers/guides/token-extensions/getting-started)
-- [Solana Cookbook - Token Section](https://solanacookbook.com/references/token.html)
-- [Metaplex Token Metadata Standard](https://docs.metaplex.com/)
+- [SPL Token-2022 Documentation](https://www.solana-program.com/docs/token-2022)
+- [Token Extensions Guide](https://solana.com/developers/docs/tokens/extensions)
+- [Solana Docs - Tokens](https://solana.com/developers/docs/tokens)
+- [Metaplex Token Metadata Standard](https://www.metaplex.com/docs/smart-contracts/token-metadata) (a legacy program as of December 2026; Metaplex recommends Metaplex Core for new projects)
 
 ### Additional Resources
 

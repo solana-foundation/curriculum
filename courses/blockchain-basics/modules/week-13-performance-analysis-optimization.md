@@ -36,17 +36,18 @@
 
 - Profile blockchain transactions
 - Compare speeds and costs
-- Build a performance dashboard access
-  - Network I/O
+- Build a performance dashboard
 
-2. **Compression**:
+## Optimization Techniques
+
+1. **Compression**:
 
    - Transaction compression
    - State compression
    - Block compression
    - Network protocols
 
-3. **Caching**:
+2. **Caching**:
    - State caching
    - Signature cache
    - Transaction cache
@@ -57,9 +58,10 @@
 - **Ethereum Gas Limits**: Economic throttling
 - **Bitcoin's Conservative Approach**: 1MB blocks
 - **BSC's Centralization Trade-off**: 21 validators
+- **Solana's Compute Budgets**: 1.4M compute units per transaction, 50M per 200 ms block and 20M per writable account per block (as of December 2026)
 
 ## Additional Resources
 
-- [Performance Benchmarking Tools](https://github.com/hyperledger/caliper)
+- [Performance Benchmarking Tools](https://github.com/hyperledger-caliper/caliper)
 - [Network Simulation Frameworks](https://github.com/ethereum/hive)
 - [Hardware Acceleration Research](https://github.com/stanford-ppl/spatial)

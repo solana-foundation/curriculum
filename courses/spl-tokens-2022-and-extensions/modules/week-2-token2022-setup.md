@@ -10,7 +10,7 @@
 ## Topics Covered
 
 - Token-2022 Program ID: `TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`
-- Setting up @solana-program/token-2022 (v0.18+) with @solana/kit and kit plugins
+- Setting up @solana-program/token-2022 (v0.20+) with @solana/kit and kit plugins
 - Differences in account sizes with extensions
 - Basic mint creation with Token-2022
 - Using the correct program ID in all operations
@@ -24,8 +24,8 @@
 
 ## Reading Assignment
 
-- [Getting Started with Token Extensions](https://solana.com/developers/guides/token-extensions/getting-started)
-- [SPL Token CLI Reference](https://spl.solana.com/token#reference-guide)
+- [Getting Started with Token Extensions](https://solana.com/developers/docs/tokens/extensions)
+- [SPL Token CLI Reference](https://solana.com/developers/docs/references/spl-token-cli)
 - @solana-program/token-2022 documentation for Token-2022
 
 ## Homework

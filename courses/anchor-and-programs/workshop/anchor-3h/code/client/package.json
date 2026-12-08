@@ -7,8 +7,8 @@
     "start": "ts-node callProgram.ts"
   },
   "dependencies": {
-    "@coral-xyz/anchor": "^0.30.1",
-    "@solana/web3.js": "^1.87.6"
+    "@anchor-lang/core": "^1.2.2",
+    "@solana/web3.js": "^1.98.0"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",

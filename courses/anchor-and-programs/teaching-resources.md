@@ -6,23 +6,27 @@
 
 The authoritative source for Anchor framework documentation. Essential for understanding current syntax, features, and best practices. Updated regularly with new releases.
 
+### [**Anchor v2 Documentation (release candidate)**](https://v2.anchor-lang.com/docs/v2/)
+
+Documentation for Anchor v2, a release candidate (2.0.0-rc.4 as of December 2026) that is not audited; this course targets Anchor 1.2.x. Includes the [migration guide from v1](https://v2.anchor-lang.com/docs/v2/get-started/migrating-from-v1/).
+
 ### [**Anchor Book (Comprehensive Guide)**](https://github.com/coral-xyz/anchor-book)
 
-In-depth explanations of Anchor concepts with progressive examples. Excellent for structured learning paths and understanding the "why" behind framework design decisions.
+In-depth explanations of Anchor concepts with progressive examples. Excellent for structured learning paths and understanding the "why" behind framework design decisions. The repository was last updated in December 2024, so its code predates Anchor 1.0.
 
-### [**Solana Playground (Browser IDE)**](https://beta.solpg.io/)
+### [**Solana Playground (Browser IDE)**](https://playground.solana.com/)
 
-No-installation development environment perfect for quick demonstrations and student exercises. Includes pre-built examples and supports full Anchor development workflow.
+No-installation development environment perfect for quick demonstrations and student exercises. Includes pre-built examples. As of November 2026 it builds programs with Anchor 1.1.2 (this course uses 1.2.2) and does not return an IDL after a build.
 
-### [**Solana Developer Documentation**](https://solana.com/docs)
+### [**Solana Developer Documentation**](https://solana.com/developers/docs)
 
 Foundation knowledge for understanding Solana's architecture. Critical for explaining how Anchor abstracts underlying Solana concepts.
 
 ## Video Tutorials and Courses
 
-### [**Solana Foundation Official Course - Intro to Anchor**](https://solana.com/developers/courses/onchain-development/intro-to-anchor)
+### [**Solana Foundation Official Course - Intro to Anchor (archived)**](https://github.com/solana-foundation/developer-content/blob/main/content/courses/onchain-development/intro-to-anchor.md)
 
-Structured curriculum with hands-on exercises. Includes starter code and progressive difficulty. Excellent for self-paced learning.
+Structured curriculum with hands-on exercises. Includes starter code and progressive difficulty. The course files are kept in a GitHub repository that is archived (last updated January 2025), so its code predates Anchor 1.0.
 
 ### [**Helius Beginner's Guide to Anchor**](https://www.helius.dev/blog/an-introduction-to-anchor-a-beginners-guide-to-building-solana-programs)
 
@@ -34,13 +38,9 @@ Multi-part series covering basic to advanced topics. Includes practical examples
 
 ## Example Projects and Code Repositories
 
-### [**Solana Program Examples (Official)**](https://github.com/solana-developers/program-examples)
+### [**Solana Program Examples (Official)**](https://github.com/solana-foundation/program-examples)
 
 Comprehensive collection of example programs organized by topic. Each example includes tests and documentation. Perfect for demonstrating specific concepts.
-
-### [**WrRaThY Anchor Examples**](https://github.com/WrRaThY/anchor-example)
-
-Well-commented example projects showing best practices. Includes modular structure examples and testing patterns.
 
 ### [**NFT Implementation Examples**](https://github.com/687c/solana-nft-anchor)
 
@@ -52,7 +52,7 @@ Performance optimization patterns for large data structures. Essential for teach
 
 ## Security and Best Practices
 
-### [**Sealevel Attacks Repository**](https://github.com/sannykim/solsec)
+### [**Sealevel Attacks Repository**](https://github.com/coral-xyz/sealevel-attacks)
 
 Collection of common vulnerabilities and their fixes. Each attack includes explanation, vulnerable code, and secure implementation.
 
@@ -70,9 +70,9 @@ Professional audit methodology adapted for educational use. Teaches systematic a
 
 ## Testing Frameworks and Tools
 
-### [**LiteSVM**](https://solana.com/developers/guides/advanced/testing-with-jest-and-bankrun)
+### [**LiteSVM**](https://www.anchor-lang.com/docs/testing/litesvm)
 
-litesvm is a fast and lightweight library for testing Solana programs. It works by creating an in-process Solana VM optimized for program developers. This makes it much faster to run and compile than alternatives like solana-program-test and solana-test-validator. litesvm is available in Rust, TS/JS and Python (as part of the solders library).
+litesvm is a fast and lightweight library for testing Solana programs. It works by creating an in-process Solana VM optimized for program developers. This makes it much faster to run and compile than alternatives like solana-program-test and solana-test-validator. litesvm is available in Rust, TS/JS and Python (as part of the solders library). The current Anchor stack uses LiteSVM or Mollusk for unit tests and Surfpool, the local network that `anchor test` starts by default in Anchor 1.x, for integration tests.
 
 ## Development Environment Setup
 
@@ -80,7 +80,7 @@ litesvm is a fast and lightweight library for testing Solana programs. It works 
 
 Comprehensive setup instructions for all platforms. Includes troubleshooting section for common issues.
 
-### [**Solana CLI Installation**](https://solana.com/docs/intro/installation)
+### [**Solana CLI Installation**](https://solana.com/developers/docs/intro/installation/dependencies)
 
 Prerequisite tooling setup. Covers Windows (WSL), macOS, and Linux with platform-specific considerations.
 
@@ -98,7 +98,7 @@ Detailed explanation of `#[derive(Accounts)]` patterns. Clarifies when to use di
 
 Complete reference for Anchor constraints. Each constraint explained with use cases and security implications.
 
-### [**Cross-Program Invocation Patterns**](https://solana.com/docs/core/cpi)
+### [**Cross-Program Invocation Patterns**](https://solana.com/developers/docs/core/cpi)
 
 A Cross Program Invocation (CPI) refers to when one program invokes the instructions of another program. This allows for the composability of Solana programs.
 
@@ -106,9 +106,9 @@ A Cross Program Invocation (CPI) refers to when one program invokes the instruct
 
 ### [**Anchor Discord Server**](https://discord.com/invite/NHHGSXAnXk)
 
-Official community with 15,000+ developers. Active help channels and direct access to framework maintainers.
+Official community server. Active help channels and direct access to framework maintainers.
 
-### [**Solana Tech Discord**](https://discord.gg/solana)
+### [**Solana Tech Discord**](https://discord.com/invite/solana)
 
 145,000+ member community. Dedicated Anchor channels with quick response times for student questions.
 
@@ -162,7 +162,7 @@ Current job listings requiring Anchor skills. Useful for showing career relevanc
 
 Industry statistics showing Solana growth. Helps motivate students with market opportunity data.
 
-### [**Solana Hackathon Platform (Colosseum)**](https://www.colosseum.org/)
+### [**Solana Hackathon Platform (Colosseum)**](https://colosseum.com/)
 
 Regular hackathons with significant prizes. Great for student project competitions and real-world experience.
 
@@ -176,7 +176,7 @@ Rust API reference. Essential for understanding framework internals and advanced
 
 JavaScript/TypeScript library reference. Critical for frontend integration lessons.
 
-### [**Solana Cookbook**](https://solanacookbook.com/)
+### [**Solana Cookbook**](https://solana.com/developers/cookbook)
 
 Quick reference for common patterns. Excellent cheat sheet for students during projects.
 
@@ -186,19 +186,19 @@ Quick reference for common patterns. Excellent cheat sheet for students during p
 
 Complete command reference with examples. Covers deployment, testing, and program management.
 
-### [**Mainnet Deployment Guide**](https://solana.com/docs/intro/quick-start/deploying-programs)
+### [**Mainnet Deployment Guide**](https://solana.com/developers/docs/programs/deploying)
 
 Production deployment best practices. Includes cost considerations and upgrade patterns.
 
 ## Performance and Optimization
 
-### [**Compute Optimization Guide**](https://solana.com/developers/guides/advanced/how-to-optimize-compute)
+### [**Compute Optimization Guide**](https://github.com/solana-developers/cu_optimizations)
 
-Techniques for efficient programs. Includes profiling tools and common optimizations.
+Techniques for efficient programs. Includes profiling tools and common optimizations. The examples use Anchor 0.30.1.
 
 ### [**Transaction Size Limits**](https://www.rareskills.io/post/solana-multiple-transactions)
 
-Understanding and working with Solana's constraints. Essential for complex program design.
+Understanding and working with Solana's constraints. Essential for complex program design. The article describes the 1232-byte limit of legacy and v0 transactions; transaction v1, live on mainnet since September 15, 2026, raises it to 4096 bytes.
 
 ## Supplementary Learning Platforms
 
@@ -231,5 +231,5 @@ Visual IDL explorer for any Anchor program. Helps students understand program in
 
 ---
 
-_Last updated: June 2025_
+_Last updated: December 2026_
 _Compiled for university-level Anchor and Solana Programs_

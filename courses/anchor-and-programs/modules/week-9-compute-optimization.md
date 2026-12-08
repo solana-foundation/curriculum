@@ -29,7 +29,7 @@
 
 ## Reading Assignment
 
-- [Solana Compute Optimization Guide](https://solana.com/developers/guides/advanced/how-to-optimize-compute)
+- [Solana Compute Optimization Guide](https://github.com/solana-developers/cu_optimizations)
 - [Transaction Size Limits](https://www.rareskills.io/post/solana-multiple-transactions)
 
 ## Homework
@@ -42,7 +42,7 @@
 ### Understanding Compute Limits
 
 ```rust
-// Default compute unit limit: 200,000 units per transaction
+// Default compute unit limit: 200,000 units per instruction (legacy and v0 transactions)
 // Maximum with compute budget: 1,400,000 units
 
 // Monitor compute usage in tests
@@ -61,7 +61,18 @@ pub fn expensive_operation(ctx: Context<ExpensiveOp>) -> Result<()> {
 }
 ```
 
+Limits as of December 2026:
+
+- Compute units: 1,400,000 CU is the most one transaction can use. On legacy and v0 transactions the default is 200,000 CU per instruction, capped at 1,400,000.
+- Blocks: 50M CU per 200 ms block, and 20M CU for any one writable account per block (SIMD-0286 sets the block limit at 100M CU for a 400 ms slot and SIMD-0525 scales it with slot time; SIMD-0306 sets the account limit at 40% of the block limit). A single hot account is a throughput ceiling.
+- Transaction size: 1232 bytes for legacy and v0 transactions, 4096 bytes for v1 (SIMD-0385, SIMD-0296; v1 has been live on mainnet since September 2026). v1 has no address lookup tables and carries up to 64 addresses inline.
+- On v1, the compute unit limit, the loaded-accounts-data-size limit, the heap size and the priority fee (a total in lamports) are fields of the message. Both limits default to zero, so a v1 transaction must set them, and ComputeBudget instructions are ignored.
+- Memory: a stack frame is 4 KB and the default heap is 32 KB.
+- Cross-program invocation depth: 4 (8 is pending on mainnet, SIMD-0268).
+
 ### Compute Budget Instructions
+
+This is how legacy and v0 transactions request a limit. On a v1 transaction the limit is a field of the message and ComputeBudget instructions are ignored.
 
 ```javascript
 // Set custom compute budget
@@ -200,8 +211,6 @@ pub struct BatchProcess<'info> {
     #[account(mut)]
     pub processor: Account<'info, BatchProcessor>,
     pub authority: Signer<'info>,
-    /// CHECK: Validated in instruction logic
-    pub remaining_accounts: Vec<AccountInfo<'info>>,
 }
 
 pub fn batch_process(
@@ -309,7 +318,7 @@ pub fn monitored_function(ctx: Context<MonitoredOp>) -> Result<()> {
 // Large instruction data - avoid
 #[derive(AnchorSerialize, AnchorDeserialize)]
 pub struct LargeInstruction {
-    pub data: [u8; 1024], // Too large for single transaction
+    pub data: [u8; 1024], // Nearly fills a legacy/v0 transaction (1232-byte limit); fits in a v1 transaction (4096 bytes)
 }
 
 // Optimized: Use multiple smaller instructions
@@ -328,14 +337,15 @@ pub struct OptimizedInstruction {
 #[derive(Accounts)]
 pub struct OptimizedMultiAccount<'info> {
     pub authority: Signer<'info>,
-    /// CHECK: Validated in instruction logic
-    pub remaining_accounts: Vec<AccountInfo<'info>>,
+    // Extra accounts arrive in ctx.remaining_accounts in the handler; they are not declared here
 }
 ```
 
 ## Advanced Optimization Techniques
 
 ### Lookup Tables
+
+Address lookup tables work with v0 transactions only. A v1 transaction cannot use them: it carries up to 64 addresses inline within its 4096-byte limit.
 
 ```javascript
 // Address lookup tables for account compression
@@ -368,7 +378,22 @@ pub fn parallel_friendly_operation(
 }
 ```
 
+## Anchor v2 Preview: Compute Units
+
+Anchor v2 is a release candidate (2.0.0-rc.4 as of December 2026) and is not audited; this course targets Anchor 1.2.x.
+
+- Zero-copy is the default account model in v2: `Account<T>` casts the account bytes directly into a fixed-size `Pod` type, which replaces v1's `AccountLoader<'info, T>`. Variable-length state (`String`, `Vec`) uses `#[account(borsh)]` with `BorshAccount<T>`.
+- Published benchmarks from the Anchor team, which its docs call directional and which were not measured for this course: a single-instruction counter (`helloworld`) at 10.5 KB and 1,436 CU (11.9x smaller, 4.1x fewer CU than the older Anchor implementation of the same program) and a four-instruction SOL multisig at 37.4 KB (4.5x smaller, 3.0-6.5x fewer CU).
+- Measured for this course in LiteSVM: the workshop counter's `increment` uses 1,337 CU built with Anchor 1.2.2 and 231 CU after a port to 2.0.0-rc.4.
+
+See the [Anchor v2 docs](https://v2.anchor-lang.com/docs/v2/).
+
 ## Resources
 
-- [Compute Budget Documentation](https://docs.solana.com/developing/programming-model/runtime#compute-budget)
-- [Transaction Optimization Guide](https://solana.com/developers/guides/advanced/how-to-optimize-compute)
+- [Compute Budget Documentation](https://solana.com/developers/docs/core/fees/compute-budget)
+- [Transaction Optimization Guide](https://solana.com/developers/cookbook/transactions/optimize-compute)
+- [SIMD-0385: Transaction V1 Format](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0385-transaction-v1.md)
+- [SIMD-0296: Larger Transaction Size](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0296-larger-transactions.md)
+- [SIMD-0286: Increase Block Limits to 100M CUs](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0286-raise-block-limits-to-100M.md)
+- [SIMD-0306: Increase writeable account limit to 20M CUs](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0306-raise-account-cu-limits.md)
+- [SIMD-0525: Reduce Slot Times](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0525-reduce-slot-times.md)

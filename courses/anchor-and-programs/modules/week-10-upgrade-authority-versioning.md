@@ -36,6 +36,15 @@
 
 ### Upgrade Authority Management
 
+Programs are upgraded through the upgradeable loader: whoever holds the upgrade authority can replace the program's code. The `UpgradeConfig` below is application-level policy around that authority, not a replacement for it.
+
+As of December 2026:
+
+- Devnet and testnet accept only sBPFv3 for new deployments and upgrades. Mainnet is pending (SIMD-0500), and programs already deployed keep running. Anchor 1.2.x builds sBPFv3 with a current `cargo-build-sbf`.
+- `cargo-build-sbf` has been installed separately since Agave 4.5: `cargo install cargo-build-sbf --force --locked`.
+- Since Agave 4.5, `solana program deploy` no longer falls back to an ephemeral program keypair; pass `--generate-ephemeral-program-id` to get one.
+- For a verified build, set `[workspace.metadata.cli] solana = "4.3.0"` and run `solana-verify build --cargo-build-sbf-args="--arch v3"`.
+
 ```rust
 use anchor_lang::prelude::*;
 
@@ -192,6 +201,8 @@ pub enum Feature {
 
 ### Account Migration Framework
 
+Anchor 1.x also provides a `Migration<'info, From, To>` account type for this job: the account must deserialize as `From` on entry, `migrate()` writes the `To` value, and the `realloc` constraint resizes the account when the new schema is larger (the size includes the 8-byte discriminator, `8 + To::INIT_SPACE`). See [Account Types](https://www.anchor-lang.com/docs/references/account-types).
+
 ```rust
 #[account]
 pub struct MigrationTracker {
@@ -214,7 +225,7 @@ pub enum MigrationStatus {
 pub struct MigrateAccount<'info> {
     #[account(
         mut,
-        realloc = NewAccount::INIT_SPACE,
+        realloc = 8 + NewAccount::INIT_SPACE,
         realloc::payer = payer,
         realloc::zero = false,
     )]
@@ -453,6 +464,45 @@ class UpgradeMonitor {
 - Implement migration rollback mechanisms
 - Validate data integrity after migration
 - Monitor for migration failures
+
+## Anchor v2 Preview: Migrating a Program from 1.x
+
+Anchor v2 is a release candidate (2.0.0-rc.4 as of December 2026) and is not audited; this course targets Anchor 1.2.x. Do not move a production program to it, and test any migration on a local network before deploying anywhere.
+
+The workshop counter program was ported from Anchor 1.2.2 to 2.0.0-rc.4. It built with anchor-cli 2.0.0-rc.4 and passed its five LiteSVM tests. What changed in the program source:
+
+- Handlers take `&mut Context<T>` instead of `Context<T>`.
+- The `<'info>` lifetime is gone, so the types become `Account<Counter>`, `Signer` and `Program<System>`.
+- `space = 8 + 8` is removed from `init`: v2 derives the size from the account type.
+- `payer.key()` becomes `payer.address()`, and `Pubkey` becomes `Address`.
+
+```diff
+-    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
++    pub fn initialize(ctx: &mut Context<Initialize>) -> Result<()> {
+-pub struct Initialize<'info> {
++pub struct Initialize {
+-    #[account(init, payer = payer, space = 8 + 8)]
++    #[account(init, payer = payer)]
+-    pub counter: Account<'info, Counter>,
++    pub counter: Account<Counter>,
+-    pub payer: Signer<'info>,
++    pub payer: Signer,
+-    pub system_program: Program<'info, System>,
++    pub system_program: Program<System>,
+-        seeds = [b"state", payer.key().as_ref()],
++        seeds = [b"state", payer.address().as_ref()],
+```
+
+The dependencies that built were `anchor-lang = "=2.0.0-rc.4"` and `solana-program-log = { version = "1.2.0", features = ["macro"] }`, with `anchor-v2-testing` from the `v2.0.0-rc.4` tag of `https://github.com/otter-sec/anchor` as a dev-dependency.
+
+What did not change: the `#[account]` structs with fixed-size fields (`Counter` holds one `u64`) and the handler bodies. In v2 those structs are zero-copy `Pod` types, not Borsh.
+
+Two limits a team meets first:
+
+- Variable-length state needs `#[account(borsh)]` with `BorshAccount<T>`. The `UpgradeProposal` in this week holds a `String`, so it is such a case.
+- The TypeScript client, `@anchor-lang/core@2.0.0-rc.x`, is built on Solana Kit: use `Address` instead of `PublicKey` and `bigint` instead of `BN`.
+
+See [Migrating from v1](https://v2.anchor-lang.com/docs/v2/get-started/migrating-from-v1/).
 
 ## Resources
 

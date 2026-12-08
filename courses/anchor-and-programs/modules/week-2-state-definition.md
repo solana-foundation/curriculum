@@ -25,7 +25,7 @@
 
 ## Reading Assignment
 
-- [Solana Account Model](https://solana.com/docs/core/accounts)
+- [Solana Account Model](https://solana.com/developers/docs/core/accounts)
 - [RareSkills - Anchor Account Types](https://www.rareskills.io/post/anchor-account-types)
 
 ## Homework
@@ -40,7 +40,25 @@
 - Account ownership and program authority
 - Discriminator collision prevention
 
+## Anchor v2 Preview: Accounts Are Zero-Copy by Default
+
+Anchor v2 is a release candidate (2.0.0-rc.4 as of December 2026) and is not audited; this course targets Anchor 1.2.x.
+
+- In v2, `Account<T>` is zero-copy: the account bytes are cast directly into `T`, so `T` must be a fixed-size `Pod` type.
+- A fixed-size `#[account]` struct must have no padding holes. A one-field `u64` struct such as the workshop counter keeps its definition; the v2 docs' multi-field example uses `Address` with the alignment-1 wrappers `PodU64` and `PodBool`.
+- Variable-length data such as `String` and `Vec` uses `#[account(borsh)]` with `BorshAccount<T>`:
+
+```rust
+#[account(borsh)]
+pub struct Profile {
+    pub owner: Address,
+    pub name: String,
+    pub friends: Vec<Address>,
+}
+```
+
+See [Account data model](https://v2.anchor-lang.com/docs/v2/programs/account-data-model/) in the v2 docs.
+
 ## Resources
 
-- [Solana Cookbook - Account Model](https://solanacookbook.com/core-concepts/accounts.html)
 - [Space Calculation Tools](https://github.com/GitBolt/anchor-space-calculator)

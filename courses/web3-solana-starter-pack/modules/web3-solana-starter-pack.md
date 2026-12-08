@@ -20,7 +20,7 @@ You can also share this starter pack with friends who are starting their own jou
 
 ## How to Use This Solana Starter Pack
 
-This pack is broken into 8 short sections. You can jump around, but most people find it easiest to go in order.
+This pack is broken into 9 short sections plus an optional deep dive. You can jump around, but most people find it easiest to go in order.
 
 Here’s how it works:
 
@@ -36,7 +36,7 @@ Here’s how it works:
 
 - 🚀 [Why Blockchain Matters: The Web3 Movement](./why-blockchain-matters.md)
 - ⏱ [How a Blockchain Works (Solana Edition)](./how-a-blockchain-works.md)
-- 🧩 [Blockchain Platforms (and why Solana feels like home)](./blockchain-platforms.md)
+- 🧩 [Blockchain Platforms (and why Solana feels like home)](./blockchain-platforms-and-how-solana-stands-out.md)
 
 ### 2) First Steps (Getting Your Hands Dirty)
 
@@ -52,7 +52,7 @@ Here’s how it works:
 
 ### 📚 Optional Deep Dive
 
-- 🧠 [Why Blockchains Exist: The Problems They Solve](./why-blockchains-exist.md)
+- 🧠 [Why Blockchains Exist: The Problems They Solve](./why-blockchains-exist-what-problems-they-solve.md)
 
 ## What You’ll Get Out of This Pack
 

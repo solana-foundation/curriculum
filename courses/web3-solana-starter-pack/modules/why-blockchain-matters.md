@@ -32,7 +32,7 @@ At its core, a blockchain is just a ledger everyone can check and no one can sec
 - No one can quietly take away your ability to send value or publish.
 - Communities can build without a gatekeeper changing rules mid-game.
 
-👉 If you like the “why this matters” angle, [Chris Dixon’s 2024 *Read Write Own* excerpt](https://a16zcrypto.com/posts/article/read-write-own-intro/#:~:text=People%20can%20read%20and%20write%20on%20the%20internet%2C%20but%20they%20can%20also%20now%20own) connects the dots from Web2’s fragility to Web3’s promise. You should definitely take a look. It's a MUST read.
+👉 If you like the “why this matters” angle, [Chris Dixon’s 2024 *Read Write Own* excerpt](https://a16zfrontier.com/posts/article/read-write-own-intro/) connects the dots from Web2’s fragility to Web3’s promise. You should definitely take a look. It's a MUST read.
 
 ---
 
@@ -42,9 +42,9 @@ Let's face it, all of what I have mentioned so far is great, until fees or delay
 
 👉 A friendly starting point: [*What is Solana?* (solana.org)](https://solana.com/learn/what-is-solana)
 
-👉 For something more hands-on: [Solana Quickstart](https://solana.com/docs/intro/quick-start)
+👉 For something more hands-on: [Solana Quickstart](https://solana.com/developers/docs/quickstart)
 
-One concrete anchor: typical Solana fees are about **$0.00025** and transactions usually land in **~seconds,** fast enough that micro-actions like tips or ticketing finally make sense.
+One concrete anchor: a basic transaction fee on Solana is 0.000005 SOL, a tiny fraction of a cent, and transactions usually land in **~seconds,** fast enough that micro-actions like tips or ticketing finally make sense.
 
 🎥 Prefer to watch? Here’s an approachable animation: [How Solana Works – Whiteboard Crypto (YouTube)](https://www.youtube.com/watch?v=Hoq3s8KeUIE)
 

@@ -70,8 +70,7 @@ Say it out loud, write it in your notes, or teach it to a friend. If you can exp
 
 | Topic | Resource |
 |-------|----------|
-| Bigger picture of blockchain’s impact | [How Blockchain Could Transform Business (MIT Tech Review)](https://www.technologyreview.com/2024/06/18/real-value-of-blockchain) |
-| Blockchain’s future in society | [Why Blockchain Matters (World Economic Forum, 2025)](https://www.weforum.org/agenda/2025/01/why-blockchain-matters-in-2025) |
+| Bigger picture of blockchain’s impact | [Blockchain, Explained (MIT Sloan)](https://mitsloan.mit.edu/ideas-made-to-matter/blockchain-explained) |
 | Solana’s mission & infrastructure | [Solana: Web3 Infrastructure for Everyone (Official)](https://solana.com/) |
 | Deep dive into Solana's innovation | [Protocol Overview: Solana 2024 (Galaxy Research)](https://www.galaxy.com/insights/research/protocol-overview-solana-2024) |
 

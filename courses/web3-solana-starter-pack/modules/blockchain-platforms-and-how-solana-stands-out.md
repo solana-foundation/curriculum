@@ -55,8 +55,8 @@ If Ethereum is a bustling, over-congested city, Solana is the modern metro built
 
 ### Why Solana stands out
 
-- **Blazing fast throughput** (up to 65,000 TPS vs Ethereum’s ~17).  
-- **Proof of Stake + Proof of History** = unique combo that timestamps events, letting validators agree on order without wasting time.  
+- **Blazing fast throughput**: a new block about every 200 milliseconds and roughly 2,000 transactions per second in everyday use as of December 2026 (vs Ethereum’s ~17).  
+- **Proof of Stake + Alpenglow** = since October 2026, validators agree on blocks with a protocol that finalizes a transaction in a fraction of a second. (Before that, Solana used a built-in clock called Proof of History to line up events.)  
 - **Low fees** (fractions of a cent per transaction).  
 - **Growing ecosystem**: NFTs, DeFi, on-chain games, AI agents, and more.  
 
@@ -65,7 +65,7 @@ If Ethereum is a bustling, over-congested city, Solana is the modern metro built
 Imagine sending money in a crowded post office (Ethereum). You wait, pay extra fees, but it’s trusted.  
 Now compare it to scanning your payment at a modern self-checkout kiosk (Solana),  instant, smooth, and no clerk bottleneck.
 
-Fast, scalable, and cheap. Solana combines **Proof of Stake + Proof of History**, allowing up to 65,000 TPS (Ethereum ≈ 17 TPS).  
+Fast, scalable, and cheap. Solana combines **Proof of Stake** with a fast agreement protocol called Alpenglow, produces a new block about every 200 milliseconds, and handles roughly 2,000 transactions per second in everyday use as of December 2026 (Ethereum ≈ 17 TPS).  
 
 - Ideal for builders who need speed (DeFi, gaming, AI agents).  
 - Backed by a growing ecosystem and dev-friendly tools.  
@@ -73,7 +73,7 @@ Fast, scalable, and cheap. Solana combines **Proof of Stake + Proof of History**
 🔗 Explore more:  
 
 - [Solana Docs (Developer Portal)](https://solana.com/developers)  
-- [Neodyme: Solana Consensus Explainer](https://neodyme.io/en/blog/solana_consensus/)  
+- [Alpenglow: Solana’s consensus protocol (Solana Foundation)](https://solana.com/upgrades/alpenglow)  
 - [Learn About Solana](https://solana.com/learn)
 
 ---
@@ -83,7 +83,6 @@ Fast, scalable, and cheap. Solana combines **Proof of Stake + Proof of History**
 Think of Polygon as Ethereum’s **express lane**. It scales Ethereum with lower fees and faster transactions. Great for dApps that want Ethereum’s security but with smoother UX.  
 
 - 🔗 [What is Polygon? (Official Guide)](https://www.coinbase.com/learn/crypto-basics/what-is-polygon)
-- 🔗 [Polygon blockchain explained: A beginner’s guide to MATIC](https://cointelegraph.com/learn/articles/polygon-blockchain-explained-a-beginners-guide-to-matic)
 
 ---
 
@@ -110,7 +109,7 @@ Polkadot is the **connector** — instead of being one chain, it links many chai
 ## Recap  
 
 - Solana is the modern metro for blockchains, built for speed.
-- **Ethereum** showed blockchains could host apps, the Merge made it greener & more scalable.  
+- **Ethereum** showed blockchains could host apps, the Merge made it greener.  
 - **The Multi-chain world** is here: Solana (speed), Polygon (scaling Ethereum), Avalanche (custom subnets), Polkadot (interoperability).  
 
 ---
@@ -134,10 +133,10 @@ Say it aloud or jot it down. You’ll start to notice which platform’s story r
 - [Ethereum Whitepaper](https://ethereum.org/en/whitepaper)  
 - [Own the Internet — Packy McCormick](https://www.notboring.co/p/own-the-internet)  
 - [Solana Docs](https://solana.com/developers)  
-- [Neodyme: Solana Consensus Explained](https://neodyme.io/en/blog/solana_consensus/)  
+- [Neodyme: Solana Consensus Explained (the design before Alpenglow, 2024)](https://neodyme.io/en/blog/solana_consensus/)  
 - [Polygon (MATIC) Overview](https://polygon.technology/)  
-- [Avalanche Network](https://avax.network/)  
-- [Polkadot (DOT) Basics](https://polkadot.network/)
+- [Avalanche Network](https://www.avalanche.com/)  
+- [Polkadot (DOT) Basics](https://developers.polkadot.com/wiki/)
 
 ✨ Still here my friend? You’ve just compared the “cities of blockchain.” Next, we’ll grab your **passport**: setting up a wallet so you can actually travel through them.
 

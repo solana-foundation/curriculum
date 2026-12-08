@@ -40,7 +40,7 @@ Every token and NFT on Solana follows the **SPL Token Program**. Think of it as 
 
 In short: the SPL Token Program makes sure **every app speaks the same language.**  
 
-📖 Learn more: [Solana Docs – Token Program](https://solana.com/docs/core/tokens) ✅  
+📖 Learn more: [Solana Docs – Token Program](https://solana.com/developers/docs/tokens) ✅  
 
 ## 🛒 Marketplaces & Explorers explained  
 
@@ -64,7 +64,7 @@ Want to explore further? Paste your wallet address into Solscan:
 Curious to try making one yourself? On Solana’s devnet (a safe playground), you can mint a token for free.  
 
 Step-by-step tutorial here:  
-🛠 [Create an SPL Token (Solana Docs)](https://solana.com/docs/tokens/basics/create-mint) ✅  
+🛠 [Create an SPL Token (Solana Docs)](https://solana.com/developers/docs/tokens/basics/create-mint) ✅  
 
 ## 🚫 Common misconceptions  
 
@@ -104,8 +104,8 @@ If you can finish that sentence in your own words, you’ve really got it.
 ## 📚 Further Learning (2025, verified)  
 
 
-- [SPL Token Basics](https://solana.com/docs/tokens/basics)
-- [Solana Docs: Token Program](https://solana.com/docs/core/tokens)
+- [SPL Token Basics](https://solana.com/developers/docs/tokens/basics)
+- [Solana Docs: Token Program](https://solana.com/developers/docs/tokens)
 - [What is Solscan](https://tokentax.co/blog/what-is-solscan)
 - [Magic Eden (NFT Marketplace)](https://magiceden.io) 
 - [Tensor (NFT Marketplace, Solana-native)](https://www.tensor.trade) 

@@ -9,7 +9,7 @@
 
 ## Topics Covered
 
-- Default account state extension for pausable tokens
+- Pausable extension: a pause authority can pause and resume transfers, mints and burns for the whole mint (the Default Account State extension, which sets the initial state of new token accounts, for example frozen, is a different mechanism)
 - Permanent delegate extension configuration
 - Administrative operations (freeze, thaw, transfer, burn)
 - Multi-signature pause mechanisms

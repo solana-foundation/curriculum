@@ -45,7 +45,7 @@ Learning outcomes for this week include:
   - Set up PerformanceObserver for each vital
   - Track FCP (First Contentful Paint)
   - Track LCP (Largest Contentful Paint)
-  - Track FID (First Input Delay)
+  - Track INP (Interaction to Next Paint)
   - Track CLS (Cumulative Layout Shift)
 
 - **measureRPC**:
@@ -68,7 +68,7 @@ Learning outcomes for this week include:
 
 **3. Bundle Configuration:**
 - Enable bundle analyzer conditionally
-- Configure webpack optimization:
+- Configure webpack optimization (Turbopack has been the default Next.js bundler since version 16; run next build --webpack to use this webpack configuration):
   - Split chunks strategy
   - Vendor separation
   - Common chunk extraction
@@ -185,7 +185,7 @@ Learning outcomes for this week include:
 
 **Component Structure:**
 - Use react-window for virtualization
-- AutoSizer for responsive dimensions
+- Automatic sizing from the parent (react-window 2.x List no longer needs AutoSizer)
 - Memoized item renderer
 - Custom comparison function
 
@@ -200,8 +200,8 @@ Learning outcomes for this week include:
 **Virtual List Configuration:**
 - Fixed item size (120px)
 - Overscan count (5 items)
-- Pass notes as itemData
-- Use AutoSizer for dimensions
+- Pass notes as rowProps (itemData in react-window 1.x)
+- Let the list fill its parent (no AutoSizer in react-window 2.x)
 
 **2. Web Worker Search:**
 
@@ -301,7 +301,7 @@ Apply comprehensive performance optimizations:
 
 **Performance Targets:**
 - LCP < 2.5s
-- FID < 100ms
+- INP < 200ms
 - CLS < 0.1
 - Bundle size < 200KB (initial)
 - 60fps scrolling
@@ -315,20 +315,20 @@ Apply comprehensive performance optimizations:
 ## Additional Resources
 
 ### Performance Tools
-- [Lighthouse](https://developers.google.com/web/tools/lighthouse)
+- [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/)
 - [WebPageTest](https://www.webpagetest.org/)
 - [Chrome DevTools Performance](https://developer.chrome.com/docs/devtools/performance/)
-- [Bundle Analyzer](https://github.com/webpack-contrib/webpack-bundle-analyzer)
+- [Bundle Analyzer](https://github.com/webpack/webpack-bundle-analyzer)
 
 ### Optimization Libraries
 - [React Window](https://github.com/bvaughn/react-window)
 - [Comlink](https://github.com/GoogleChromeLabs/comlink) - Web Worker wrapper
-- [Workbox](https://developers.google.com/web/tools/workbox) - Service Worker
+- [Workbox](https://developer.chrome.com/docs/workbox/) - Service Worker
 
 ### Reading
 - [Web.dev Performance](https://web.dev/performance/)
 - [React Performance Optimization](https://react.dev/learn/render-and-commit)
-- [Next.js Performance](https://nextjs.org/docs/app/building-your-application/optimizing)
+- [Next.js Image Optimization](https://nextjs.org/docs/app/getting-started/images)
 
 ## Common Issues and Solutions
 

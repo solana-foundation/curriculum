@@ -15,27 +15,27 @@
 //! - Use counter.count++ as gateway to state management
 //!
 //! ## Links
-//! - [Anchor Book](https://www.anchor-lang.com/)
-//! - [Solana Cookbook](https://solanacookbook.com/)
+//! - [Anchor Documentation](https://www.anchor-lang.com/docs)
+//! - [Solana Cookbook](https://solana.com/developers/cookbook)
 
 use anchor_lang::prelude::*;
 
 // PROGRAM ID: The program's permanent address on Solana
 // This must match:
 // 1. Anchor.toml [programs.localnet] and [programs.devnet]
-// 2. programs/counter/keys/counter-keypair.json
+// 2. target/deploy/counter-keypair.json (the program keypair Anchor reads)
 // 3. The deployed program address
 //
 // Why? Solana uses this ID to route transactions to your program.
 // PDAs (covered in Week 4) derive from this ID.
-// 📖 https://solana.com/docs/core/programs#program-derived-addresses
+// 📖 https://solana.com/developers/docs/core/pda
 declare_id!("FoKCfkWjCJxuHLxHGkzdQ3VXrFgrnGdq4xNsZLnjJLbK");
 
 // PROGRAM MODULE: Anchor's interface builder
 // The #[program] macro generates:
 // 1. RPC endpoints for each pub fn
 // 2. IDL (Interface Definition Language) 
-// 3. TypeScript client bindings
+// 3. TypeScript types (built from the IDL by `anchor build`)
 //
 // Think of this as your program's "API surface" - what external
 // clients can call. Each pub fn becomes an instruction handler.
@@ -69,7 +69,7 @@ pub mod counter {
     //
     // Key concepts:
     // - checked_add(1): overflow protection (security critical!)
-    // - unwrap(): safe here because we're adding 1 to a u64
+    // - unwrap(): panics if the count is u64::MAX (acceptable in a demo)
     // - State persists: Solana stores account data on-chain
     //
     // Why checked_add? Prevents integer overflow attacks
@@ -86,7 +86,7 @@ pub mod counter {
 // The #[account] macro adds:
 // 1. BorshSerialize/BorshDeserialize (serialization)
 // 2. 8-byte discriminator (type safety)
-// 3. Clone, Debug, Default traits
+// 3. Clone, plus the Owner and Discriminator trait implementations
 //
 // Key concepts:
 // - u64: atomic operations, Rust primitive, 8 bytes
@@ -115,7 +115,7 @@ pub struct Counter {
 // space = 8 + 8: discriminator (8) + u64 (8) = 16 bytes
 // Signer: proves caller owns the private key
 // 📖 https://www.anchor-lang.com/docs
-// 📖 https://solana.com/docs/core/transactions#signatures
+// 📖 https://solana.com/developers/docs/core/transactions#signatures
 #[derive(Accounts)]
 pub struct Initialize<'info> {
     #[account(init, payer = payer, space = 8 + 8)]

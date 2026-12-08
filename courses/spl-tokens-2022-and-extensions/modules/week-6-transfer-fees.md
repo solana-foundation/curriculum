@@ -11,6 +11,7 @@
 
 - Transfer fee extension initialization
 - Fee configuration (basis points, maximum fees)
+- Fee changes are delayed: `SetTransferFee` sets the next fee configuration, which takes effect starting two epochs later (an epoch is 432,000 slots, about 24 hours at 200 ms slots as of December 2026, about 48 hours before)
 - Fee collection mechanisms and authorities
 - Withdrawal patterns for collected fees
 - Impact on DEX and DeFi integrations
@@ -24,7 +25,7 @@
 
 ## Reading Assignment
 
-- [Transfer Fees Documentation](https://spl.solana.com/token-2022/extensions#transfer-fees)
+- [Transfer Fees Documentation](https://www.solana-program.com/docs/token-2022/extensions#transfer-fees)
 - DeFi protocol integration guides for fee tokens
 - Economic analysis of transfer fee impacts
 

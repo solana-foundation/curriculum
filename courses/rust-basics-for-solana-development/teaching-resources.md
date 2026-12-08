@@ -113,14 +113,14 @@
 
 ### Official Documentation
 
-#### [**Solana Rust Programs - Developing Programs in Rust**](https://solana.com/docs/programs/rust)
+#### [**Solana Rust Programs - Developing Programs in Rust**](https://solana.com/developers/docs/programs/rust)
 
 - Official development guide
 - Comprehensive examples
 - Best practices
 - _**Certain geographies might need to use a VPN before webpage loads properly.**_
 
-#### [**Getting Started with Anchor**](https://solana.com/docs/programs/anchor)
+#### [**Getting Started with Anchor**](https://www.anchor-lang.com/docs)
 
 - Framework documentation
 - Reduces boilerplate significantly
@@ -141,24 +141,19 @@
 - Advanced concepts
 - Project ideas
 
-#### [**Solana Development Courses**](https://www.soldev.app/course)
-
-- SolDev platform
-- Interactive lessons
-- Hands-on projects
-
 ### Project Resources
 
-#### [**Solana Program Examples**](https://github.com/solana-developers/program-examples)
+#### [**Solana Program Examples**](https://github.com/solana-foundation/program-examples)
 
 - Official example repository
 - Various program types
 - Well-documented code
 
-#### [**Anchor Framework**](https://github.com/solana-foundation/anchor)
+#### [**Anchor Framework**](https://github.com/otter-sec/anchor)
 
 - Standard Solana framework
 - Extensive documentation
+- Anchor 1.2.x is the stable line as of December 2026; Anchor v2 is a release candidate (2.0.0-rc.4) and is not audited ([v2 docs](https://v2.anchor-lang.com/docs/v2/))
 - Active community
 
 ### Tutorial Sites
@@ -201,13 +196,6 @@
 
 ### Assessment and Grading
 
-#### [**GitHub Classroom**](https://classroom.github.com/)
-
-- Assignment distribution
-- Automated testing
-- Code review workflows
-- Progress tracking
-
 #### [**Codio**](https://www.codio.com/)
 
 - Online platform
@@ -226,7 +214,7 @@
 
 ### Forums and Chat
 
-#### [**Official Rust Discord**](https://discord.com/invite/rust)
+#### [**Rust Programming Language Community Discord**](https://discord.com/invite/rust-lang-community)
 
 - Dedicated learner channels
 - Real-time help
@@ -320,31 +308,17 @@
 
 ### Community Hubs
 
-- [Rust Discord: Official server](https://discord.com/invite/rust)
+- [Rust Programming Language Community Discord](https://discord.com/invite/rust-lang-community)
 - [Solana Stack Exchange](https://solana.stackexchange.com)
 - [Rust Users Forum](https://users.rust-lang.org)
 
 ### Documentation Centers
 
 - [Rust Official Docs](https://doc.rust-lang.org/)
-- [Solana Docs](https://solana.com/docs)
+- [Solana Docs](https://solana.com/developers/docs)
 - [Anchor Docs](https://www.anchor-lang.com/)
 
 ---
 
-_Last updated: June 2025_
+_Last updated: December 2026_
 _Compiled for university-level Rust to Solana development courses_
-
-### Primary Textbooks and References
-
-#### **[Interactive Rust Book](https://rust-book.cs.brown.edu/)**
-
-  - Brown University’s enhanced version with quizzes, visualisations and learning analytics  
-  - Used by over 62 000 students  
-  - Includes interactive exercises and immediate feedback
-
-#### **[The Rust Programming Language](https://doc.rust-lang.org/book/)**  
-
-  - Official Rust book, updated February 2025  
-  - Now includes async-programming chapters  
-  - Available free online with exercises

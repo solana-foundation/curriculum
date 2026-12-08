@@ -126,7 +126,7 @@ Implement wallet data hooks and dashboard:
 2. **`useTransactionHistory` Hook**
 
    - Create query for fetching recent transactions
-   - Use `getSignaturesForAddress` RPC method
+   - Use `getSignaturesForAddress` RPC method (unaffected by transaction v1; fetching each full transaction with `getTransaction` needs `maxSupportedTransactionVersion: 1`)
    - Limit results to recent transactions (e.g., 10)
    - Return empty array as fallback
    - Enable only when wallet is connected
@@ -202,13 +202,13 @@ Create a complete transaction approval flow that includes:
 
 ### Required Reading
 
-- [Solana Message Signing](https://docs.phantom.app/solana/signing-a-message)
-- [Transaction Confirmation Strategies](https://solana.com/docs/core/transactions/confirmation)
+- [Solana Message Signing](https://docs.phantom.com/solana/signing-a-message)
+- [Transaction Confirmation Strategies](https://solana.com/developers/cookbook/transactions/confirmation)
 - [React Query Documentation](https://tanstack.com/query/latest)
 
 ### Supplementary Materials
 
-- [Transaction UX Best Practices](https://solana.com/developers/guides/advanced/introduction-to-durable-nonces)
+- [Durable Nonces (still work, but are being deprecated as of December 2026)](https://solana.com/developers/cookbook/transactions/durable-nonces)
 
 ### Practice Exercises
 
@@ -229,6 +229,7 @@ Create a complete transaction approval flow that includes:
 - Use the same encoding method on both frontend and backend
 - Verify message format matches exactly between signing and verification
 - Check for any character encoding issues
+- When verifying with Kit's `verifySignature()` on `@solana/kit` 8.5 or newer, import the public key as extractable (`crypto.subtle.importKey('raw', bytes, 'Ed25519', true, ['verify'])`); a key imported with `extractable: false` throws `SOLANA_ERROR__KEYS__VERIFICATION_REQUIRES_EXTRACTABLE_PUBLIC_KEY`
 
 ### Issue: Transaction simulation errors not user-friendly
 
@@ -288,7 +289,7 @@ Next week covers RPC operations via kit plugins in depth, including:
 
 - Advanced RPC operations
 - Token account queries
-- WebSocket subscriptions with Kit watchers
+- WebSocket subscriptions with Kit `rpcSubscriptions` (async-iterable streams)
 - Performance optimization techniques
 
 > **Prerequisite:** Review the [kit plugin patterns](https://github.com/solana-foundation/solana-dev-skill/tree/main/skills/solana-dev).

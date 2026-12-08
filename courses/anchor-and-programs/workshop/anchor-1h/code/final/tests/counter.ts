@@ -14,11 +14,11 @@
  * 
  * Links:
  * - Anchor TS Client: https://www.anchor-lang.com/docs/clients/typescript
- * - Solana Web3.js: https://solana-labs.github.io/solana-web3.js/
+ * - Solana Web3.js: https://solana-foundation.github.io/solana-web3.js/v1.x/
  */
 
-import * as anchor from "@coral-xyz/anchor";
-import { Program } from "@coral-xyz/anchor";
+import * as anchor from "@anchor-lang/core";
+import { Program } from "@anchor-lang/core";
 import { Counter } from "../target/types/counter";
 
 describe("counter", () => {
@@ -32,7 +32,7 @@ describe("counter", () => {
   //
   // Why .env()? Consistent environment across team members
   // Why not manual setup? Reduces boilerplate and errors
-  // 📖 https://www.anchor-lang.com/docs/testing#provider
+  // 📖 https://www.anchor-lang.com/docs/clients/typescript#client-program
   anchor.setProvider(anchor.AnchorProvider.env());
 
   // PROGRAM CLIENT: TypeScript interface to your Rust program
@@ -47,7 +47,7 @@ describe("counter", () => {
   //
   // IDL: JSON schema of your program's interface
   // Type safety: TypeScript knows your program's shape
-  // 📖 https://www.anchor-lang.com/docs/testing#program
+  // 📖 https://www.anchor-lang.com/docs/clients/typescript#client-program
   const program = anchor.workspace.counter as Program<Counter>;
 
   it("initialize → increment → fetch", async () => {
@@ -59,7 +59,7 @@ describe("counter", () => {
     //
     // Signer: proves ownership of private key
     // Payer: pays transaction fees + account creation costs
-    // 📖 https://solana.com/docs/core/transactions#signatures
+    // 📖 https://solana.com/developers/docs/core/transactions#signatures
     const provider = program.provider as anchor.AnchorProvider;
     const payer = provider.wallet as anchor.Wallet;
 
@@ -74,7 +74,7 @@ describe("counter", () => {
     //
     // Keypair: public key + private key pair
     // .generate(): cryptographically secure random generation
-    // 📖 https://solana-labs.github.io/solana-web3.js/classes/Keypair.html
+    // 📖 https://solana-foundation.github.io/solana-web3.js/v1.x/classes/Keypair.html
     const counterKeypair = anchor.web3.Keypair.generate();
 
     // ACCOUNT INITIALIZATION: Create the counter account
@@ -82,16 +82,16 @@ describe("counter", () => {
     //
     // Key concepts:
     // - .methods.initialize(): comes from IDL, maps to pub fn initialize
-    // - .accounts(): matches the Initialize<'info> struct in Rust
+    // - .accountsPartial(): matches the Initialize<'info> struct in Rust
     // - .signers(): who authorizes this transaction
     // - .rpc(): send transaction + wait for confirmation
     //
     // Transaction = instruction + accounts + signers
     // systemProgram: Solana's account creation program
-    // 📖 https://www.anchor-lang.com/docs/testing#calling-instructions
+    // 📖 https://www.anchor-lang.com/docs/clients/typescript#invoke-instructions
     await program.methods
       .initialize()
-      .accounts({
+      .accountsPartial({
         counter: counterKeypair.publicKey,
         payer: payer.publicKey,
         systemProgram: anchor.web3.SystemProgram.programId,
@@ -123,7 +123,7 @@ describe("counter", () => {
     //
     // .fetch(): deserialize on-chain data to TypeScript
     // .toString(): convert BigNum to readable string
-    // 📖 https://www.anchor-lang.com/docs/testing#fetching-accounts
+    // 📖 https://www.anchor-lang.com/docs/clients/typescript#fetch-accounts
     let counterAcc = await program.account.counter.fetch(
       counterKeypair.publicKey
     );
@@ -148,8 +148,8 @@ describe("counter", () => {
     // THIRD INCREMENT: 2 → 3
     // Final proof of state persistence
     // Students should see: 0 → 1 → 2 → 3
-    // This demonstrates that Solana programs are stateful,
-    // unlike some blockchain systems where programs are stateless.
+    // This demonstrates that program state lives in accounts, not in the program itself,
+    // so the count persists between transactions.
     await program.methods
       .increment()
       .accounts({ counter: counterKeypair.publicKey })

@@ -1,18 +1,18 @@
 # Token-2022 and Extensions: Teaching Resources
 
-_Last updated: July 2025_  
+_Last updated: December 2026_  
 _Compiled for university-level Token-2022 and Extensions courses_
 
 ## Primary Learning Materials
 
-- **[Token Extensions Getting Started Guide](https://solana.com/developers/guides/token-extensions/getting-started)**  
+- **[Token Extensions Getting Started Guide](https://solana.com/developers/docs/tokens/extensions)**  
   Comprehensive introduction to Token-2022 with step-by-step tutorials. Perfect for students' first exposure to token extensions with practical examples.
 
 - **[Solana Program Library Repository](https://github.com/solana-program/token-2022)**  
   Source code and examples for Token-2022 program. Critical for understanding implementation details and advanced patterns. Includes extensive test cases. Clients are available for `@solana/kit` (`@solana-program/token-2022`) and legacy `@solana/web3.js`; prefer `@solana/kit` as the standard.
 
 - **[Token Extensions Extension Guide](https://www.solana-program.com/docs/token-2022/extensions#:~:text=Token%2D2022-,Extension%20Guide,-Explanation%20of%20all)**  
-  Detailed documentation for each of the 16 extensions. Explains use cases, implementation patterns, and compatibility considerations.
+  Detailed documentation for each extension. Explains use cases, implementation patterns, and compatibility considerations.
 
 ## Video Tutorials and Courses
 
@@ -22,9 +22,9 @@ _Compiled for university-level Token-2022 and Extensions courses_
 ## Example Projects and Code Repositories
 
 - **[Solana Developer Content - Token Extensions](https://github.com/solana-foundation/developer-content/tree/main/content/guides/token-extensions)**  
-  Official example implementations for all extensions. Each example includes detailed comments and test suites. Maintained by Solana Foundation.
+  Official example implementations for all extensions. Each example includes detailed comments and test suites. The repository is archived (last updated January 2025), so treat it as a frozen reference; the current guides are in the official Solana docs (see the Getting Started Guide above).
 
-- **[Program Examples - Token-2022 Directory](https://github.com/solana-developers/program-examples/tree/main/tokens/token-2022)**  
+- **[Program Examples - Token-2022 Directory](https://github.com/solana-foundation/program-examples/tree/main/tokens/token-2022)**  
   Practical examples showing extension combinations. Demonstrates real-world patterns like stablecoins with transfer fees. Includes JavaScript and Rust versions.
 
 - **[Transfer Hook Order Tracker Example](https://github.com/buffalojoec/transfer-hook-order-tracker)**  
@@ -41,12 +41,12 @@ _Compiled for university-level Token-2022 and Extensions courses_
 - **[Halborn Token-2022 Bugfix Review](https://www.halborn.com/blog/post/solana-token-ception-token-2022-bugfix-review)**  
   Analysis of discovered vulnerabilities and their fixes. Teaches security mindset through real examples. Includes code snippets of vulnerable patterns.
 
-- **[Security Audit Reports Collection](https://github.com/solana-labs/security-audits/tree/master/spl)**  
-  Five complete security audits from leading firms. Shows professional security assessment methodology. Critical for teaching security-first development.
+- **[Security Audit Reports Collection](https://github.com/anza-xyz/security-audits/tree/master/spl)**  
+  Complete security audits from leading firms. Shows professional security assessment methodology. Critical for teaching security-first development.
 
 ## Testing Frameworks and Tools
 
-- **[SPL Token CLI Reference](https://spl.solana.com/token#reference-guide)**  
+- **[SPL Token CLI Reference](https://solana.com/developers/docs/references/spl-token-cli)**  
   Complete command-line interface documentation. Covers all Token-2022 specific commands and flags. Essential for hands-on exercises.
 
 - **[Token-2022 JavaScript Client](https://solana-labs.github.io/solana-program-library/token/js/)**  
@@ -65,15 +65,15 @@ _Compiled for university-level Token-2022 and Extensions courses_
 - **[@solana-program/token-2022 Package Setup](https://www.npmjs.com/package/@solana-program/token-2022)**  
 
   `npm install --save @solana-program/token-2022 @solana/kit @solana/kit-plugin-rpc @solana/kit-plugin-signer`  
-  Use with kit plugin clients (`createClient().use(...)`). `@solana-program/token-2022` 0.18+ recommended; legacy alternative is `@solana/spl-token` with `@solana/web3.js@1`.
+  Use with kit plugin clients (`createClient().use(...)`). `@solana-program/token-2022` 0.20+ recommended (0.20.2 as of December 2026); legacy alternative is `@solana/spl-token` with `@solana/web3.js@1`.
 
 - **Solana CLI Token Extensions Support**  
-  Built into Solana CLI `v1.17+`. Native support for all extension commands. No additional installation required. Includes helpful error messages for extension conflicts.
+  The `spl-token` CLI, which the Agave CLI release bundle includes (otherwise install it with `cargo install spl-token-cli --version 5.6.1 --locked`), has commands for the extensions; add `--program-2022` to work with a Token-2022 mint or account. Includes helpful error messages for extension conflicts.
 
 ---
 ## Advanced Topics and Patterns
 
-- **[Transfer Fee Implementation Patterns](https://spl.solana.com/token-2022/extensions#transfer-fees)**  
+- **[Transfer Fee Implementation Patterns](https://www.solana-program.com/docs/token-2022/extensions#transfer-fees)**  
   Detailed guide for percentage-based and fixed fee structures. Includes withdrawal authority patterns. Critical for DeFi integration.
 
 - **[Understanding and Implementing SOL Transfers with Program-Derived Addresses in Solana](https://coinsbench.com/understanding-and-implementing-sol-transfers-with-program-derived-addresses-in-solana-8e95841a4029)**
@@ -84,10 +84,10 @@ _Compiled for university-level Token-2022 and Extensions courses_
   - Best practices for handling SOL balances and transfers in your programs
 
 - **Confidential Transfer Architecture**  
-  Coming Q3 2025 Zero-knowledge proof integration for private transfers. Theory and preparation materials available. Important for privacy-focused applications. Detailed examples and guides are avilable at this [Confidential Balances Cookbook GitHub repo](https://github.com/solana-developers/Confidential-Balances-Sample)
+  Zero-knowledge proof integration for private transfers. Available on mainnet and devnet as of December 2026: the ZK ElGamal proof program was re-enabled on mainnet in June 2026, but the Token-2022 bundled with `solana-test-validator` is built without confidential-transfer support, so test on devnet or on a mainnet-forking local network such as Surfpool. Theory and preparation materials available. Important for privacy-focused applications. Detailed examples and guides are available at this [Confidential Balances Cookbook GitHub repo](https://github.com/solana-foundation/Confidential-Balances-Sample) and in the [Confidential Balances guide](https://www.solana-program.com/docs/confidential-balances).
 
 - **Scaled UI Amount Integration**
-  Integration with the scaled ui amount extension can be complex. This [guide](https://solana.com/docs/tokens/extensions/scaled-ui-amount/integration-guide) includes specific recommended integration techniques for different applications.
+  Integration with the scaled ui amount extension can be complex. This [guide](https://solana.com/developers/docs/tokens/extensions/scaled-ui-amount/integration-guide) includes specific recommended integration techniques for different applications.
 
 - **Interest-Bearing Token Mathematics**  
   Continuous compounding implementation details. Fixed-point arithmetic considerations. Rate calculation examples. Essential for DeFi and yield-bearing tokens.
@@ -148,7 +148,7 @@ _Compiled for university-level Token-2022 and Extensions courses_
 
 ## Documentation and Reference Tools
 
-- **[Token-2022 Rust Documentation](https://docs.rs/spl-token-2022/latest/spl_token_2022/)**  
+- **[Token-2022 Rust Documentation](https://docs.rs/spl-token-2022-interface/latest/spl_token_2022_interface/)**  
   Complete Rust API reference. Low-level implementation details. Essential for program developers.
 
 - **Extension Instruction Reference**  
@@ -221,5 +221,5 @@ _Compiled for university-level Token-2022 and Extensions courses_
 
 ---
 
-_Last updated: July 2025_  
+_Last updated: December 2026_  
 _Compiled for university-level Token-2022 and Extensions courses_

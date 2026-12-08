@@ -41,11 +41,11 @@ On Solana, the stamp is so tiny you almost won’t notice it. But that tiny bit 
 
 When you start using Solana, you’ll run into three “flavors” of fees. They all serve different purposes:  
 
-- **Transaction fees** are the everyday postage stamps. Every time you send SOL, mint an NFT, or swap tokens, you’ll see one. On average in 2025, they’re around 0.00025 SOL — less than a cent.  
+- **Transaction fees** are the everyday postage stamps. Every time you send SOL, mint an NFT, or swap tokens, you’ll see one. As of December 2026, a basic transaction fee is 0.000005 SOL — far less than a cent.  
 
 - **Priority fees** are like paying for the express lane at an airport. Most of the time you don’t need them, but if the network is very busy, you can tip validators a little extra to move faster.  
 
-- **Rent-exempt deposits** aren’t really fees at all. They’re more like a **hotel deposit**: when you create a new account on-chain, you set aside a small amount of SOL (maybe 0.002–0.01). It keeps your “room” open in the blockchain hotel. And just like a hotel, when you check out, or close the account, you get your deposit back.  
+- **Rent-exempt deposits** aren’t really fees at all. They’re more like a **hotel deposit**: when you create a new account on-chain, you set aside a small amount of SOL (about 0.0015 for a typical token account on mainnet as of December 2026, and the network has been lowering it). It keeps your “room” open in the blockchain hotel. And just like a hotel, when you check out, or close the account, you get your deposit back.  
 
 👉 **The key takeaway: only transaction fees are permanently “spent.” The rest are optional or refundable.**  
 
@@ -55,9 +55,9 @@ When you start using Solana, you’ll run into three “flavors” of fees. They
 
 On other blockchains, fees can feel like luxury taxes — anywhere from $1 to $50 just to send a message.  
 
-On Solana, the same action usually costs less than **one ten-thousandth of a dollar**. That’s possible because Solana uses:
+On Solana, the same action usually costs a tiny fraction of a cent. That’s possible because Solana uses:
 
-- **Proof of History**, which lines up events efficiently, and  
+- **Alpenglow** (since October 2026; before that, **Proof of History**), which lets validators agree on the order of events quickly, and  
 - **Parallelization**, which processes many actions at once.  
 
 The result? You can send money, tip creators, or even stream payments second by second, without worrying about costs piling up.  
@@ -88,7 +88,7 @@ That’s all it takes to see how Solana works in practice.
   No. Security comes from cryptography and validators, not the size of fees.  
 
 - **“Why did I lose SOL when I didn’t send money?”**  
-  That’s usually the postage stamp for creating an account — a fraction of SOL, not an error.  
+  That’s usually the small refundable deposit for creating an account (plus the tiny fee), not an error.  
 
 - **“Do I need to set gas limits like Ethereum?”**  
   Nope. Solana calculates fees automatically. No guesswork needed.  
@@ -110,7 +110,7 @@ If you can explain it simply, you’ve got it.
 
 ## 📚 Further Learning (2025, verified)  
 
-- [Solana Docs: Transactions & Instructions](https://solana.com/docs/core/transactions)
+- [Solana Docs: Transactions & Instructions](https://solana.com/developers/docs/core/transactions)
 - [Solana Explorer](https://explorer.solana.com/) → paste your address or tx signature to explore fees.  
 - [Video: Solana Transaction Fees Explained in Simple Terms](https://www.youtube.com/watch?v=PlkId1QqnaI)  
 - [Solana Simplified 03: Understand Solana Transactions in 5 Minutes](https://blocksec.com/blog/solana-simplifed-03-understand-solana-transactions-in-5-minutes)

@@ -9,7 +9,7 @@
 **Students work in `/code/counter/`** - this directory is for presenter study only.
 
 The `counter/` directory contains the complete, runnable project that students will:
-- Initialize themselves (`anchor init counter`)
+- Initialize themselves (`anchor init counter --template single --test-template mocha`)
 - Configure their own environment  
 - Type along during the workshop
 
@@ -18,13 +18,13 @@ This `final/` directory is purely for instructor preparation and reference.
 ## 5-Minute Presenter Prep
 
 ### 1. Read These Docs (10 min before workshop)
-- [ ] [Anchor Book - Getting Started](https://www.anchor-lang.com/docs/installation)
-- [ ] [Solana Account Model](https://solana.com/docs/core/accounts)
+- [ ] [Anchor Docs - Installation](https://www.anchor-lang.com/docs/installation)
+- [ ] [Solana Account Model](https://solana.com/developers/docs/core/accounts)
 - [ ] [This file's Teaching Notes](#teaching-notes)
 
 ### 2. Preflight Checklist (5 min before workshop)
-- [ ] `anchor --version` ≥ 0.31.0
-- [ ] `solana --version` ≥ 2.0.0
+- [ ] `anchor --version` = 1.2.2
+- [ ] `solana --version` ≥ 4.1 (Agave)
 - [ ] `solana config get` points to devnet
 - [ ] `solana balance` > 2 SOL (airdrop if needed)
 - [ ] `anchor keys list` matches lib.rs declare_id!
@@ -46,9 +46,11 @@ solana-test-validator -r
 solana config set --url http://127.0.0.1:8899
 cd code/counter
 anchor build
-anchor deploy --provider.cluster localnet
-anchor test --provider.cluster localnet --skip-deploy
+anchor program deploy --provider.cluster localnet
+anchor test --provider.cluster localnet --skip-local-validator --skip-deploy
 ```
+
+On localnet, `anchor test` starts Surfpool by default; `--skip-local-validator` reuses the validator from Terminal A.
 
 ### Devnet (Homework/Extended Session)
 
@@ -59,6 +61,8 @@ solana airdrop 2
 yarn devnet:build && yarn devnet:deploy
 yarn devnet:test:skip-deploy
 ```
+
+As of December 2026 devnet accepts only sBPFv3 programs for new deployments and upgrades. Anchor 1.2.2 with a current `cargo-build-sbf` builds sBPFv3, so the workshop program deploys as built.
 
 ## Teaching Notes
 
@@ -103,13 +107,15 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 2. Copy Program ID
 3. Update declare_id! in lib.rs
 4. Update Anchor.toml [programs.localnet] and [programs.devnet]
-5. `anchor build && anchor deploy`
+5. `anchor build && anchor program deploy`
+
+Shortcut: `anchor keys sync` rewrites `declare_id!` and the `[programs.<cluster>]` entry in `Anchor.toml` from `target/deploy/counter-keypair.json` (add `--provider.cluster localnet` to sync the localnet entry). Rebuild afterwards.
 
 #### Validator Already Running
 
-**Symptom:** "Error: port 8899 already in use"
+**Symptom:** "Error: port 8899 on 127.0.0.1 is already in use - another validator is running there."
 
-**Fix:** `pkill -f solana-test-validator && solana-test-validator -r`
+**Fix:** `pkill -f solana-test-validator && solana-test-validator -r` (if the process holding the port is Surfpool, stop that one instead)
 
 #### IDL Not Found
 
@@ -118,6 +124,8 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 **Fix:** `anchor build` generates target/idl/counter.json
 
 ## Code Walkthrough (Line-by-Line)
+
+The line numbers in the two tables below refer to the short student files in `code/counter/`, not to the commented files in this directory.
 
 ### lib.rs Key Concepts
 
@@ -131,7 +139,7 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 | 22-25 | #[account] | Data structure + serialization |
 | 29 | init | Account creation constraint |
 | 29 | space | Rent calculation (8 discriminator + 8 u64) |
-| 31 | Signer | Cryptographic authorization |
+| 32 | Signer | Cryptographic authorization |
 | 38 | mut | Write permission |
 
 ### counter.ts Key Concepts
@@ -142,7 +150,7 @@ A: No - Rust doesn't have ++ operator. But more importantly, we want checked_add
 | 8 | workspace.counter | Program client from IDL |
 | 14 | Keypair.generate() | Test isolation |
 | 17-25 | .methods.initialize() | IDL → TypeScript binding |
-| 20 | .accounts() | Instruction context |
+| 19 | .accountsPartial() | Instruction context |
 | 24 | .signers() | Transaction authorization |
 | 25 | .rpc() | Send & confirm |
 | 33-35 | .fetch() | Read on-chain data |
@@ -169,9 +177,9 @@ const program = new Program(idl, provider);
 
 ### Official Docs
 
-- [Anchor Book](https://www.anchor-lang.com/)
-- [Solana Docs](https://solana.com/docs)
-- [Solana Cookbook](https://solanacookbook.com/)
+- [Anchor Documentation](https://www.anchor-lang.com/docs)
+- [Solana Docs](https://solana.com/developers/docs)
+- [Solana Cookbook](https://solana.com/developers/cookbook)
 
 ### Security
 
@@ -180,5 +188,5 @@ const program = new Program(idl, provider);
 
 ### Community
 
-- [Anchor Discord](https://discord.gg/anchor)
+- [Anchor Discord](https://discord.com/invite/NHHGSXAnXk)
 - [Solana StackExchange](https://solana.stackexchange.com/)

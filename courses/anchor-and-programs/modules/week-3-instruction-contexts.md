@@ -60,7 +60,7 @@
 ### Advanced Validation
 
 - `constraint` - Custom boolean expressions
-- `realloc` - Dynamic account resizing
+- `realloc` - Dynamic account resizing (account data direct mapping has been live on mainnet since November 2026: use Anchor 0.32 or later, as this course does, or set `realloc::zero = true`)
 - `seeds` and `bump` - PDA validation (preview for next week)
 
 ## Security Considerations
@@ -69,6 +69,29 @@
 - Use `constraint` for complex business logic validation
 - Implement proper error handling for all validation failures
 - Consider attack vectors when designing constraint combinations
+
+## Anchor v2 Preview: Contexts and Constraints
+
+Anchor v2 is a release candidate (2.0.0-rc.4 as of December 2026) and is not audited; this course targets Anchor 1.2.x.
+
+- Handlers take `&mut Context<T>`, and account structs and wrappers such as `Account`, `Signer` and `Program` have no `<'info>` lifetime.
+- `Pubkey` becomes `Address`, so `payer.key()` becomes `payer.address()`.
+- `has_one` still parses but is deprecated. v2 puts `address = config.creator` on the sibling account instead, and the right-hand side can be any expression.
+
+A counter program's handler and accounts change like this:
+
+```diff
+-    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
++    pub fn initialize(ctx: &mut Context<Initialize>) -> Result<()> {
+-pub struct Initialize<'info> {
++pub struct Initialize {
+-    pub counter: Account<'info, Counter>,
++    pub counter: Account<Counter>,
+-    pub payer: Signer<'info>,
++    pub payer: Signer,
+```
+
+See [Migrating from v1](https://v2.anchor-lang.com/docs/v2/get-started/migrating-from-v1/) in the v2 docs.
 
 ## Resources
 

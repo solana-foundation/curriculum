@@ -24,9 +24,9 @@
 
 ## Reading Assignment
 
-- [Transfer Hook Interface Docs](https://spl.solana.com/transfer-hook-interface)
+- [Transfer Hook Interface Docs](https://www.solana-program.com/docs/transfer-hook-interface)
 - [QuickNode Transfer Hook Guide](https://www.quicknode.com/guides/solana-development/spl-tokens/token-2022/transfer-hooks)
-- Example: [SPL Transfer Hook Implementation](https://github.com/solana-developers/program-examples/tree/main/tokens/token-2022/transfer-hook)
+- Example: [SPL Transfer Hook Implementation](https://github.com/solana-foundation/program-examples/tree/main/tokens/token-2022/transfer-hook)
 
 ## Homework
 

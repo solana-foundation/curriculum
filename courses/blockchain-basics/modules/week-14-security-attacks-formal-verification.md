@@ -19,6 +19,7 @@
   - Network attacks
   - Economic attacks
   - Implementation bugs
+  - Quantum-capable adversaries (see Week 15)
 - Long-range attacks:
   - Weak subjectivity
   - Checkpoint mechanisms
@@ -41,8 +42,8 @@
 ## Reading Assignment
 
 - **Required**: [Eclipse Attacks on Bitcoin's Peer-to-Peer Network](https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/heilman) by Heilman et al. (USENIX Security 2015)
-- **Required**: [Long-Range Attacks: The Achilles' Heel of Proof-of-Stake](https://arxiv.org/abs/1710.09437) by Deirmentzoglou et al. (arXiv:1710.09437)
-- **Required**: [Formal Verification of Blockchain Byzantine Fault Tolerance](https://arxiv.org/abs/2009.07450) by Novo et al. (arXiv:2009.07450)
+- **Required**: [A Survey on Long-Range Attacks for Proof of Stake Protocols](https://doi.org/10.1109/ACCESS.2019.2901858) by Deirmentzoglou et al. (IEEE Access, 2019)
+- **Required**: [Formal Verification of Blockchain Byzantine Fault Tolerance](https://arxiv.org/abs/1909.07453) by Tholoniat and Gramoli (arXiv:1909.07453)
 
 ## Homework
 
@@ -166,21 +167,17 @@ ConsensusInvariant ==
 - TLC model checker
 - TLAPS proof system
 - Ivy verification
-- Coq proof assistant
+- Rocq Prover (formerly the Coq proof assistant)
 
 ## Solana-Specific Security
 
-1. **PoH Security**:
+1. **Alpenglow Security** (live since October 2026):
 
-   - VDF assumptions
-   - ASIC resistance economics
-   - Leader prediction attacks
+   - Safety and liveness assumptions: tolerates 20% adversarial stake plus 20% offline stake (the "20+20" model of SIMD-0326, which gives up the 33% Byzantine bound of two-round protocols in exchange for one-round voting)
+   - Votes carry no lockouts; they are sent directly between validators and aggregated into BLS12-381 certificates
+   - A block is final after one round with 80% of stake or two rounds with 60% of stake
 
-2. **Tower BFT Security**:
-
-   - Vote lockouts
-   - Slashing conditions
-   - Fork switch penalties
+2. **The pre-October-2026 design**: PoH security (VDF assumptions, ASIC resistance economics, leader prediction attacks) and Tower BFT security (vote lockouts, slashing conditions, fork switch penalties)
 
 3. **Network Security**:
    - Turbine resilience
